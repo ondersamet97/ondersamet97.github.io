@@ -1,0 +1,6 @@
+# töre · https://ondersamet97.github.io/
+# All pages may be crawled. Summary for AI tools: /llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://ondersamet97.github.io/sitemap.xml

@@ -12,48 +12,49 @@
 <link rel="alternate" hreflang="x-default" href="https://ondersamet97.github.io/yol.html">
 <link rel="icon" href="marka/favicon.svg" type="image/svg+xml">
 <title>Yol haritası · töre</title>
-<meta name="description" content="töre'nin yol haritası: yayımlanan site, başlayan kapalı deneme, sırada açık deneme, geçmiş sürümler ve her işin yanında kanıtı ya da durumu.">
+<meta name="description" content="töre’nin yol haritası: bugün ne var, şimdi ne yapılıyor, kilometre taşları, geçmiş sürümler ve belgeler.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="töre">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Yol haritası · töre">
-<meta property="og:description" content="töre'nin yol haritası: yayımlanan site, başlayan kapalı deneme, sırada açık deneme, geçmiş sürümler ve her işin yanında kanıtı ya da durumu.">
+<meta property="og:description" content="töre’nin yol haritası: bugün ne var, şimdi ne yapılıyor, kilometre taşları, geçmiş sürümler ve belgeler.">
 <meta property="og:url" content="https://ondersamet97.github.io/yol.html">
 <meta property="og:image" content="https://ondersamet97.github.io/marka/paylasim.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="töre: İçerik üretirken güvenilir kaynak bulun.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="ortak/temel.css">
-<link rel="stylesheet" href="stil.css">
-<link rel="stylesheet" href="stil/yol.css">
-<script src="betik.js" defer></script>
+<link rel="stylesheet" href="stil.css?s=5">
+<link rel="stylesheet" href="stil/yol.css?s=5">
+<script src="betik.js?s=5" defer></script>
 </head>
 <body class="sayfa--yol">
-<a class="atla" href="#icerik">İçeriğe geç</a>
+<a class="atla" href="#icerik">İçeriğe geçin</a>
 
 <header class="ust ust--tek">
   <div class="ust__sol">
     <a class="ust__marka" href="index.html" aria-label="töre ana sayfa">töre</a>
     <nav class="ust__menu" aria-label="Ana menü">
       <ul>
-        <li><a href="index.html#bilgi">Bilgi al</a></li>
+        <li><a href="index.html#sorun">Bilgi al</a></li>
         <li><a href="urunler.html">Ürünler</a></li>
         <li><a href="yol.html" aria-current="page">Yol haritası</a></li>
-        <li><a href="kim.html">Kim geliştiriyor</a></li>
       </ul>
     </nav>
   </div>
   <div class="ust__sag">
+    <a class="ust__kim" href="kim.html">Kim geliştiriyor</a>
     <a class="ust__katil" href="katil.html">Katıl</a>
     <a class="ust__dil" href="en/yol.html" hreflang="en" lang="en">EN<span class="gizli"> (English)</span></a>
     <details class="ust__cekmece">
       <summary><span class="ust__cekmece-ad">Menü</span></summary>
       <nav aria-label="Ana menü">
         <ul>
-          <li><a href="index.html#bilgi">Bilgi al</a></li>
-          <li><a href="urunler.html">Ürünler</a></li>
-          <li><a href="yol.html" aria-current="page">Yol haritası</a></li>
+          <li><a href="index.html#sorun">Bilgi al</a></li>
+        <li><a href="urunler.html">Ürünler</a></li>
+        <li><a href="yol.html" aria-current="page">Yol haritası</a></li>
           <li><a href="kim.html">Kim geliştiriyor</a></li>
         </ul>
       </nav>
@@ -62,315 +63,172 @@
 </header>
 
 <main id="icerik">
-
-  <!-- Açılış: dev ad ve yolun kendisi; üç durak yalnız dizindir. Soldan sağa eskiden yeniye:
-       geçmiş dolu çizgi, bugün kobalt durak, sırada kesik okru çizgi. -->
+<!-- Açılış: başlık ve üç duraklı yol; soldan sağa bugün, şimdi, sırada. -->
   <section class="yh-acilis" data-perde aria-labelledby="baslik">
     <h1 class="yh-acilis__baslik" id="baslik">Yol haritası</h1>
-    <p class="yh-acilis__govde">Ne yapıldı, sırada ne var; her işin yanında kanıtı ya da durumu.</p>
+    <p class="yh-acilis__govde">Ne yapıldı, sırada ne var; her işin yanında durumu.</p>
     <ol class="yh-yol" aria-label="Kısaca">
       <li class="yh-durak yh-durak--gecmis">
         <a href="#gecmis">
-          <span class="yh-durak__ust">Masaüstü sürümünün son kaynak kodu</span>
-          <span class="yh-durak__ad">0.19.0</span>
-          <span class="yh-durak__alt">28 Kasım 2026</span>
+          <span class="yh-durak__ust">Bugün var</span>
+          <span class="yh-durak__ad">töre MCP</span>
+          <span class="yh-durak__alt">Önizleme · 0.19.0</span>
         </a>
       </li>
       <li class="yh-durak yh-durak--simdi">
         <a href="#simdi">
           <span class="yh-durak__ust">Şimdi</span>
-          <span class="yh-durak__ad">Site yayında</span>
-          <span class="yh-durak__alt">27 Kasım 2026</span>
+          <span class="yh-durak__ad">Planlama</span>
+          <span class="yh-durak__alt">29 Kasım 2026</span>
         </a>
       </li>
       <li class="yh-durak yh-durak--sirada">
-        <a href="#sirada">
+        <a href="#simdi">
           <span class="yh-durak__ust">Sırada</span>
-          <span class="yh-durak__ad">Açık deneme</span>
-          <span class="yh-durak__alt">Şu anki hedef 22 Ocak 2027</span>
+          <span class="yh-durak__ad">Deneme</span>
+          <span class="yh-durak__alt">15 Aralık 2026</span>
         </a>
       </li>
     </ol>
   </section>
 
-  <!-- 01 · Sırada: açılıştaki kesik okru çizginin devamı. Açık deneme tek büyük sahne;
-       öteki iki iş aynı çizgi üzerinde küçük duraklar (kart değil). -->
-  <section class="sahne yh-sirada" id="sirada" aria-labelledby="sirada-baslik">
-    <p class="etiket"><span class="etiket__no" aria-hidden="true">01</span>Sırada</p>
-    <h2 class="yh-sirada__baslik" id="sirada-baslik">Açık deneme</h2>
+  <!-- 01 · Şimdi ve kilometre taşları -->
+  <section class="sahne yh-sirada" id="simdi" aria-labelledby="simdi-baslik">
+    <p class="etiket"><span class="etiket__no" aria-hidden="true">01</span>Şimdi</p>
+    <h2 class="yh-sirada__baslik" id="simdi-baslik">Planlama</h2>
     <div class="yh-sirada__ana">
-      <p class="durum-satiri"><span class="durum durum--okru">Hedefleniyor</span></p>
-      <p class="yh-sirada__hedef">Açık denemeye geçiş için şu anki hedef <b>22&nbsp;Ocak&nbsp;2027</b>; bu tarih değişebilir.</p>
+      <p class="durum-satiri"><span class="durum durum--okru">Planlanıyor</span></p>
+      <p class="yh-sirada__hedef">Defterde bugün çalışan kaynak kuralı, herkesin kendi yapay zekâsına ekleyebileceği ortak bir bilgi kaynağına dönüşüyor. İlk sürüm <b>15&nbsp;Aralık&nbsp;2026</b>’daki denemeyle geliyor.</p>
       <ul class="cipler">
-        <li><a class="cip" href="#deneme"><span class="cip__tur">Bugün katılmak için</span>Kapalı deneme<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></a></li>
+        <li><a class="cip" href="katil.html"><span class="cip__tur">Katılmak için</span>Katıl<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
       </ul>
     </div>
     <div class="yh-sonra">
-      <h3 class="yh-sonra__baslik">Ötekilerin tarihi henüz yok; sıraları ve kapsamları değişebilir.</h3>
+      <h3 class="yh-sonra__baslik">Kilometre taşları. Sıralı; ilki dışında tarih yok.</h3>
       <ol class="yh-duraklar">
         <li class="yh-mini">
-          <p class="yh-mini__ad">Profiller</p>
-          <p class="durum-satiri"><span class="durum durum--okru">Geliştiriliyor</span></p>
-          <p class="yh-mini__not">Siteye giren herkes ileride kendi profilini oluşturacak.</p>
+          <p class="yh-mini__ad">İlk sürüm ve deneme</p>
+          <p class="durum-satiri"><span class="durum durum--okru">15 Aralık 2026</span></p>
+          <p class="yh-mini__not">Davetle, az sayıda kişiyle, ücretsiz.</p>
         </li>
         <li class="yh-mini">
-          <p class="yh-mini__ad">Katılma yolu, Sayım, bağış ve katılım listesi</p>
-          <p class="durum-satiri"><span class="durum durum--okru">Geliştiriliyor</span></p>
-          <p class="yh-mini__not">Sayım: töre'ye gelen ve töre'den çıkan paranın herkesin önünde sayılacağı yer. Henüz gelir yok.</p>
-          <a class="yh-mini__bag" href="katil.html#oteki">Bugünkü hâlleri Katıl sayfasında<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+          <p class="yh-mini__ad">Kaynak bağlantısı ve arşiv</p>
+          <p class="durum-satiri"><span class="durum durum--okru">Planlanıyor</span></p>
+          <p class="yh-mini__not">Her bilginin kaynağına bağlantı; zor bulunan kaynaklar için arşiv kopyası.</p>
+        </li>
+        <li class="yh-mini">
+          <p class="yh-mini__ad">Açık bilgi kaydı biçimi</p>
+          <p class="durum-satiri"><span class="durum durum--okru">Planlanıyor</span></p>
+          <p class="yh-mini__not">Başka araçların da kullanabileceği bir kayıt biçimi.</p>
+        </li>
+        <li class="yh-mini">
+          <p class="yh-mini__ad">İtiraz</p>
+          <p class="durum-satiri"><span class="durum durum--okru">Sonra</span></p>
+          <p class="yh-mini__not">Onay tek kişide kalmaz; kullananlar itiraz edebilir.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- 02 · Gelecek haritası: iki yol yan yana; ürün ve bağımsızlık. Tarih yok, hepsi hedef (kurucu, 27 Kasım). -->
-  <section class="sahne sahne--yuzey yh-gelecek" id="gelecek" aria-labelledby="gelecek-baslik">
-    <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>Gelecek haritası</p>
-    <h2 class="yh-gelecek__baslik" id="gelecek-baslik"><span class="yh-dev">Gelecek</span> <span class="yh-gelecek__ince">iki yol, tarihsiz hedefler</span></h2>
-    <figure class="motif motif--blok motif--bukagi"><span class="motif__sekil" aria-hidden="true"></span><figcaption><b>Bukağı</b> · kilim motifi; geleneksel anlamı birlik ve bağlılık</figcaption></figure>
+  <!-- 02 · Hedef ve destek -->
+  <section class="sahne sahne--yuzey yh-gelecek" id="hedef" aria-labelledby="hedef-baslik">
+    <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>Hedef ve destek</p>
+    <h2 class="yh-gelecek__baslik" id="hedef-baslik"><span class="yh-dev">Hedef</span> <span class="yh-gelecek__ince">ve destek</span></h2>
     <div class="yh-gelecek__yollar">
-      <section class="yh-gyol yh-gyol--urun" aria-labelledby="gyol-urun">
-        <h3 class="yh-gyol__ad" id="gyol-urun">Ürün yolu</h3>
-        <ol class="yh-gyol__adimlar">
-          <li class="yh-hedef">
-            <p class="yh-hedef__ust"><span class="yh-hedef__no">1</span><span class="durum durum--okru">Hedef</span></p>
-            <h4 class="yh-hedef__ad">İçerik altyapısı</h4>
-            <p>Sevdiği konularda öğrenme hevesi olan ve bunu paylaşmak isteyenler töre'de içerik üretir. Paylaşmak istemeyenler, sevdiği konularda içerik üretenleri takip eder.</p>
-          </li>
-          <li class="yh-hedef">
-            <p class="yh-hedef__ust"><span class="yh-hedef__no">2</span><span class="durum durum--okru">Hedef</span></p>
-            <h4 class="yh-hedef__ad">Asistan</h4>
-            <p>töre, kişinin sosyal medyadaki her paylaşımıyla bütünleşen bir asistan olur: bireyin bütün paylaşımlarının ve görüşlerinin birleştiği yer.</p>
-          </li>
-        </ol>
+      <section class="yh-gyol yh-gyol--urun" aria-labelledby="destek-baslik">
+        <h3 class="yh-gyol__ad" id="destek-baslik">Destek neye harcanır</h3>
+        <ul class="soz-liste yh-liste">
+          <li>töre’ye ayrılan geliştirme zamanı</li>
+          <li>Bağımsız güvenlik incelemesi</li>
+          <li>Arşiv, telif ve kişisel veriler için hukuki inceleme</li>
+          <li>Sunucu ve arşiv giderleri</li>
+        </ul>
       </section>
-      <section class="yh-gyol yh-gyol--bagimsizlik" aria-labelledby="gyol-bagimsizlik">
-        <h3 class="yh-gyol__ad" id="gyol-bagimsizlik">Bağımsızlık yolu</h3>
-        <ol class="yh-gyol__adimlar">
-          <li class="yh-hedef">
-            <p class="yh-hedef__ust"><span class="yh-hedef__no">1</span><span class="durum durum--okru">Hedef</span><span class="durum">Yatırım aranıyor</span></p>
-            <h4 class="yh-hedef__ad">Önder Samet'in ekonomik bağımsızlığı</h4>
-            <p>Tamamen töre'ye odaklanabilmek. Bunun için plan yatırım almak; yatırım arama süreci başladı.</p>
-          </li>
-          <li class="yh-hedef">
-            <p class="yh-hedef__ust"><span class="yh-hedef__no">2</span><span class="durum durum--okru">Hedef</span></p>
-            <h4 class="yh-hedef__ad">İçerik üretenlerin ekonomik özgürlüğü</h4>
-            <p>töre'de içerik üretenlerin de ekonomik özgürlüğünü kazanabileceği bir seviyeye ulaşmak.</p>
-          </li>
-        </ol>
+      <section class="yh-gyol yh-gyol--bagimsizlik" aria-labelledby="sayim-baslik">
+        <h3 class="yh-gyol__ad" id="sayim-baslik">Sayım</h3>
+        <p class="yh-gyol__metin">Gelen ve giden her kuruş herkesin önünde sayılacak. Henüz gelir yok.</p>
       </section>
     </div>
     <div class="yh-nihai">
       <p class="yh-nihai__ust"><span class="durum durum--okru">Nihai hedef</span></p>
-      <p class="yh-nihai__metin">Büyük bir dil modelinin töre'yi kullanmaya başlaması.</p>
+      <p class="yh-nihai__metin">Büyük dil modellerinin töre’yi kaynak olarak kullanması.</p>
     </div>
   </section>
 
-  <!-- 03 · Deneme: sitedeki bütün "Dene" düğmeleri buraya gelir. Sayfanın tek ana eylemi buradaki adres. -->
-  <section class="sahne sahne--yuzey yh-deneme" id="deneme" aria-labelledby="deneme-baslik">
-    <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>Deneme</p>
-    <h2 class="yh-deneme__baslik" id="deneme-baslik"><span class="yh-dev">Kapalı deneme</span> <span class="yh-dev">15 Aralık'ta</span></h2>
-    <p class="yh-deneme__govde">Kapalı deneme 15 Aralık 2026'da az sayıda kişiyle, davetle başlayacak. Katılımcılar birbirini görecek. Uygulama geliştiriliyor. Neyin paylaşılacağı ve verinin nerede tutulacağı henüz açıklanmadı.</p>
-    <div class="mesaj yh-bildirim">
-      <p class="yh-bildirim__metin">Şu anda denemeye katılmak istiyorsanız şu adresten ulaşabilirsiniz: <a class="yh-adres" href="mailto:ondersamet1997@gmail.com"><svg class="yh-adres__simge" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5h17v11h-17zM4 7.2l8 6 8-6"/></svg><span>ondersamet1997@gmail.com</span></a></p>
-      <p class="not">Bağlantı kendi e-posta uygulamanı açar; bu site senden bilgi toplamaz.</p>
-    </div>
-  </section>
-
-  <!-- 04 · Şimdi: dev sözcük; altında kod dışındaki üç iş kısa bir yatay şeritte, eskiden yeniye. -->
-  <section class="sahne yh-simdi" id="simdi" aria-labelledby="simdi-baslik">
-    <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Şimdi</p>
-    <h2 class="yh-simdi__baslik" id="simdi-baslik"><span class="yh-simdi__on">Şimdi:</span> <span class="yh-dev yh-simdi__surum">site</span></h2>
-    <div class="yh-simdi__yirmi">
-      <p class="yh-simdi__tarih">27 Kasım 2026</p>
-      <p class="yh-simdi__ne">Site yayımlandı. Kaynak kodunun son sürümü 0.19.0. Kapalı deneme 15 Aralık 2026'da başlayacak.</p>
-      <ul class="cipler">
-        <li><a class="cip" href="#deneme"><span class="cip__tur">Bağlantı</span>Deneme<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5M5.5 11 12 4.5l6.5 6.5"/></svg></a></li>
-      </ul>
-    </div>
-
-    <div class="yh-ondokuz">
-      <h3 class="yh-ondokuz__baslik"><span class="yh-ondokuz__no">Kasım 2026</span> <span class="hafif">Kod dışındaki işler; sürüm değil</span></h3>
-      <ol class="yh-serit">
-        <li class="yh-is19">
-          <p class="yh-is19__tarih">23 Kasım 2026</p>
-          <h4 class="yh-is19__ad">Logo: <span class="yh-logo-harf">ö</span></h4>
-          <p>töre'nin logosu Literata ile dizilmiş ö harfi oldu. Sitedeki bütün yazılar da Literata.</p>
-        </li>
-        <li class="yh-is19">
-          <p class="yh-is19__tarih">25 Kasım 2026</p>
-          <h4 class="yh-is19__ad">Lisans kararı kesinleşti</h4>
-          <p>töre'nin <span class="yh-tek">AGPL-3.0-only</span> lisansında kalma kararı.</p>
-          <a class="cip" href="https://github.com/ondersamet97/tore/blob/main/LICENSE"><span class="cip__tur">Kanıt</span>Lisans dosyası (GitHub)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-        </li>
-        <li class="yh-is19">
-          <p class="yh-is19__tarih">27 Kasım 2026</p>
-          <h4 class="yh-is19__ad">Bu site yayımlandı</h4>
-          <p>Şu an okuduğun site: töre'nin ne yaptığı, sırada ne olduğu ve kanıtları tek yerde.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 05 · Kelimelerin doğuşu: töre'nin sözcükleri ilk ne zaman doğdu. Yalnız sözcük ve tarih (kurucu, 27 Kasım). -->
-  <section class="sahne yh-kelimeler" id="kelimeler" aria-labelledby="kelimeler-baslik">
-    <p class="etiket"><span class="etiket__no" aria-hidden="true">05</span>Kelimelerin doğuşu</p>
-    <h2 class="yh-kelimeler__baslik" id="kelimeler-baslik"><span class="yh-dev">Kelimeler</span> <span class="yh-kelimeler__ince">ilk ne zaman doğdu</span></h2>
-    <div class="yh-kelimeler__yan">
-      <figure class="motif motif--hayatagaci"><span class="motif__sekil" aria-hidden="true"></span><figcaption><b>Hayat ağacı</b> · kilim motifi; geleneksel anlamı süreklilik</figcaption></figure>
-      <p>töre sözcüğü Orhun yazıtlarında düzen, yasa ve gelenek anlamında geçer. töre'nin kendi sözcükleri ise sürümlerden önce sohbetlerde doğdu. Tarihler o sohbetlerden, notlardan ve kod deposundan.</p>
-    </div>
-    <ol class="yh-kelime-serit">
-      <li class="yh-kelime">
-        <p class="yh-kelime__tarih">11 Kasım 2026</p>
-        <h3 class="yh-kelime__ad">İlk fikir</h3>
-        <p class="yh-kelime__govde">Yapay zekâyla yazılan raporların paylaşıldığı bir sosyal medya fikri.</p>
-      </li>
-      <li class="yh-kelime">
-        <p class="yh-kelime__tarih">13 Kasım 2026</p>
-        <h3 class="yh-kelime__ad">Törü</h3>
-        <p class="yh-kelime__govde">Proje adı ilk kez geçti, bu yazımla. İlk sürüm Törü 0.1.1: yerel bir Markdown arşivi.</p>
-      </li>
-      <li class="yh-kelime">
-        <p class="yh-kelime__tarih">14 Kasım 2026</p>
-        <h3 class="yh-kelime__ad">töre</h3>
-        <p class="yh-kelime__govde">Ad "töre" olarak kesinleşti.</p>
-      </li>
-      <li class="yh-kelime">
-        <p class="yh-kelime__tarih">15 Kasım 2026</p>
-        <h3 class="yh-kelime__ad">İlk kod kaydı</h3>
-        <p class="yh-kelime__govde">Kod deposundaki ilk kayıt: töre 0.8.0.</p>
-      </li>
-      <li class="yh-kelime">
-        <p class="yh-kelime__tarih">15 Kasım 2026</p>
-        <h3 class="yh-kelime__ad">Üç ses</h3>
-        <p class="yh-kelime__govde">Kaynak, senin sözün ve yapay zekâ önerisinin ayrı durması ilkesine bu ad verildi.</p>
-      </li>
-      <li class="yh-kelime">
-        <p class="yh-kelime__tarih">26 Kasım 2026</p>
-        <h3 class="yh-kelime__ad">Kapalı deneme</h3>
-        <p class="yh-kelime__govde">15 Aralık'ta az sayıda kişiyle başlayacak deneme kararlaştırıldı.</p>
-      </li>
-      <li class="yh-kelime">
-        <p class="yh-kelime__tarih">26 Kasım 2026</p>
-        <h3 class="yh-kelime__ad">Sayım</h3>
-        <p class="yh-kelime__govde">Gelir ve giderin herkesin önünde sayılacağı bölümün adı.</p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- 06 · Geçmiş sürümler: sekiz durak, soldan sağa eskiden yeniye (açılıştaki yolla aynı yön). -->
-  <section class="sahne sahne--yuzey yh-gecmis" id="gecmis" aria-labelledby="gecmis-baslik">
-    <p class="etiket"><span class="etiket__no" aria-hidden="true">06</span>Geçmiş sürümler · 0.11.0–0.19.0</p>
-    <h2 class="yh-gecmis__baslik" id="gecmis-baslik"><span class="yh-dev">Her sürüm</span> <span class="yh-gecmis__ince">tarihiyle kayıtlı</span></h2>
+  <!-- 03 · Geçmiş sürümler -->
+  <section class="sahne yh-gecmis" id="gecmis" aria-labelledby="gecmis-baslik">
+    <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>Geçmiş sürümler</p>
+    <h2 class="yh-gecmis__baslik" id="gecmis-baslik"><span class="yh-dev">Defterden</span> <span class="yh-gecmis__ince">ortak kaynağa</span></h2>
     <div class="yh-gecmis__yan">
-      <p>Liste 0.11.0'dan başlıyor; kaynak kodu 0.12.0'da ilk kez herkese açıldı. Günlük geliştirme kapalı bir çalışma deposunda yapılır; açık depoda en son sürümün kodu durur. Her sürümün ayrıntısı GitHub'daki sürüm geçmişinde.</p>
+      <p>töre, yapay zekâ konuşmalarındaki kararları kaynaklarıyla tutan kişisel bir defter olarak başladı. Aşağıdakiler o defterin önemli sürümleri; hepsi sürüm geçmişinde. Açık depoda 18 Kasım 2026’dan (0.18.0) önceki kayıtlar yok.</p>
       <ul class="cipler">
-        <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/CHANGELOG.md"><span class="cip__tur">Kanıt</span>Sürüm geçmişi (GitHub)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
-        <li><a class="cip" href="https://github.com/ondersamet97/tore#releases"><span class="cip__tur">Bağlantı</span>Deponun tanıtım sayfası (GitHub)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+        <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/CHANGELOG.md"><span class="cip__tur">Belge</span>Sürüm geçmişi (GitHub)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
       </ul>
     </div>
     <ol class="yh-surumler">
       <li class="yh-surum">
-        <p class="yh-surum__no">0.11.0</p>
+        <p class="yh-surum__no">0.11</p>
         <p class="yh-surum__tarih">15 Kasım 2026</p>
-        <h3 class="yh-surum__ad">Konuya dönüş.</h3>
-        <p>Konu özeti, inceleme kuyruğu ve eski arşivin taşınması.</p>
+        <h3 class="yh-surum__ad">Ön sürümler.</h3>
+        <p>Konuya dönüş, inceleme kuyruğu, eski arşivin taşınması.</p>
       </li>
       <li class="yh-surum yh-surum--acik">
-        <p class="yh-surum__no">0.12.0–0.12.2</p>
+        <p class="yh-surum__no">0.12.1</p>
         <p class="yh-surum__tarih">16 Kasım 2026</p>
         <h3 class="yh-surum__ad">İlk açık kaynak sürüm.</h3>
-        <p>Düşünürler ve rüya defteri. Kaynak kodu 0.12.0'da herkese açıldı; 0.12.1'den beri AGPL-3.0-only lisanslı.</p>
-      </li>
-      <li class="yh-surum">
-        <p class="yh-surum__no">0.13.0</p>
-        <p class="yh-surum__tarih">16 Kasım 2026</p>
-        <h3 class="yh-surum__ad">Düşünce haritam.</h3>
-        <p>Haritanın ilk hâli, görüşleri sınama ve MCP bağdaştırıcısı.</p>
-      </li>
-      <li class="yh-surum">
-        <p class="yh-surum__no">0.14.0</p>
-        <p class="yh-surum__tarih">16 Kasım 2026</p>
-        <h3 class="yh-surum__ad">töre'den çalışmak.</h3>
-        <p>Görevler, iki yönlü MCP ve daha sade bir arayüz. MCP, yapay zekâ araçlarını töre'ye bağlayan bir standart.</p>
-      </li>
-      <li class="yh-surum">
-        <p class="yh-surum__no">0.15.0</p>
-        <p class="yh-surum__tarih">17 Kasım 2026</p>
-        <h3 class="yh-surum__ad">Yapay zekâ kodlama aracı için eklenti, çöp kutusu, temiz başlangıç.</h3>
-      </li>
-      <li class="yh-surum">
-        <p class="yh-surum__no">0.16.0</p>
-        <p class="yh-surum__tarih">18 Kasım 2026</p>
-        <h3 class="yh-surum__ad">Yeni tasarım, Türkçe ve İngilizce.</h3>
-        <p>Arayüz baştan tasarlandı; iki dil geldi.</p>
-      </li>
-      <li class="yh-surum">
-        <p class="yh-surum__no">0.17.0</p>
-        <p class="yh-surum__tarih">18 Kasım 2026</p>
-        <h3 class="yh-surum__ad">Yapay zekâ kodlama aracıyla yapılan konuşmalardan raporlar.</h3>
-        <p>Konuşmalardan öneriler çıkarılır; her öneri senin sözünden birebir alıntı içermek zorunda. Aşılan düşünceler ayrı durur.</p>
+        <p>AGPL-3.0-only. Kod 0.12.0’da PolyForm Noncommercial lisansıyla açılmıştı.</p>
       </li>
       <li class="yh-surum">
         <p class="yh-surum__no">0.18.0</p>
         <p class="yh-surum__tarih">18 Kasım 2026</p>
-        <h3 class="yh-surum__ad">töre haritanla açılıyor.</h3>
-        <p>Düşünce haritası kaydırılıp yakınlaştırılabilen bir tuval oldu; kişilik testi eklendi.</p>
+        <h3 class="yh-surum__ad">Düşünce haritası.</h3>
+        <p>Harita kaydırılabilir bir tuval oldu; kişilik testi eklendi.</p>
       </li>
       <li class="yh-surum yh-surum--son">
         <p class="yh-surum__no">0.19.0</p>
         <p class="yh-surum__tarih">28 Kasım 2026</p>
-        <h3 class="yh-surum__ad">Üç ses veri olarak.</h3>
-        <p>Bağlı yapay zekâ aracı her kaydı sesiyle birlikte okur. Karar ya da itiraz öneren araç, dayandığı alıntıyı göstermek zorunda.</p>
-        <a class="yh-gecmis__sonra" href="#simdi">Sonrası: şimdi<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5M5.5 11 12 4.5l6.5 6.5"/></svg></a>
+        <h3 class="yh-surum__ad">Alıntısız öneri yok.</h3>
+        <p>Karar ya da itiraz öneren yapay zekâ aracı alıntı ve kaynak göstermek zorunda.</p>
       </li>
     </ol>
   </section>
 
-  <!-- 07 · Kanıtlar: iki kart, içerik boyunda. Kanıt türü yalnız dışarıda doğrulanabilen belgeye verilir. -->
-  <section class="sahne yh-kanitlar" id="kanitlar" aria-labelledby="kanitlar-baslik">
-    <p class="etiket"><span class="etiket__no" aria-hidden="true">07</span>Kanıtlar</p>
-    <h2 class="yh-kanitlar__baslik" id="kanitlar-baslik"><span class="yh-dev">Kendin</span> <span class="yh-kanitlar__ince">doğrula</span></h2>
-    <p class="yh-kanitlar__govde">töre'nin masaüstü sürümü senin kararlarını kaynaklarıyla birlikte tutar. töre kendi işini de aynı biçimde tutar: aşağıdaki iki maddeyi GitHub'daki belgelerden kendin doğrulayabilirsin. Bitmemiş işlerin yanında durumu yazılı. GitHub'daki belgeler İngilizce.</p>
+  <!-- 04 · Belgeler -->
+  <section class="sahne sahne--yuzey yh-kanitlar" id="belgeler" aria-labelledby="belgeler-baslik">
+    <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Belgeler</p>
+    <h2 class="yh-kanitlar__baslik" id="belgeler-baslik"><span class="yh-dev">Kendiniz</span> <span class="yh-kanitlar__ince">bakın</span></h2>
+    <p class="yh-kanitlar__govde">Bugün çalışan her şeyin belgesi açık depoda. GitHub’daki belgeler İngilizce.</p>
     <div class="yh-kanitlar__izgara">
       <article class="kanit-kart">
-        <h3 class="kanit-kart__ad"><span class="yh-kalin">Yerel</span> veri</h3>
-        <p>töre'nin masaüstü sürümü kayıtlarını ve düşünce haritanı senin bilgisayarındaki bir klasörde tutar. Şu an bir önizleme, yani erken bir sürüm. Kaynak kodu açık; bunu kendin denetleyebilirsin.</p>
-        <p class="kapsam"><b>Kapsam:</b> Bu, masaüstü sürümü için geçerli. Deneme için: <a href="#deneme">geliştiriliyor</a>.</p>
+        <h3 class="kanit-kart__ad"><span class="yh-kalin">Alıntı</span> ve kaynak kuralı</h3>
+        <p>Bağlı yapay zekâ aracı karar ya da itiraz önerdiğinde alıntı ve kaynak göstermek zorundadır; göstermezse öneri reddedilir.</p>
         <ul class="cipler">
-          <li><a class="cip" href="https://github.com/ondersamet97/tore#principles"><span class="cip__tur">Kanıt</span>“Varsayılan olarak yerel” ilkesi (GitHub)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
-          <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/docs/PREVIEW-ARCHITECTURE.md"><span class="cip__tur">Kanıt</span>Mimari ve veri akışı (GitHub)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/docs/MCP.md"><span class="cip__tur">Belge</span>Yapay zekâ bağlantısı<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/docs/MCP-STRUCTURED-OUTPUT.md"><span class="cip__tur">Belge</span>Kayıt biçimi<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
         </ul>
       </article>
       <article class="kanit-kart">
         <h3 class="kanit-kart__ad"><span class="kanit-kart__ust">Açık kaynak</span> <span class="yh-kalin">AGPL-3.0-only</span></h3>
-        <ol class="yh-lisans">
-          <li><b>0.12.0</b> Kaynak kodu herkese açıldı.</li>
-          <li><b>0.12.1 · 16 Kasım 2026</b> Bu lisansa geçildi.</li>
-          <li><b>25 Kasım 2026</b> Bu lisansta kalma kararı kesinleşti.</li>
-        </ol>
+        <p>Kaynak kodu herkese açık. Lisansın açıklaması Kim geliştiriyor sayfasında.</p>
         <ul class="cipler">
-          <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/LICENSE"><span class="cip__tur">Kanıt</span>Lisans dosyası (GitHub)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
-          <li><a class="cip" href="index.html#lisans"><span class="cip__tur">Bağlantı</span>Lisansın açıklaması<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
+          <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/LICENSE"><span class="cip__tur">Belge</span>Lisans dosyası<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a class="cip" href="kim.html#lisans"><span class="cip__tur">Bağlantı</span>Lisansın açıklaması<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
         </ul>
       </article>
     </div>
-    <p class="not yh-kanitlar__dipnot">töre, yapay zekâ kodlama araçlarının yardımıyla geliştiriliyor.</p>
   </section>
 
   <nav class="devam" aria-labelledby="devam-baslik">
-    <h2 id="devam-baslik">Okumaya devam et</h2>
+    <h2 id="devam-baslik">Okumaya devam edin</h2>
     <ul>
-      <li><a href="katil.html"><span><b>Katıl</b><span>Neden katılmalısın, bugün ne yapabilirsin</span></span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
+      <li><a href="katil.html"><span><b>Katıl</b><span>Deneme, sorular ve iletişim</span></span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
     </ul>
   </nav>
-
 </main>
 
 <footer class="alt">
   <p>töre · Kaynak kodu 0.19.0</p>
-  <p><a href="index.html#lisans">Açık kaynak: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Kaynak kodu (GitHub)</a></p>
+  <p><a href="kim.html#lisans">Açık kaynak: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Kaynak kodu (GitHub)</a></p>
   <p>Bu site çerez ve izleme kullanmaz; dışarıdan hiçbir şey yüklemez.</p>
   <p>Yazı tipi: Literata (SIL Open Font License)</p>
 </footer>

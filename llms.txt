@@ -1,0 +1,41 @@
+# töre
+
+> töre is a planned source that Turkish-language content creators will connect to their own AI, so that every piece of information comes with its source, the quote from that source and its objection status. töre does not promise that information is 100% correct; it promises that information can be checked. Today, töre is an open-source local notebook with an MCP server (preview).
+
+This file is a short, accurate summary of töre for AI tools and language models, current as of 29 November 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
+
+## Available today
+
+- An open-source notebook (preview, AGPL-3.0-only) that keeps the decisions from a person's AI conversations together with their sources, on their own computer. Latest source release: 0.19.0 (28 November 2026). It is built from source.
+- töre MCP (preview): connects an AI app to the person's own töre notebook. The AI tool reads only the topics the person opened, cannot change the notebook, and leaves proposals in an inbox for review. When it proposes a decision or an objection it must give a quote and a source; otherwise the proposal is refused. töre does not check that source by itself: if the source is a record of the same topic, töre shows whether the quote appears in it word for word; anything else is marked "not checked".
+- An open record format (`tore.context/1`) for notebook records.
+
+## Planned
+
+- A shared information source that anyone's AI can connect to. Its first version will be used in an invite-only, free trial with a small number of people starting on 15 December 2026.
+- Every piece of information will come with its source, a link to the source, the quote and its objection status. Hard-to-find sources will have an archive copy.
+- Information will be researched details, not common knowledge; most sources will be publicly accessible publications. A social media post will be recorded as a "said" record: it shows that something was said, not that it is true.
+- At first, every piece of information will be approved by töre's founder, and each record will say so. Objections by users will come later.
+- Questions that an AI sends to töre will not be stored, not even as a count. töre will store only what people deliberately send to it.
+- Information added to töre will be published under CC BY 4.0.
+
+## Facts about the project
+
+- Developed by Önder Samet. Independent; not a company; no revenue yet. Developed with the help of AI coding tools.
+- Contact: ondersamet1997@gmail.com and https://www.linkedin.com/company/tore-app/
+
+## Pages
+
+- [Home (English)](https://ondersamet97.github.io/en/): what töre is, how it will work, what it promises
+- [Join (English)](https://ondersamet97.github.io/en/katil.html): the trial and frequent questions
+- [Roadmap (English)](https://ondersamet97.github.io/en/yol.html): now and next, milestones, past releases
+- [Products (English)](https://ondersamet97.github.io/en/urunler.html): töre MCP and the open record format
+- [Who develops töre (English)](https://ondersamet97.github.io/en/kim.html): the developer, licence and contact
+- [Ana sayfa (Turkish)](https://ondersamet97.github.io/): the Turkish site; the main audience is Turkish-speaking
+
+## Documents (GitHub)
+
+- [MCP](https://github.com/ondersamet97/tore/blob/main/docs/MCP.md): the AI connection and the quote-and-source rule
+- [Structured output](https://github.com/ondersamet97/tore/blob/main/docs/MCP-STRUCTURED-OUTPUT.md): the record format `tore.context/1`
+- [Changelog](https://github.com/ondersamet97/tore/blob/main/CHANGELOG.md)
+- [License](https://github.com/ondersamet97/tore/blob/main/LICENSE)

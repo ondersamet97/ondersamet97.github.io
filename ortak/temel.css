@@ -13,7 +13,7 @@
      --okru         "geliştiriliyor", durum
      --mercan       az kullanılır: itiraz, çürüme
    Ara ton, saydamlık ve geçiş gerekiyorsa bu değişkenlerden color-mix() ile türet; sabit renk kodu yazma.
-   Koyu tema varsayılandır (Türkçe "töre"). <html class="acik"> açık temadır (İngilizce "tore"). */
+   Koyu tema varsayılandır. <html class="acik"> açık temadır; site bugün yalnız koyu temayı kullanıyor. */
 
 @font-face {
   font-family: "Literata";

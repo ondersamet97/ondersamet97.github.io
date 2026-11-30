@@ -188,3 +188,15 @@
     });
   });
 })();
+
+/* Bağlantıyla gelinen kapalı soruyu (details) aç. */
+(function () {
+  "use strict";
+  function soruyuAc() {
+    if (!location.hash) { return; }
+    var hedef = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (hedef && hedef.tagName === "DETAILS") { hedef.open = true; hedef.scrollIntoView(); }
+  }
+  soruyuAc();
+  window.addEventListener("hashchange", soruyuAc);
+})();
