@@ -1,0 +1,77 @@
+/* töre · Sahne: Bağlam katmanı sayfası (stil.css'ten sonra yüklenir).
+   Sayfa ana sayfanın düzenini kullanır (body.sayfa--ana); burada yalnız iki ek var:
+   - Katıl'ın sol çizgisi bu sayfanın sloganına göre hesaplanır,
+   - "Modelin töre'den aldığı kayıt": modelin gördüğü bilgi kaydı, alan alan.
+   Yalnız palet değişkenleri, yalnız Literata. */
+
+/* ---------- İlk ekran: Katıl, sloganla aynı sol çizgide ----------
+   Ana sayfada slogan bloğunun genişliği en uzun satırdır (11,875 em). Bu sayfanın en uzun
+   satırı "bağlam katmanı." yaklaşık 8,3 em; alt metin de bu genişliğe sığdırılır, böylece
+   blok genişliği sloganınki olur ve Katıl aynı formülle hizalanır. */
+
+.sayfa--baglam { --slogan-b: clamp(32px, min(5vw, calc(var(--vh) * 8.5)), 84px); }
+@media (min-width: 761px) {
+  .sayfa--baglam .perde--a .perde__metin { max-width: calc(8.3 * var(--slogan-b)); }
+  .sayfa--baglam .perde--a .secenek--katil .secenek__ic {
+    padding-left: max(var(--kenar), calc((100vw * 2.35 / 3.35 - 8.3 * var(--slogan-b)) / 2));
+  }
+}
+
+/* ---------- Bilgi kaydı: alanlar ---------- */
+
+.baglam-kaydi__alanlar {
+  margin: 0;
+  padding: 6px 22px;
+  border-radius: 20px;
+  background: var(--kart);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--kobalt) 55%, var(--cizgi)), 0 20px 44px -24px var(--golge);
+}
+.baglam-kaydi__alan {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: baseline;
+  padding: 11px 0;
+}
+.baglam-kaydi__alan + .baglam-kaydi__alan { border-top: 1px solid var(--ince-cizgi); }
+.baglam-kaydi__alan dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--soluk);
+}
+.baglam-kaydi__alan dt::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--kobalt) 70%, transparent);
+}
+.baglam-kaydi__alan dd {
+  margin: 0;
+  font-size: var(--govde);
+  line-height: 1.35;
+}
+.baglam-kaydi__alan--bilgi dd {
+  font-size: clamp(18px, 1.5vw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.baglam-kaydi__alinti {
+  font-style: italic;
+  color: color-mix(in srgb, var(--kirik-beyaz) 82%, var(--murekkep));
+}
+.baglam-kaydi__alan a { color: var(--kobalt); }
+.baglam-kaydi__alan .durum { vertical-align: baseline; }
+
+@media (max-width: 760px) {
+  .baglam-kaydi__alanlar { padding: 4px 16px; }
+  .baglam-kaydi__alan { grid-template-columns: 5.6em minmax(0, 1fr); column-gap: 12px; padding: 10px 0; }
+  .baglam-kaydi__alan dt { font-size: 12px; letter-spacing: .06em; }
+}

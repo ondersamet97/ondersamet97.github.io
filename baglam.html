@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://ondersamet97.github.io/baglam.html">
+<link rel="icon" href="marka/favicon.svg" type="image/svg+xml">
+<title>töre · Yapay zekâ için bağlam katmanı</title>
+<meta name="description" content="töre, yapay zekânıza bağlanır ve ona doğru bağlamı verir: bilgi, kaynağı, alıntısı ve itiraz durumu bir arada. Deneme 15 Aralık 2026’da başlıyor.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="töre">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="töre · Yapay zekâ için bağlam katmanı">
+<meta property="og:description" content="töre, yapay zekânıza bağlanır ve ona doğru bağlamı verir: bilgi, kaynağı, alıntısı ve itiraz durumu bir arada.">
+<meta property="og:url" content="https://ondersamet97.github.io/baglam.html">
+<meta property="og:image" content="https://ondersamet97.github.io/marka/paylasim-baglam.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="töre: Yapay zekâ için bağlam katmanı.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="ortak/temel.css">
+<link rel="stylesheet" href="stil.css?s=5">
+<link rel="stylesheet" href="stil/baglam.css?s=1">
+<script src="betik.js?s=5" defer></script>
+</head>
+<body class="sayfa--ana sayfa--baglam">
+<a class="atla" href="#icerik">İçeriğe geçin</a>
+
+<header class="ust ust--yalin">
+  <div class="ust__sol">
+    <a class="ust__marka" href="index.html" aria-label="töre ana sayfa">töre</a>
+  </div>
+  <div class="ust__sag">
+    <a class="ust__katil" href="katil.html">Katıl</a>
+  </div>
+</header>
+
+<main id="icerik">
+
+  <!-- İlk ekran: slogan, sağda modelin aldığı örnek kayıt; sol altta Katıl, sağ altta Bilgi al. -->
+  <section class="perde perde--a" aria-labelledby="baslik">
+    <div class="perde__ust">
+      <p class="perde__durum"><span class="secenek__rozet secenek__rozet--plan">Planlanıyor · Deneme 15 Aralık’ta başlıyor</span></p>
+      <h1 class="perde__baslik" id="baslik">Yapay zekâ için<br> bağlam katmanı.</h1>
+      <p class="perde__metin">töre, yapay zekânıza bağlanır ve ona doğru bağlamı verir: bilgi, kaynağı, alıntısı ve itiraz durumu bir arada.</p>
+    </div>
+
+    <a class="secenek secenek--katil" href="katil.html" data-secenek="katil" data-perde>
+      <span class="secenek__ic">
+        <span class="secenek__ad">Katıl</span>
+        <span class="secenek__ok" aria-hidden="true"><svg class="ok" viewBox="0 0 24 24" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></span>
+      </span>
+    </a>
+
+    <div class="perde__sag">
+      <figure class="ornek-kayit" aria-label="Modelin aldığı örnek bağlam">
+        <p class="ornek-kayit__etiket">Örnek bağlam · Felsefe</p>
+        <p class="ornek-kayit__bilgi">Descartes’ın ünlü sözü ilk olarak Fransızca yayımlandı (1637).</p>
+        <p class="ornek-kayit__alinti" lang="fr">“je pense, donc je suis”</p>
+        <a class="ornek-kayit__kaynak" href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie">René Descartes, <i lang="fr">Discours de la méthode</i>, 4.&nbsp;bölüm&nbsp;↗</a>
+        <p class="ornek-kayit__durum">Kurucu onayı · itiraz yok</p>
+      </figure>
+      <a class="secenek secenek--bilgi" href="#sorun" data-secenek="bilgi">
+        <span class="secenek__ic">
+          <span class="secenek__ad">Bilgi al</span>
+          <span class="secenek__alt">Bağlam katmanı nedir, modele ne verir?</span>
+          <span class="secenek__ok" aria-hidden="true"><svg class="ok" viewBox="0 0 24 24" focusable="false"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <div class="bilgi-alani">
+
+    <!-- 01 · Sorun: modelin bilgisi dayanaksız; uzun bağlam da çözüm değil. -->
+    <section class="sahne sahne--sorun" id="sorun" aria-labelledby="sorun-baslik">
+      <p class="etiket"><span class="etiket__no" aria-hidden="true">01</span>Sorun</p>
+      <h2 class="sorun__baslik" id="sorun-baslik"><span class="ince">Modelin bilgisi var,</span> <span class="anahtar">dayanağı yok</span></h2>
+      <div class="sorun__govde">
+        <p>Model, hiç yayımlanmamış bir yayını kaynak diye gösterebilir.<sup><a href="#k1" aria-label="Kaynak 1">1</a></sup> Az bilinen ayrıntılarda daha sık yanılır.<sup><a href="#k2" aria-label="Kaynak 2">2</a></sup> Bildikleri de eğitildiği günde kalır.<sup><a href="#k3" aria-label="Kaynak 3">3</a></sup></p>
+        <p>Önüne daha çok metin koymak da yetmez: modeller uzun bir girdinin ortasındaki bilgiyi daha zor kullanır.<sup><a href="#k4" aria-label="Kaynak 4">4</a></sup> Doğru kaynaktan getirilen bilgiyle kurulan cevaplar ise daha somut ve olgulara daha bağlıdır.<sup><a href="#k5" aria-label="Kaynak 5">5</a></sup></p>
+      </div>
+      <figure class="karisik-kayit">
+        <p class="kk__bas"><span>Model, bağlamsız</span><span class="kk__rozet">örnek</span></p>
+        <ul class="kk__satirlar">
+          <li><span class="kk__kim">Kaynak?</span><span class="kk__soz">“Descartes, ‘Düşünüyorum, öyleyse varım’ sözünü ilk kez Latince yazdı: cogito, ergo sum.”</span></li>
+        </ul>
+        <figcaption>Akıcı bir cümle; ama dayanağı yok ve yanlış. Aynı soru, töre’nin bağlamıyla bir sonraki bölümde.</figcaption>
+      </figure>
+      <ol class="kaynakca" aria-label="Kaynaklar">
+        <li id="k1">Agrawal, A., Suzgun, M., Mackey, L. ve Kalai, A. T. (2023). <a href="https://arxiv.org/abs/2305.18248" lang="en">Do Language Models Know When They’re Hallucinating References?</a> arXiv:2305.18248.</li>
+        <li id="k2">Kandpal, N., Deng, H., Roberts, A., Wallace, E. ve Raffel, C. (2022). <a href="https://arxiv.org/abs/2211.08411" lang="en">Large Language Models Struggle to Learn Long-Tail Knowledge</a>. arXiv:2211.08411.</li>
+        <li id="k3">Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D. ve Van Durme, B. (2024). <a href="https://arxiv.org/abs/2403.12958" lang="en">Dated Data: Tracing Knowledge Cutoffs in Large Language Models</a>. arXiv:2403.12958.</li>
+        <li id="k4">Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F. ve Liang, P. (2023). <a href="https://arxiv.org/abs/2307.03172" lang="en">Lost in the Middle: How Language Models Use Long Contexts</a>. arXiv:2307.03172.</li>
+        <li id="k5">Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S. ve Kiela, D. (2020). <a href="https://arxiv.org/abs/2005.11401" lang="en">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>. arXiv:2005.11401.</li>
+      </ol>
+    </section>
+
+    <!-- 02 · Katman: solda üç adım, sağda modelin gördüğü kayıt alanları. -->
+    <section class="sahne sahne--yuzey sahne--nasil" id="katman" aria-labelledby="katman-baslik">
+      <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>Katman</p>
+      <figure class="motif motif--blok motif--goz" aria-hidden="true"><span class="motif__sekil"></span></figure>
+      <h2 class="nasil__baslik" id="katman-baslik"><span class="agir">Model sorar,</span> <span class="hafif">töre bağlam verir</span></h2>
+      <p class="durum-satiri nasil__durum"><span class="durum durum--okru">Planlanıyor</span></p>
+      <div class="nasil__sol">
+        <dl class="uc-ses uc-ses--adim">
+          <div class="ses ses--kaynak">
+            <dt>Bağlayın</dt>
+            <dd>töre’yi MCP ile kullandığınız yapay zekâ uygulamasına ekleyin.</dd>
+          </div>
+          <div class="ses ses--soz">
+            <dt>Sorar</dt>
+            <dd>Modeliniz bir bilgiye ihtiyaç duyduğunda töre’ye sorar.</dd>
+          </div>
+          <div class="ses ses--yz">
+            <dt>Dayanakla cevaplar</dt>
+            <dd>töre bilgiyi ayrı alanlarıyla verir; model cevabını bu kayda dayandırır ve kaynağını gösterir.</dd>
+          </div>
+        </dl>
+        <p class="nasil__govde">töre yorum üretmez; modelin önüne kontrol edilebilir bir dayanak koyar. Bir paylaşım bir şeyin söylendiğini gösterir, doğru olduğunu değil; töre bu ikisini ayrı kayıt türü olarak tutar.</p>
+      </div>
+      <figure class="kayit baglam-kaydi">
+        <p class="kayit__bas"><span>Modelin töre’den aldığı kayıt</span><span class="kayit__rozet">örnek</span></p>
+        <dl class="baglam-kaydi__alanlar">
+          <div class="baglam-kaydi__alan baglam-kaydi__alan--bilgi">
+            <dt>bilgi</dt>
+            <dd>Descartes’ın sözü ilk olarak Fransızca yayımlandı (1637).</dd>
+          </div>
+          <div class="baglam-kaydi__alan">
+            <dt>alıntı</dt>
+            <dd class="baglam-kaydi__alinti" lang="fr">“je pense, donc je suis”</dd>
+          </div>
+          <div class="baglam-kaydi__alan">
+            <dt>kaynak</dt>
+            <dd>René Descartes, <i lang="fr">Discours de la méthode</i>, 4. bölüm</dd>
+          </div>
+          <div class="baglam-kaydi__alan">
+            <dt>bağlantı</dt>
+            <dd><a href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie">fr.wikisource.org&nbsp;↗</a></dd>
+          </div>
+          <div class="baglam-kaydi__alan">
+            <dt>tür</dt>
+            <dd>Yayın</dd>
+          </div>
+          <div class="baglam-kaydi__alan">
+            <dt>onay</dt>
+            <dd><span class="durum">Kurucu onayı</span></dd>
+          </div>
+          <div class="baglam-kaydi__alan">
+            <dt>itiraz</dt>
+            <dd>Yok</dd>
+          </div>
+        </dl>
+        <figcaption>Model düz bir metin değil, ayrı alanlar görür: neyin bilgi, neyin alıntı, neyin kaynak olduğunu bilir. Alanlar, planlanan bilgi kaydının alanlarıdır.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 03 · Fark: daha uzun değil, daha doğru bağlam; iki kart. -->
+    <section class="sahne sahne--guven" id="fark" aria-labelledby="fark-baslik">
+      <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>Fark</p>
+      <h2 class="guven__baslik" id="fark-baslik"><span class="agir">Daha uzun değil,</span> <span class="hafif">daha doğru bağlam</span></h2>
+      <p class="guven__govde">töre doğruluk sözü vermez; modelin dayandığı bilgiyi açık eder. Kontrol etmek size kalır. <a href="katil.html#olcutler">Bilgi töre’ye nasıl girer?</a></p>
+      <div class="guven__izgara">
+        <article class="kanit-kart">
+          <h3 class="kanit-kart__ad"><span class="agir">töre</span> bağlamı</h3>
+          <ul class="soz-liste">
+            <li>Kısa: yalnız sorulan bilgi gelir.</li>
+            <li>Bilgi, alıntı ve kaynak ayrı alanlarda durur.</li>
+            <li>Kimin onayladığı ve itiraz olup olmadığı yazar.</li>
+            <li>Kaynağa giden bağlantı gösterilir; zor bulunan kaynakların arşiv kopyası tutulur.</li>
+            <li>Yapay zekânızın töre’ye sorduğu sorular saklanmaz.</li>
+          </ul>
+        </article>
+        <article class="kanit-kart kanit-kart--surec">
+          <h3 class="kanit-kart__ad hafif">Ham bağlam</h3>
+          <ul class="soz-liste">
+            <li>Uzun sohbet geçmişleri ve yapıştırılmış belgeler.</li>
+            <li>Alıntı, yorum ve tahmin iç içe.</li>
+            <li>Hangi cümlenin nereden geldiği belli değil.</li>
+            <li>Her konuşmada baştan yüklenir.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 · Bugün ve sırada -->
+    <section id="bugun" aria-labelledby="bugun-baslik">
+      <h2 class="gizli" id="bugun-baslik">Bugün ve sırada</h2>
+      <div class="sahne sahne--bolunmus">
+        <div class="bolum bolum--bugun">
+          <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Bugün ve sırada</p>
+          <p class="durum-satiri"><span class="durum">Bugün var</span></p>
+          <h3 class="bolum__ad agir">töre MCP (önizleme)</h3>
+          <p class="bolum__govde">Yapay zekâ uygulamanızı kendi töre defterinize bağlar. Model yalnız açtığınız konuları okur ve defteri değiştiremez; karar önerirken alıntı ve kaynak göstermezse öneri reddedilir. <a href="urunler.html">Ürünler</a></p>
+        </div>
+        <div class="bolum bolum--deneme">
+          <p class="durum-satiri"><span class="durum durum--okru">Planlanıyor</span></p>
+          <h3 class="bolum__ad hafif">Ortak bilgi kaynağı</h3>
+          <p class="bolum__govde">Aynı bağlantı, herkesin kendi yapay zekâsına ekleyebileceği ortak bir bilgi kaynağına açılıyor. İlk sürüm 15 Aralık’taki ücretsiz, davetli denemeyle geliyor. <a href="yol.html">Yol haritası</a></p>
+        </div>
+      </div>
+    </section>
+
+  <!-- 05 · Katıl: perde yeniden açılır. -->
+  <section class="sahne sahne--kapanis" id="katil-son" aria-labelledby="son-baslik">
+    <p class="etiket kapanis__etiket"><span class="etiket__no" aria-hidden="true">05</span>Katıl</p>
+    <figure class="motif motif--blok motif--perde motif--bukagi" aria-hidden="true"><span class="motif__sekil"></span></figure>
+    <h2 class="kapanis__baslik" id="son-baslik">töre’ye katılın</h2>
+    <p class="kapanis__govde">Yapay zekâ ürünü geliştiriyor, bu alana yatırım yapıyor ya da yapay zekâyla Türkçe içerik üretiyorsanız yazın. Deneme ücretsiz, davetle ve az sayıda kişiyle başlıyor.</p>
+    <a class="dugme dugme--perde kapanis__dugme" href="katil.html#nasil-katilinir">Katıl<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+  </section>
+
+  </div>
+
+</main>
+
+<footer class="alt">
+  <p>töre · Kaynak kodu 0.19.0</p>
+  <p><a href="index.html">Ana sayfa</a><span aria-hidden="true">·</span><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html">Yol haritası</a><span aria-hidden="true">·</span><a href="kim.html">Kim geliştiriyor</a></p>
+  <p><a href="kim.html#lisans">Açık kaynak: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Kaynak kodu (GitHub)</a></p>
+  <p>Bu site çerez ve izleme kullanmaz; dışarıdan hiçbir şey yüklemez.</p>
+  <p>Yazı tipi: Literata (SIL Open Font License)</p>
+</footer>
+
+</body>
+</html>
