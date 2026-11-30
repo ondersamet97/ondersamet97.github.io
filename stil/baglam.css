@@ -7,13 +7,19 @@
 /* ---------- İlk ekran: Katıl, sloganla aynı sol çizgide ----------
    Ana sayfada slogan bloğunun genişliği en uzun satırdır (11,875 em). Bu sayfanın en uzun
    satırı "bağlam katmanı." yaklaşık 8,3 em; alt metin de bu genişliğe sığdırılır, böylece
-   blok genişliği sloganınki olur ve Katıl aynı formülle hizalanır. */
+   blok genişliği sloganınki olur ve Katıl aynı formülle hizalanır.
+   İngilizcede en uzun satır "A context layer" yaklaşık 7,3 em. */
 
-.sayfa--baglam { --slogan-b: clamp(32px, min(5vw, calc(var(--vh) * 8.5)), 84px); }
+.sayfa--baglam {
+  --slogan-b: clamp(32px, min(5vw, calc(var(--vh) * 8.5)), 84px);
+  --slogan-em: 8.3;
+}
+.sayfa--baglam:lang(en) { --slogan-em: 7.3; }
 @media (min-width: 761px) {
-  .sayfa--baglam .perde--a .perde__metin { max-width: calc(8.3 * var(--slogan-b)); }
-  .sayfa--baglam .perde--a .secenek--katil .secenek__ic {
-    padding-left: max(var(--kenar), calc((100vw * 2.35 / 3.35 - 8.3 * var(--slogan-b)) / 2));
+  .sayfa--baglam .perde--a .perde__metin { max-width: calc(var(--slogan-em) * var(--slogan-b)); }
+  .sayfa--baglam .perde--a .secenek--katil .secenek__ic,
+  .sayfa--baglam .perde--a .secenek--katil .secenek__ic:lang(en) {
+    padding-left: max(var(--kenar), calc((100vw * 2.35 / 3.35 - var(--slogan-em) * var(--slogan-b)) / 2));
   }
 }
 
