@@ -80,7 +80,7 @@
   font-style: italic;
   color: color-mix(in srgb, var(--kirik-beyaz) 82%, var(--murekkep));
 }
-.sayfa--baglam .baglam-kaydi__alan a { color: var(--kobalt); }
+.sayfa--baglam .baglam-kaydi__alan a { color: var(--vurgu); }
 
 /* ---------- Satır kırılımı ----------
    Paragraf, liste, tanım ve alt yazıda son satıra tek sözcük düşmez (stil.css'teki ortak kural).

@@ -1,0 +1,942 @@
+/* töre · seçim denemesi (1 Aralık 2026): Önder'in beş denemeden seçtiği 15 öğe, ana sayfanın kopyasında.
+   stil.css'ten sonra yüklenir; ona dokunmaz, yalnız üstüne yazar. Yalnız palet değişkenleri (ara tonlar
+   color-mix ile) ve Literata. Yeni yazı ölçeği yok: boylar stil.css'in değişkenlerinden (--govde,
+   --govde-b, --kucuk, --sahne-baslik) ve sayfada zaten geçen küçük boylardan (13, 14, 15 px) gelir.
+   Ürün penceresi bir arayüz örneği olduğu için 14 px tabanlıdır.
+
+   İçindekiler
+   1. Ölçülü hareket: ilk ekranın girişi, töre bandının ışığı, dalgalanan başlık, saten doku
+   2. Ürün penceresi (ilk ekran, sağ sütun)
+   3. Alan adlı kayıt (pencerede ve 01'deki sahnede)
+   4. Aynı soru iki kez (01)
+   5. 02 ve 03: örneksiz not, akış çizimi
+   6. Yerinde sorular (açık)
+   7. Durum çizgisi (04)
+   8. Katılma bloğu ve paylaşma metni (05)
+   9. Teknik: dokunma alanı, okunmayan süsler */
+
+
+/* ---------- 1. Ölçülü hareket ---------- */
+
+/* İlk ekran bir kez, satır satır girer: rozet, sloganın iki satırı, alt metin; pencere yerine oturur,
+   sonra iki eylem. Yalnız CSS: betik yoksa da oynar ve içerik tam görünerek biter. Hareket azaltma
+   istenmişse hiç oynamaz (stil.css'teki genel kural da bütün canlanma ve geçişleri kapatır). */
+.perde__baslik > [data-giris] { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .sayfa--ana .perde--a [data-giris] { animation: secim-yuksel .9s cubic-bezier(.22, 1, .36, 1) both; }
+  .sayfa--ana .perde--a [data-giris="0"] { animation-delay: .06s; }
+  .sayfa--ana .perde--a [data-giris="1"] { animation-delay: .17s; }
+  .sayfa--ana .perde--a [data-giris="2"] { animation-delay: .28s; }
+  .sayfa--ana .perde--a [data-giris="3"] { animation-delay: .39s; }
+  .sayfa--ana .perde--a [data-giris="4"] { animation: secim-otur 1.1s cubic-bezier(.22, 1, .36, 1) .3s both; }
+  .sayfa--ana .perde--a [data-giris="5"] { animation-delay: .62s; }
+  /* Pencerede soru sorulur, yapay zekâ töre'ye sorar, kayıt gelir: bir kez, girişin hemen ardından. */
+  .pencere__soru { animation: secim-yuksel .5s cubic-bezier(.22, 1, .36, 1) 1s both; }
+  .pencere__arac { animation: secim-belir .45s ease 1.6s both; }
+  .pencere .kayit { animation: secim-yuksel .6s cubic-bezier(.22, 1, .36, 1) 2.05s both; }
+}
+@keyframes secim-yuksel {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes secim-otur {
+  from { opacity: 0; transform: scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes secim-belir {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* töre'nin bandı (01) ışık alır: ekrana girince karanlıktan mürekkep zemine döner, çizgisi vurgu
+   rengini alır; bir kez. Varsayılan hâli ışıklıdır: betik yoksa, hareket azaltılmışsa ya da bant sayfa
+   açılırken zaten görünüyorsa ışık baştan yanık. Bekleme sınıfını secim.js koyar ve kaldırır. */
+@media (prefers-reduced-motion: no-preference) {
+  .replik--tore.isik-bekliyor { background-color: transparent; border-top-color: var(--cizgi); }
+  .replik--tore.isik-yaniyor { animation: secim-isik .76s cubic-bezier(.16, 1, .3, 1) .2s backwards; }
+}
+@keyframes secim-isik {
+  from { background-color: transparent; border-top-color: var(--cizgi); }
+}
+
+/* 01'in başlığı imleç üstünde gezdikçe su gibi dalgalanır (SVG süzgeci, index.html'in sonunda);
+   imleç durunca yatışır ve süzgeç kalkar, yazı yine keskin. Yalnız ince imleçte ve geniş ekranda;
+   sınıfı secim.js koyar. Süzgeç tanımı yer kaplamaz. */
+.sivi-tanim {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.sivi-akiyor { filter: url("#sivi"); }
+
+/* Saten doku: kapanış perdesinde (sayfadaki ikinci mavi alan) perde mavisinin iki tonu ve sıcak bir
+   (vurgu rengi) parıltı iki katmanda, ters yönlere yavaşça kayar. Katmanlar yalnız transform ile yürür. Betik yoksa
+   ya da hareket azaltılmışsa doku durgundur; akarken perdenin sağ üst köşesindeki düğme durdurur.
+   Perde ekrandan çıkınca doku kendiliğinden bekler. */
+.sayfa--ana .sahne--kapanis { isolation: isolate; }
+/* Mutlak konumlu çocuklar ızgara çizgisine değil, perdenin kenarına göre yerleşir. */
+.saten,
+.saten-dugme { grid-area: auto; }
+.saten {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.saten::before,
+.saten::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+}
+.saten::before {
+  background:
+    radial-gradient(55% 40% at 76% 10%, color-mix(in srgb, var(--vurgu) 16%, transparent), transparent 70%),
+    linear-gradient(116deg,
+      var(--perde-derin) 0%,
+      var(--perde) 16%,
+      var(--perde-derin) 31%,
+      var(--perde) 46%,
+      color-mix(in srgb, var(--perde) 80%, var(--vurgu)) 53%,
+      var(--perde) 60%,
+      var(--perde-derin) 78%,
+      var(--perde) 100%);
+  opacity: .9;
+}
+.saten::after {
+  background: linear-gradient(64deg,
+    transparent 20%,
+    color-mix(in srgb, var(--perde-yazi) 6%, transparent) 33%,
+    transparent 46%,
+    transparent 58%,
+    color-mix(in srgb, var(--vurgu) 12%, transparent) 71%,
+    transparent 84%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .saten-akar .saten::before { animation: secim-saten-a 36s ease-in-out infinite alternate; }
+  .saten-akar .saten::after { animation: secim-saten-b 52s ease-in-out infinite alternate; }
+  .saten-durdu .saten::before,
+  .saten-durdu .saten::after,
+  .saten-uyur .saten::before,
+  .saten-uyur .saten::after { animation-play-state: paused; }
+}
+@keyframes secim-saten-a {
+  from { transform: translate3d(-7%, -2%, 0); }
+  to { transform: translate3d(7%, 3%, 0); }
+}
+@keyframes secim-saten-b {
+  from { transform: translate3d(6%, 3%, 0); }
+  to { transform: translate3d(-6%, -2%, 0); }
+}
+/* Duraklatma düğmesi (secim.js ekler; döngü yalnız betikle aktığı için düğme de yalnız betikle var). */
+.saten-dugme {
+  position: absolute;
+  z-index: 2;
+  top: clamp(14px, calc(var(--vh) * 2.6), 28px);
+  right: var(--kenar);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--perde-yazi) 8%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--perde-cizgi);
+  color: var(--perde-yazi);
+  cursor: pointer;
+}
+.saten-dugme:hover { box-shadow: inset 0 0 0 1.5px var(--perde-yazi); }
+.saten-dugme[hidden] { display: none; }
+.saten-dugme svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.saten-dugme .saten-dugme__oynat { display: none; }
+.saten-dugme .saten-dugme__oynat path { fill: currentColor; }
+.saten-dugme[aria-pressed="true"] .saten-dugme__dur { display: none; }
+.saten-dugme[aria-pressed="true"] .saten-dugme__oynat { display: block; }
+
+
+/* ---------- 2. Ürün penceresi ----------
+   İlk ekranın sağ sütununda, tek başına duran örnek kaydın yerinde: "Yapay zekâ uygulamanız" adlı yalın
+   bir pencere (sentetik örnek). İnce çizgi çerçeve, gölge yok. İçinde soru sorulur, yapay zekâ
+   (turkuaz: yapay zekânın sesi) töre'ye sorar, alan adlı töre kaydı gelir. Geniş ekranda slogan bloğu
+   ile pencere aynı satırda, ikisinin ortası aynı çizgide (slogan mavi alanın ortasında kalır). Dar
+   sütunda (tablet) alan adları değerin üstüne geçer (kap sorgusu). */
+.pencere {
+  container-type: inline-size;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--kirik-beyaz) 16%, transparent);
+  border-radius: 10px;
+  background: var(--gece);
+  color: var(--kirik-beyaz);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: start;
+  overflow: hidden;
+}
+.pencere__cubuk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-height: 40px;
+  padding: 8px 12px 8px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--kirik-beyaz) 12%, transparent);
+}
+.pencere__noktalar { display: inline-flex; gap: 5px; }
+.pencere__noktalar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--kirik-beyaz) 18%, transparent);
+}
+.pencere__ad { font-size: 13px; font-weight: 650; }
+.pencere__etiket {
+  margin-left: auto;
+  padding: 1px 9px;
+  border: 1px dashed color-mix(in srgb, var(--kirik-beyaz) 34%, transparent);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--soluk);
+  white-space: nowrap;
+}
+.pencere__govde {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+.pencere__soru {
+  justify-self: end;
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 12px 12px 4px 12px;
+  background: color-mix(in srgb, var(--kirik-beyaz) 8%, var(--gece));
+}
+.pencere__arac {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--turkuaz);
+}
+
+@media (min-width: 761px) {
+  .perde--a .perde__ust { align-self: center; }
+  .perde--a .pencere {
+    position: relative;
+    z-index: 1;
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
+    margin: 0 var(--bilgi-ic);
+  }
+}
+/* Telefon: slogan, pencere, Katıl, Bilgi al sırayla; pencere mavi perdenin üstünde. */
+@media (max-width: 760px) {
+  .perde--a .pencere {
+    position: relative;
+    z-index: 1;
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    margin: 22px var(--kenar);
+  }
+}
+
+
+/* ---------- 3. Alan adlı kayıt ----------
+   töre'nin yalın kaydı: kutu yok; üstte ince çizgi ve noktalı küçük etiket. Alanlar adlarıyla (Bilgi,
+   Alıntı, Kaynak, Onay, İtiraz) ve aralarında ince çizgiyle. Bilgi kalın, alıntı eğik, kaynak vurgu
+   renginde bağlantı. Pencerede küçük, 01'deki sahnede gövde boyunda. */
+.kayit {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--kirik-beyaz) 14%, transparent);
+}
+.kayit__etiket {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  color: var(--soluk);
+}
+.kayit__etiket::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: calc((1.45em - 8px) / 2);
+  border-radius: 50%;
+  background: var(--vurgu);
+}
+.kayit__alanlar { margin-top: 6px; }
+.kayit__alanlar > div {
+  display: grid;
+  grid-template-columns: 4.6em minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid color-mix(in srgb, var(--kirik-beyaz) 9%, transparent);
+}
+.kayit__alanlar > div:first-child { border-top: 0; }
+.kayit__alanlar dt {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--soluk);
+}
+.kayit__alanlar dd { min-width: 0; }
+.kayit__bilgi dd {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.005em;
+}
+.kayit__alinti {
+  font-style: italic;
+  color: color-mix(in srgb, var(--kirik-beyaz) 82%, var(--murekkep));
+}
+.kayit__alanlar a {
+  color: var(--vurgu);
+  text-underline-offset: .2em;
+}
+/* Dar pencerede (telefon, tablet): süs noktaları kalkar, ad ve etiket tek satırda kalır; satırlar
+   biraz sıkışır. En dar sütunda alan adı değerin üstüne geçer. */
+@container (max-width: 345px) {
+  .pencere__noktalar { display: none; }
+  .pencere__govde { gap: 10px; padding: 12px; }
+  .kayit__alanlar > div { padding-block: 6px; }
+}
+/* İngilizce ana sayfada alan adları daha uzun ("Information"): ad sütunu genişler. */
+.kayit__alanlar:lang(en) > div { grid-template-columns: 6.4em minmax(0, 1fr); }
+.replik--tore .kayit__alanlar:lang(en) > div { grid-template-columns: 6.6em minmax(0, 1fr); }
+@container (max-width: 300px) {
+  .kayit__alanlar > div,
+  .kayit__alanlar:lang(en) > div { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
+}
+
+
+/* ---------- 4. Aynı soru iki kez (01) ----------
+   Oyun metni gibi: solda konuşan, sağda söz. Önce yapay zekâ (turkuaz; "Kaynak yok" mercan), sonra
+   töre ışık alan bantta, kaydın kendisiyle. Örnek kayıt sayfada ilk ekrandaki pencereden başka yalnız
+   burada geçer. Bant bölümün kenar boşluğuna biraz taşar. */
+.sayfa--ana .sahne--sorun > .iki { margin-top: clamp(40px, calc(var(--vh) * 6.4), 72px); }
+.iki__yonerge {
+  max-width: 46em;
+  font-size: var(--kucuk);
+  line-height: 1.5;
+  color: var(--soluk);
+}
+/* Bandın ardından gelen yönerge (2. turda kaynak listesi sahnenin içine alındı; görünüm aynı). */
+.replik + .iki__yonerge { margin-top: 16px; }
+.replik {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 10.5rem) minmax(0, 44em);
+  column-gap: var(--aralik);
+  align-items: baseline;
+  margin-top: 14px;
+  padding-block: 16px 18px;
+  border-top: 1px solid var(--cizgi);
+}
+.replik__kim {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--kucuk);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.replik__alt {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--soluk);
+}
+.replik--yz .replik__kim,
+.replik__cumle { color: var(--turkuaz); }
+.replik__cumle { font-size: var(--govde-b); line-height: 1.4; }
+.replik__durum {
+  margin-top: 8px;
+  font-size: var(--kucuk);
+  line-height: 1.45;
+  color: var(--soluk);
+}
+.replik__yok { font-weight: 700; color: var(--mercan); }
+.replik--tore {
+  --tasma: clamp(12px, 1.5vw, 22px);
+  margin-inline: calc(-1 * var(--tasma));
+  padding-inline: var(--tasma);
+  border-top-color: var(--vurgu);
+  background-color: var(--murekkep);
+}
+.replik--tore .replik__kim { color: var(--vurgu); }
+.replik--tore .kayit__alanlar { margin-top: 0; }
+.replik--tore .kayit__alanlar > div {
+  grid-template-columns: 5.4em minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 9px 0;
+  border-top-color: color-mix(in srgb, var(--kirik-beyaz) 10%, transparent);
+}
+.replik--tore .kayit__alanlar > div:first-child { padding-top: 0; }
+.replik--tore .kayit__alanlar dt { font-size: var(--kucuk); }
+.replik--tore .kayit__alanlar dd { font-size: var(--govde); line-height: 1.45; }
+.replik--tore .kayit__bilgi dd { font-size: var(--govde-b); line-height: 1.3; }
+.iki sup { font-size: .62em; line-height: 0; }
+.iki sup a { padding: 0 2px; color: var(--vurgu); text-decoration: none; }
+@media (min-width: 761px) {
+  .sayfa--ana .sahne--sorun > .iki { grid-row: 4; }
+  .sayfa--ana .sahne--sorun > .kaynakca { grid-row: 5; }
+}
+@media (max-width: 760px) {
+  .replik { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .replik__kim { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 .6em; }
+  .replik--tore .kayit__alanlar > div { grid-template-columns: 4.8em minmax(0, 1fr); column-gap: 10px; }
+  .replik--tore .kayit__alanlar:lang(en) > div { grid-template-columns: 6.4em minmax(0, 1fr); }
+}
+
+
+/* ---------- 5. 02 ve 03 ----------
+   02: örnek kayıt 01'deki sahneye taşındı; not artık bir örneğin cümlesine hizalanmaz.
+   03: açıklama solda (7 sütun), akış çizimi sağda (4 sütun; orta genişlikte 5); altında iki liste,
+   en altta sorular. Çizim: "Yapay zekânız → töre → Cevap", töre'nin altında kesik mercan çizgi ve
+   çarpı, onun altında "Sorularınız saklanmaz". Oklar ve çarpı süs; okunan yalnız yazılar. */
+@media (min-width: 761px) {
+  .sayfa--ana .sahne--nasil > .nasil__govde { margin-top: clamp(28px, calc(var(--vh) * 5), 48px); }
+  .sayfa--ana .sahne--guven > .guven__govde { grid-column: 1 / span 7; }
+  .sayfa--ana .sahne--guven > .akis {
+    grid-row: 3;
+    grid-column: 9 / -1;
+    align-self: start;
+    margin-top: var(--sahne-ara);
+  }
+  .sayfa--ana .sahne--guven > .sorular-yerinde { grid-row: 5; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .sayfa--ana .sahne--guven > .guven__govde { grid-column: 1 / span 6; }
+  .sayfa--ana .sahne--guven > .akis { grid-column: 8 / -1; }
+}
+
+.akis { margin: 0; }
+/* Üçüncü düğüm ("Cevap" ve dört alanı) biraz geniş; alt satır aynı sütunları kullanır. */
+.akis__dizi,
+.akis__alt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  column-gap: 22px;
+}
+.akis__dizi { align-items: center; }
+.akis__alt > * { grid-column: 2; }
+.akis__dugum {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-height: 54px;
+  padding: 8px 6px;
+  border: 1px solid color-mix(in srgb, var(--kirik-beyaz) 24%, transparent);
+  border-radius: 8px;
+  background: var(--gece);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--kirik-beyaz);
+  overflow-wrap: break-word;
+}
+.akis__dugum--tore {
+  border-color: var(--kirik-beyaz);
+  background: var(--kirik-beyaz);
+  color: var(--gece);
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+.akis__ince {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--soluk);
+}
+/* Dört alan iki satırda, ikişer: "kaynak · alıntı" / "onay · itiraz" (ayraç satır sonunda kalmaz). */
+.akis__ince > span { display: block; white-space: nowrap; }
+/* İngilizcede ikinci satır ("approval · objection") daha uzun: dar düğümde kırılabilir. */
+.akis__ince:lang(en) > span { white-space: normal; }
+/* Düğümler arası çizgi ve ok ucu (süs). */
+.akis__dizi > li + li::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--kirik-beyaz) 45%, transparent);
+}
+.akis__dizi > li + li::after {
+  content: "";
+  position: absolute;
+  right: calc(100% + 2px);
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid color-mix(in srgb, var(--kirik-beyaz) 60%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--kirik-beyaz) 60%, transparent);
+  transform: translateY(-50%) rotate(45deg);
+}
+/* töre'den aşağı: kesik mercan çizgi ve ortasında çarpı (sorular aşağıya inmez). */
+.akis__kesik {
+  position: relative;
+  justify-self: center;
+  width: 0;
+  height: 52px;
+  border-left: 1.5px dashed color-mix(in srgb, var(--mercan) 75%, transparent);
+}
+.akis__kesik::before,
+.akis__kesik::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 15px;
+  border-top: 1.5px solid var(--mercan);
+  transform: rotate(45deg);
+}
+.akis__kesik::after { transform: rotate(-45deg); }
+.akis__dugum--alt { min-height: 0; font-weight: 400; }
+@media (max-width: 760px) {
+  .sayfa--ana .sahne--guven > .akis { margin-top: 28px; }
+  .akis__dizi,
+  .akis__alt { column-gap: 16px; }
+  .akis__dizi > li + li::before { width: 16px; }
+  .akis__dugum { padding-inline: 4px; font-size: 14px; }
+  .akis__dugum--tore { font-size: 18px; }
+}
+
+
+/* ---------- 6. Yerinde sorular ----------
+   Katıl sayfasındaki sorular, söz ve cevaplarıyla birebir, ilgili bölümün altında. Akordeon değil:
+   soru başlık, cevap metin, hep açık. Görünüm Katıl sayfasındaki soru satırının boyunda (soru gövde-b,
+   cevap gövde); üstte ince çizgi (yalın blok). */
+.sorular-yerinde {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 40px) clamp(28px, 3.4vw, 64px);
+}
+.sayfa--ana .sahne > .sorular-yerinde { margin-top: clamp(32px, 3.6vw, 56px); }
+@media (min-width: 761px) {
+  .sorular-yerinde--iki { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.soru {
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+.soru__ad {
+  margin: 0;
+  font-size: var(--govde-b);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.005em;
+}
+.soru > p,
+.soru > ol {
+  max-width: 40em;
+  margin-top: 10px;
+  font-size: var(--govde);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--kirik-beyaz) 86%, var(--murekkep));
+}
+.soru > .olcutler { gap: 4px; }
+.soru a { color: var(--vurgu); }
+/* 04: her yarının altında, bağlantıdan önce; iki yarıda aynı satırda (ortak satırlar). */
+.bolum__sorular {
+  display: grid;
+  gap: 18px;
+  max-width: 30em;
+  margin-top: clamp(18px, calc(var(--vh) * 2.6), 28px);
+}
+@media (min-width: 761px) {
+  .sayfa--ana .sahne.sahne--bolunmus.sahne--ekran {
+    grid-template-rows: minmax(24px, 1fr) auto auto auto auto auto auto minmax(24px, 1fr);
+  }
+  @supports (grid-template-rows: subgrid) {
+    .sayfa--ana .sahne--ekran .bolum > .bolum__sorular { grid-row: 6; }
+    .sayfa--ana .sahne--ekran .bolum > .bolum__ileri { grid-row: 7; }
+  }
+}
+
+
+/* ---------- 7. Durum çizgisi (04) ----------
+   Bugün var: düz çizgi; Planlanıyor: kesik çizgi (renkleri artık aynı sarı: ayrımı çizgi ve rozetin
+   dolu / içi boş noktası taşır). Çizgi rozetin üstünde, yarının içerik genişliğinde; iki yarıda aynı
+   yükseklikte. */
+.sahne--ekran .bolum > .durum-satiri {
+  justify-self: stretch;
+  align-self: stretch;
+  padding-top: 18px;
+  border-top: 2px solid var(--vurgu);
+}
+.sahne--ekran .bolum--deneme > .durum-satiri { border-top: 2px dashed color-mix(in srgb, var(--okru) 85%, transparent); }
+
+
+/* ---------- 8. Katılma bloğu (05) ----------
+   Kapanış perdesi sayfanın tek katılma yeri: üstte ortada etiket, motif, dev başlık ve kısa metin
+   (olduğu gibi); altında sola yaslı iki satır. Birinci satır: solda mesajda olacak dört satır, sağda
+   e-posta (birincil) ve LinkedIn (ikincil), adres, not. İkinci satır: solda deneme sorusu, sağda
+   paylaşma metni ve kopyala düğmesi (Katıl sayfasındaki davranış: betik.js). Telefonda alt alta. */
+.sayfa--ana .sahne--kapanis {
+  grid-template-rows: none;
+  padding-bottom: clamp(56px, calc(var(--vh) * 9), 104px);
+}
+.sayfa--ana .sahne--kapanis > .motif { grid-row: 1; }
+.katil-blok,
+.katil-alt {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--aralik);
+  row-gap: 32px;
+  margin-top: clamp(40px, calc(var(--vh) * 7), 72px);
+  padding-top: clamp(22px, calc(var(--vh) * 3.6), 36px);
+  border-top: 1px solid var(--perde-cizgi);
+  text-align: start;
+}
+.katil-blok { grid-row: 5; }
+.katil-alt { grid-row: 6; margin-top: clamp(36px, calc(var(--vh) * 5.4), 56px); }
+@media (min-width: 761px) {
+  .katil-blok > .katil-blok__yaz,
+  .katil-alt > .sorular-yerinde { grid-column: 1 / span 6; }
+  .katil-blok > .katil-blok__gonder,
+  .katil-alt > .paylasim { grid-column: 7 / -1; }
+}
+
+.katil-blok__satirlar {
+  margin-top: 12px;
+  border-top: 1px solid var(--perde-cizgi);
+  counter-reset: satir;
+}
+.katil-blok__satirlar li {
+  counter-increment: satir;
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--perde-cizgi);
+  font-size: var(--govde-b);
+  line-height: 1.35;
+}
+.katil-blok__satirlar li::before {
+  content: counter(satir);
+  content: counter(satir) / "";
+  font-weight: 750;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--perde-soluk);
+}
+.katil-blok__gonder { align-self: start; }
+.katil-blok__gonder .iletisim { margin-top: 4px; }
+.katil-blok__not {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--perde-soluk);
+}
+/* Perdede sorular: yazı perdenin renklerinde. */
+.sahne--kapanis .soru { border-top: 0; padding-top: 0; }
+.sahne--kapanis .soru > p { color: var(--perde-soluk); }
+
+/* Paylaşma metni (Katıl sayfasındaki "töre’yi anlatın"): kutusuz; noktalı küçük etiket, metin,
+   kopyala düğmesi (ikincil: perdenin ana düğmesi e-posta) ve durum satırı (role="status"). */
+.paylasim {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 10px;
+}
+.paylasim__aciklama {
+  font-size: var(--govde);
+  line-height: 1.5;
+  color: var(--perde-soluk);
+}
+.paylasim__ad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--perde-soluk);
+}
+.paylasim__ad::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--perde-yazi);
+}
+.paylasim__metin {
+  max-width: 30em;
+  font-size: var(--govde-b);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.paylasim__eylem {
+  justify-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 8px;
+}
+.sahne--kapanis .paylasim .dugme--ikincil {
+  color: var(--perde-yazi);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--perde-yazi) 60%, transparent);
+}
+.sahne--kapanis .paylasim .dugme--ikincil:hover {
+  background: color-mix(in srgb, var(--perde-yazi) 9%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--perde-yazi);
+}
+/* Kopyalama durumu boşken de erişilebilirlik ağacında kalır (Katıl sayfasındaki düzeltme). */
+.kopya-durum:empty {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  .katil-blok,
+  .katil-alt { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .katil-blok__satirlar li { font-size: var(--govde); }
+  .paylasim__metin { font-size: var(--govde); }
+  .paylasim__eylem { flex-direction: column; align-items: stretch; gap: 12px; }
+  .paylasim__eylem .dugme { width: 100%; }
+}
+
+
+/* ---------- 9. Teknik ----------
+   Dokunmatik ekranda kaynak bağlantıları, kaynak üst simgeleri ve belge bağlantıları en az 44 px'lik
+   alanla dokunulur (görünüm değişmez: satır içi dikey dolgu satırı itmez). Kaynak bağlantılarındaki
+   "↗" index.html'de aria-hidden; soru satırlarındaki "+" (bu sayfada akordeon kalmadı) yine de
+   ekran okuyucuya okunmaz. */
+@media (pointer: coarse) {
+  sup a::after { width: 44px; height: 44px; }
+  :is(.kaynakca, .kayit__alanlar, .soru, .belgeler, .pencere) a { padding-block: 12px; }
+  .belgeler a { min-height: 44px; }
+}
+.sss summary::after { content: "+" / ""; }
+.sss details[open] > summary::after { content: "–" / ""; }
+
+
+/* ==========================================================================
+   Geniş ekranda slaytlar (1181 px ve üstü, tam şeritli düzen). 1180 px ve altında (çekmeceli şerit,
+   tablet, telefon) sayfa birinci turdaki gibidir. Yazı boyları değişmez. Üst şeridin kuralları
+   stil.css'te (bütün sayfalar için).
+
+   Slaytlar (ilk ekrandan sonra; her biri bir ekran, içerik tek grup olarak dikeyde ortada):
+   Sorun · Aynı soru iki kez (kaynaklarla) · Nasıl çalışır · Söz · Sorular · Bugün ve sırada ·
+   Katıl · Deneme ve paylaşım. Slaytlarda numara ve etiket satırı görünmez (Önder: "Slide'da o
+   numaralandırma şeyi olmasın"); dar ekranda etiketler olduğu gibi durur.
+   Slayt yüksekliği ekran eksi sabit şerit (--slayt); çapa ve atlamalarda şeridin altına oturur
+   (html'in scroll-padding-top'u). İki slayt taşıyan bölümde ilk slaytın satırlarını bölümün ::before
+   öğesi bir ekran boyuna tamamlar (esnek boşluklar yalnız o slayttadır); ikinci slayt tek bir öğedir
+   (.iki, .sorular-yerinde, .katil-alt) ve kendi içinde ortalanır. Kaydırma serbest; yapışma yok.
+   ========================================================================== */
+@media (min-width: 1181px) {
+  :root {
+    --slayt: calc(var(--vh) * 100 - var(--ust));
+    --slayt-bosluk: clamp(20px, calc(var(--vh) * 3), 36px); /* slaytın üst ve alt en az boşluğu */
+  }
+
+  /* ---------- 10. Etiket satırı yok ----------
+     Bölüm etiketleri ("01 / 05 Sorun" gibi) slaytlarda görünmez. */
+  .sayfa--ana .bilgi-alani .etiket { display: none; }
+
+  /* ---------- 11. Slaytlar ---------- */
+
+  /* Sorun (başlık, metin) + Aynı soru iki kez (.iki: sahne ve kaynaklar). Sorun slaytının boş sağ
+     yarısında tek, büyük ve çok soluk bir göz motifi (süs; yazının arkasında değil). */
+  .sayfa--ana .sahne--sorun {
+    grid-template-rows: minmax(var(--slayt-bosluk), 1fr) auto auto auto minmax(var(--slayt-bosluk), 1fr) auto;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .sayfa--ana .sahne--sorun::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / 6;
+    min-height: var(--slayt);
+  }
+  .sayfa--ana .sahne--sorun::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--slayt) / 2);
+    right: var(--kenar);
+    width: min(28vw, 420px);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    background-color: color-mix(in srgb, var(--kirik-beyaz) 4%, transparent);
+    -webkit-mask: url("../ortak/desen/goz.svg") center / contain no-repeat;
+    mask: url("../ortak/desen/goz.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+  .sayfa--ana .sahne--sorun > .etiket { grid-row: 2; }
+  .sayfa--ana .sahne--sorun > .sahne__baslik { grid-row: 3; }
+  .sayfa--ana .sahne--sorun > .sorun__govde { grid-row: 4; }
+  .sayfa--ana .sahne--sorun > .iki {
+    grid-row: 6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--slayt);
+    margin-top: 0;
+    padding-block: var(--slayt-bosluk);
+  }
+  /* Bant sağ kenar boşluğuna taşmaz: orada önceki/sonraki düğmeleri durur. */
+  .replik--tore { margin-right: 0; }
+
+  /* 03 Nasıl çalışır: tek slayt. */
+  .sayfa--ana .sahne--nasil {
+    align-content: center;
+    min-height: var(--slayt);
+    padding-top: var(--slayt-bosluk);
+    padding-bottom: var(--slayt-bosluk);
+  }
+
+  /* 04 Söz (etiket, başlık, açıklama ve çizim, iki liste) + 05 Sorular (.sorular-yerinde). */
+  .sayfa--ana .sahne--guven {
+    grid-template-rows: minmax(var(--slayt-bosluk), 1fr) auto auto auto auto minmax(var(--slayt-bosluk), 1fr) auto;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .sayfa--ana .sahne--guven::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / 7;
+    min-height: var(--slayt);
+  }
+  .sayfa--ana .sahne--guven > .etiket { grid-row: 2; }
+  .sayfa--ana .sahne--guven > .sahne__baslik { grid-row: 3; }
+  .sayfa--ana .sahne--guven > :is(.guven__govde, .akis) { grid-row: 4; }
+  .sayfa--ana .sahne--guven > .guven__listeler { grid-row: 5; }
+  .sayfa--ana .sahne--guven > .sorular-yerinde {
+    grid-row: 7;
+    align-content: center;
+    min-height: var(--slayt);
+    margin-top: 0;
+    padding-block: var(--slayt-bosluk);
+  }
+
+  /* 06 Bugün ve sırada: zaten bir ekran; iç boşluklar slayta göre kısalır (içerik yine ortada). */
+  .sayfa--ana .sahne.sahne--bolunmus.sahne--ekran {
+    grid-template-rows: minmax(0, 1fr) auto auto auto auto auto auto minmax(0, 1fr);
+  }
+  .sayfa--ana .sahne--ekran .bolum {
+    padding-top: var(--slayt-bosluk);
+    padding-bottom: var(--slayt-bosluk);
+  }
+
+  /* 07 Katıl (motif, etiket, dev başlık, metin, katılma bloğu) + 08 Deneme ve paylaşım (.katil-alt). */
+  .sayfa--ana .sahne--kapanis {
+    grid-template-rows: minmax(var(--slayt-bosluk), 1fr) auto auto auto auto auto minmax(var(--slayt-bosluk), 1fr) auto;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .sayfa--ana .sahne--kapanis::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / 8;
+    min-height: var(--slayt);
+  }
+  .sayfa--ana .sahne--kapanis > .motif { grid-row: 2; margin-bottom: 6px; }
+  .sayfa--ana .sahne--kapanis > .kapanis__etiket { grid-row: 3; }
+  .sayfa--ana .sahne--kapanis > .kapanis__baslik { grid-row: 4; }
+  .sayfa--ana .sahne--kapanis > .kapanis__govde { grid-row: 5; }
+  /* Katıl slaytı bir ekrana sığsın: blok araları kısalır (yazı boyu aynı). */
+  .sayfa--ana .sahne--kapanis > .katil-blok {
+    grid-row: 6;
+    margin-top: clamp(24px, calc(var(--vh) * 3.2), 40px);
+    padding-top: clamp(16px, calc(var(--vh) * 2.4), 28px);
+  }
+  .sayfa--ana .sahne--kapanis .katil-blok__satirlar { margin-top: 8px; }
+  .sayfa--ana .sahne--kapanis .katil-blok__satirlar li { padding-block: 8px; }
+  .sayfa--ana .sahne--kapanis > .katil-alt {
+    grid-row: 8;
+    align-content: center;
+    min-height: var(--slayt);
+    margin-top: 0;
+    padding-block: var(--slayt-bosluk);
+    border-top: 0;
+  }
+
+  /* ---------- 12. Önceki / sonraki ----------
+     Sağ kenar boşluğunda, görünen alanın dikey ortasında, üst üste iki halka (ilk ekrandaki ok
+     halkaları gibi, 44 px). secim.js ekler; ilk ekranda görünmez, son slaytta "sonraki" kalkar.
+     Kenar boşluğunun ortasında durur: içeriğe değmez (1181 px'te bile 4 px açıklık). */
+  .slayt-gecis {
+    position: fixed;
+    z-index: 30;
+    top: calc(50% + var(--ust) / 2);
+    right: calc((var(--kenar) - 44px) / 2);
+    display: grid;
+    grid-template-rows: 44px 44px;
+    gap: 10px;
+    transform: translateY(-50%);
+  }
+  .slayt-gecis[hidden],
+  .slayt-gecis button[hidden] { display: none; }
+  .slayt-gecis button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+    color: var(--kirik-beyaz);
+    cursor: pointer;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  .slayt-gecis button:hover {
+    background: var(--kirik-beyaz);
+    color: var(--gece);
+  }
+  .slayt-gecis .ok { width: 42%; height: 42%; }
+  .slayt-gecis__sonraki { grid-row: 2; }
+}
+
+/* ---------- 13. Kapanış perdesinde kilim şeridi ----------
+   Perdenin iki kenarında, kenar boşluğu genişliğinde bukağı deseni (dokuma bordürü gibi), içe doğru
+   kaybolur; yazının arkasına girmez. Çok soluk (perde yazısının %7'si), kıpırdamaz. Saten dokunun
+   üstünde, içeriğin altında. Telefonda yok. */
+@media (min-width: 761px) {
+  .sayfa--ana .sahne--kapanis::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg,
+      color-mix(in srgb, var(--perde-yazi) 7%, transparent) 0,
+      transparent var(--kenar),
+      transparent calc(100% - var(--kenar)),
+      color-mix(in srgb, var(--perde-yazi) 7%, transparent) 100%);
+    -webkit-mask: url("../ortak/desen/bukagi.svg") 0 0 / 36px 36px repeat;
+    mask: url("../ortak/desen/bukagi.svg") 0 0 / 36px 36px repeat;
+    pointer-events: none;
+  }
+}

@@ -94,13 +94,13 @@ h1, h2, h3 { font-weight: inherit; text-wrap: balance; }
 p, li, dd, figcaption { text-wrap: pretty; }
 
 a {
-  color: var(--kobalt);
+  color: var(--vurgu);
   text-decoration-thickness: .07em;
   text-underline-offset: .2em;
 }
 a:hover { text-decoration-thickness: .12em; }
 
-::selection { background: var(--kobalt); color: var(--gece); }
+::selection { background: var(--vurgu); color: var(--gece); }
 
 :focus-visible {
   outline: 3px solid var(--kirik-beyaz);
@@ -320,7 +320,7 @@ a:hover { text-decoration-thickness: .12em; }
   text-decoration: none;
 }
 .ust__cekmece nav a:hover,
-.ust__cekmece nav a:focus-visible { background: color-mix(in srgb, var(--kobalt) 18%, transparent); }
+.ust__cekmece nav a:focus-visible { background: color-mix(in srgb, var(--vurgu) 18%, transparent); }
 
 /* Sayfa kaydırılınca (.kaydirildi, betik.js) cam zemin ve tema renkleri: içerik şeridin altından
    geçerken yazılar üst üste binmez. Sayfanın en üstünde şerit saydamdır, perde görünür.
@@ -338,7 +338,7 @@ a:hover { text-decoration-thickness: .12em; }
 .asagi .ust__sag { color: var(--kirik-beyaz); }
 .kaydirildi .ust__katil,
 .asagi .ust__katil {
-  background: var(--kobalt);
+  background: var(--vurgu);
   color: var(--gece);
   box-shadow: none;
 }
@@ -412,7 +412,7 @@ a:hover { text-decoration-thickness: .12em; }
   background: var(--murekkep);
   transition: background-color .25s ease;
 }
-.secenek--bilgi:hover { background: color-mix(in srgb, var(--murekkep) 90%, var(--kobalt)); }
+.secenek--bilgi:hover { background: color-mix(in srgb, var(--murekkep) 90%, var(--vurgu)); }
 
 .secenek:focus-visible {
   outline: 3px solid currentColor;
@@ -607,7 +607,7 @@ a:hover { text-decoration-thickness: .12em; }
 .etiket__no {
   font-weight: 750;
   font-variant-numeric: lining-nums tabular-nums;
-  color: var(--kobalt);
+  color: var(--vurgu);
 }
 .etiket__no::after {
   content: " / 08";
@@ -627,7 +627,7 @@ a:hover { text-decoration-thickness: .12em; }
   line-height: 1.3;
   white-space: nowrap;
   color: var(--kirik-beyaz);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kobalt) 55%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vurgu) 55%, transparent);
 }
 .durum::before {
   content: "";
@@ -635,7 +635,7 @@ a:hover { text-decoration-thickness: .12em; }
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--kobalt);
+  background: var(--vurgu);
 }
 .durum--okru { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--okru) 60%, transparent); }
 .durum--okru::before {
@@ -681,7 +681,7 @@ a:hover { text-decoration-thickness: .12em; }
   padding: 0 30px;
   border: 0;
   border-radius: 999px;
-  background: var(--kobalt);
+  background: var(--vurgu);
   color: var(--gece);
   font: inherit;
   font-size: 19px;
@@ -691,7 +691,7 @@ a:hover { text-decoration-thickness: .12em; }
   cursor: pointer;
   transition: background-color .2s ease, transform .2s ease;
 }
-.dugme:hover { background: color-mix(in srgb, var(--kobalt) 84%, var(--kirik-beyaz)); }
+.dugme:hover { background: color-mix(in srgb, var(--vurgu) 84%, var(--kirik-beyaz)); }
 .dugme:active { transform: translateY(1px); }
 .dugme .ok { transition: transform .25s ease; }
 .dugme:hover .ok { transform: translateX(4px); }
@@ -742,7 +742,7 @@ a:hover { text-decoration-thickness: .12em; }
       right: 0;
       bottom: 0;
       height: 2px;
-      background: var(--kobalt);
+      background: var(--vurgu);
       transform-origin: 0 50%;
       opacity: 0;
       animation: ilerle linear both;
@@ -1065,7 +1065,7 @@ a:hover { text-decoration-thickness: .12em; }
 }
 
 /* Okumaya devam edin: yalın satırlar (kutu, zemin, gölge yok); üstte ince çizgi,
-   üzerine gelince çizgi kobalt olur ve ok ilerler. */
+   üzerine gelince çizgi vurgu rengini alır ve ok ilerler. */
 .devam { padding: 0 var(--kenar) clamp(36px, calc(var(--vh) * 7), 76px); }
 .devam ul {
   display: grid;
@@ -1084,11 +1084,11 @@ a:hover { text-decoration-thickness: .12em; }
   text-decoration: none;
   transition: border-color .2s ease;
 }
-.devam a:hover { border-top-color: var(--kobalt); }
+.devam a:hover { border-top-color: var(--vurgu); }
 .devam a:hover b { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .2em; }
 .devam b { display: block; font-size: 21px; font-weight: 750; }
 .devam span span { display: block; font-size: 15px; color: var(--soluk); text-wrap: balance; }
-.devam .ok { width: 22px; height: 22px; color: var(--kobalt); transition: transform .25s ease; }
+.devam .ok { width: 22px; height: 22px; color: var(--vurgu); transition: transform .25s ease; }
 .devam a:hover .ok { transform: translateX(4px); }
 
 /* ---------- 10. Orta genişlik ---------- */
@@ -1265,7 +1265,7 @@ a:hover { text-decoration-thickness: .12em; }
 .motif--blok { grid-column: 1 / -1; }
 .motif__sekil {
   flex: none; width: 52px; height: 52px;
-  background-color: var(--kobalt);
+  background-color: var(--vurgu);
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-position: center; mask-position: center;
   -webkit-mask-size: contain; mask-size: contain;
@@ -1324,7 +1324,7 @@ code { font-family: inherit; font-size: inherit; }
 .ust__kim:hover { text-decoration: underline; text-decoration-thickness: .08em; }
 /* Bulunulan sayfa: şeritte yalnız kalın bir alt çizgi. Yazı kalınlaşmaz: kalınlaşsa menü
    sayfadan sayfaya birkaç piksel kayar, "Kim geliştiriyor" de 1181 px'te sağ sütuna sığmaz.
-   Çekmecede (alt alta liste) kalın yazı ve hafif kobalt zemin. */
+   Çekmecede (alt alta liste) kalın yazı ve hafif vurgu zemini. */
 .ust__menu a[aria-current="page"],
 .ust__kim[aria-current="page"] {
   text-decoration: underline;
@@ -1333,7 +1333,7 @@ code { font-family: inherit; font-size: inherit; }
 }
 .ust__cekmece nav a[aria-current="page"] {
   font-weight: 700;
-  background: color-mix(in srgb, var(--kobalt) 14%, transparent);
+  background: color-mix(in srgb, var(--vurgu) 14%, transparent);
 }
 @media (max-width: 1180px) { .ust__kim { display: none; } }
 @media (max-width: 760px) {
@@ -1400,7 +1400,7 @@ code { font-family: inherit; font-size: inherit; }
 /* Sağ sütunun kendi kutusu yok: örnek kayıt ve Bilgi al doğrudan perdenin ızgarasına yerleşir. */
 .perde__sag { display: contents; }
 .perde__sag .secenek--bilgi { display: block; grid-row: 5; min-height: 0; background: transparent; }
-.perde__sag .secenek--bilgi:hover { background: color-mix(in srgb, var(--murekkep) 90%, var(--kobalt)); }
+.perde__sag .secenek--bilgi:hover { background: color-mix(in srgb, var(--murekkep) 90%, var(--vurgu)); }
 .perde__sag .secenek--bilgi .secenek__ic { grid-template-rows: auto auto; grid-template-areas: "ad ok" "alt alt"; padding-top: 18px; }
 .perde__sag .secenek--bilgi .secenek__ic::before { content: none; }
 /* Açıklama iki satıra yer ayırır: kırılsa da Bilgi al, Katıl ile aynı çizgide kalır. Satırlar
@@ -1421,12 +1421,12 @@ code { font-family: inherit; font-size: inherit; }
   text-transform: uppercase;
   color: var(--soluk);
 }
-.ornek-kayit__etiket::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: calc((1.45em - 8px) / 2); border-radius: 50%; background: var(--kobalt); }
+.ornek-kayit__etiket::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: calc((1.45em - 8px) / 2); border-radius: 50%; background: var(--vurgu); }
 .ornek-kayit__bilgi { margin: 14px 0 0; font-size: clamp(20px, 1.75vw, 26px); font-weight: 700; line-height: 1.22; letter-spacing: -.01em; }
 .ornek-kayit__alinti { margin-top: 14px; font-size: clamp(17px, 1.35vw, 20px); font-style: italic; color: color-mix(in srgb, var(--kirik-beyaz) 82%, var(--murekkep)); }
 /* Kaynak bağlantısı tek satırda da en az 24 px yüksek (1 px iç boşluk); durum satırının üst boşluğu
    1 px kısalır, kaynak yazısının yeri değişmez. */
-.ornek-kayit__kaynak { display: inline-block; margin-top: 12px; padding-block: 1px; font-size: 15px; color: var(--kobalt); }
+.ornek-kayit__kaynak { display: inline-block; margin-top: 12px; padding-block: 1px; font-size: 15px; color: var(--vurgu); }
 .ornek-kayit__durum { margin-top: 9px; font-size: 14px; line-height: 20px; color: var(--soluk); }
 
 /* Geniş ekran: perde beş satır (şerit, boşluk, slogan ve kayıt, boşluk, Katıl ve Bilgi al); koyu
@@ -1486,7 +1486,7 @@ code { font-family: inherit; font-size: inherit; }
 
 /* Sorun: kaynaklar iddianın hemen altında, küçük. */
 .sorun__govde sup { font-size: .62em; line-height: 0; }
-.sorun__govde sup a { padding: 0 2px; color: var(--kobalt); text-decoration: none; }
+.sorun__govde sup a { padding: 0 2px; color: var(--vurgu); text-decoration: none; }
 .kaynakca {
   margin-top: clamp(28px, calc(var(--vh) * 5), 56px);
   padding-left: 1.4em;
@@ -1564,7 +1564,7 @@ code { font-family: inherit; font-size: inherit; }
   font-weight: 750;
   letter-spacing: .01em;
   font-variant-numeric: lining-nums tabular-nums;
-  color: var(--kobalt);
+  color: var(--vurgu);
 }
 
 /* 04 · Ekranı dolduran bölünmüş sahne: en az bir ekran (yapışkan şerit düşülür). Etiket içerikle
@@ -1722,7 +1722,7 @@ code { font-family: inherit; font-size: inherit; }
   scroll-margin-top: calc(var(--ust) + 16px);
 }
 .yalin > * { max-width: 38em; }
-.yalin:target { border-top-color: var(--kobalt); }
+.yalin:target { border-top-color: var(--vurgu); }
 .yalin__ad {
   font-size: clamp(22px, 1.95vw, 28px);
   font-weight: 750;
@@ -1858,3 +1858,49 @@ sup a::after {
   translate: -50% -50%;
 }
 :where(p, dd, figcaption, .kaynakca li, .soz-liste li, .yalin li) > :where(a:not([class])) { padding-block: .12em; }
+
+/* ==========================================================================
+   1 Aralık 2026 (yayın): bütün sayfalarda sade üst şerit, vurgu rengi ve kilim desenleri.
+   ========================================================================== */
+
+/* ---------- Üst şerit: geniş ekran (1181 px ve üstü) ----------
+   Mavi tarafta yalnız töre. Üst menüde yalnız "Yol haritası" kalır ve sağ gruba, "Kim
+   geliştiriyor"un önüne geçer: Yol haritası · Kim geliştiriyor · Katıl · dil. "Bilgi al" ve
+   "Ürünler" üst menüden çıktı (Ürünler alt bilgide; ikisi de çekmecede). 1180 px ve altında üst
+   menü zaten gizlidir; çekmece (Menü) olduğu gibi kalır. Dört öğe, ilk ekranda şerit saydamken
+   de koyu sütuna sığsın diye yalnız yan boşluklar kısalır; yazı boyu aynı. */
+@media (min-width: 1181px) {
+  .ust__sag > .ust__menu { flex: none; margin-left: auto; }
+  .ust__sag { gap: 2px; }
+  .ust__sag > .ust__menu + .ust__kim { margin-left: -2px; }
+  .ust__sag > .ust__menu a,
+  .ust__sag > .ust__kim { padding: 0 7px; }
+  .ust__sag > .ust__katil { padding: 0 13px; }
+}
+@media (min-width: 1181px) and (max-width: 1279px) {
+  .ust__sag { padding-right: 12px; }
+}
+
+/* ---------- Kilim desenleri ----------
+   Motifler süs olarak durur: çok soluk (yazı renginin %5–7'si), kıpırdamaz, yerleşimi
+   değiştirmez (mutlak konumlu sözde öğe, tıklanmaz) ve yazının arkasına girmez. Kaynak:
+   ortak/desen/*.svg, mask-image ile boyanır. Telefonda yok (761 px ve üstü).
+   İlk ekranın mavi perdesi (ana sayfa, bağlam katmanı): iki kenarda, kenar boşluğu genişliğinde göz
+   deseni şeridi (dokuma bordürü gibi), içe doğru kaybolur. */
+@media (min-width: 761px) {
+  .perde--a .secenek--katil { isolation: isolate; }
+  .perde--a .secenek--katil::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg,
+      color-mix(in srgb, var(--perde-yazi) 7%, transparent) 0,
+      transparent var(--kenar),
+      transparent calc(100% - var(--kenar)),
+      color-mix(in srgb, var(--perde-yazi) 7%, transparent) 100%);
+    -webkit-mask: url("ortak/desen/goz.svg") 0 0 / 36px 36px repeat;
+    mask: url("ortak/desen/goz.svg") 0 0 / 36px 36px repeat;
+    pointer-events: none;
+  }
+}

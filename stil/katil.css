@@ -56,7 +56,7 @@
 }
 
 /* ---------- 3. Nedenler: tek sahne, üç yalın blok ----------
-   Rakam kobalt ve kalın, sahne başlığı boyunda; 1. nedenin kilim motifi rakamın satırında,
+   Rakam vurgu renginde ve kalın, sahne başlığı boyunda; 1. nedenin kilim motifi rakamın satırında,
    sağda. */
 
 .sahne--neden { min-height: 0; }
@@ -78,7 +78,7 @@
   font-variant-numeric: lining-nums;
   line-height: .78;
   letter-spacing: -.04em;
-  color: var(--kobalt);
+  color: var(--vurgu);
 }
 .neden__ust .motif { margin: 0; }
 .neden__durum {
@@ -147,7 +147,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--kobalt);
+  background: var(--vurgu);
 }
 .paylasim__metin {
   max-width: 30em;
@@ -218,4 +218,21 @@
   .paylasim__metin { font-size: var(--govde); }
   .paylasim__eylem { flex-direction: column; align-items: stretch; gap: 12px; }
   .paylasim__eylem .dugme { width: 100%; }
+}
+
+/* Kilim motifi (1 Aralık 2026): mavi açılışın boş sağ üst köşesinde tek, büyük ve çok soluk bir
+   bukağı (bağ, birlik: katılmak; süs, yazının arkasında değil, kıpırdamaz). Yalnız geniş ekranda. */
+@media (min-width: 1181px) {
+  .sayfa--katil .perde--tek::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--ust) + clamp(24px, calc(var(--vh) * 5), 64px));
+    right: var(--kenar);
+    width: min(28vw, 420px);
+    aspect-ratio: 1;
+    background-color: color-mix(in srgb, var(--perde-yazi) 5%, transparent);
+    -webkit-mask: url("../ortak/desen/bukagi.svg") center / contain no-repeat;
+    mask: url("../ortak/desen/bukagi.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
 }

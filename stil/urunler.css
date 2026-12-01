@@ -5,7 +5,7 @@
    köşe yok.
 
    Açılış, Yol haritası açılışının kalıbıdır (stil/yol.css, .yh-acilis): gece zemin, dev ad, kısa
-   cümle, altta duraklı çizgi. İki durak da bugün var: dolu kobalt çizgi ve nokta, durum
+   cümle, altta duraklı çizgi. İki durak da bugün var: vurgu renginde dolu çizgi ve nokta, durum
    rozetindeki "Bugün var" noktasıyla aynı.
 
    Bölümler ana sayfanın kalıbındadır (stil.css, "Ana sayfa: bölümler 01–04"): etiket, durum,
@@ -15,7 +15,7 @@
    ana sayfadaki üç adım gibi), en altta eylem. Böylece sağ sütunda yalnız örnek kalır, iki sütun
    dengeli biter. Başlık boyu ve başlıkla metin arası stil.css'teki ortak değişkenlerden gelir
    (--sahne-baslik, --sahne-ara): ana sayfayla birlikte değişir. Künyede bugün olan dolu çizgi ve
-   kobalt nokta, planlanan kesik okru çizgi ve içi boş okru nokta (Yol haritasının dili).
+   dolu vurgu noktası, planlanan kesik okru çizgi ve içi boş okru nokta (Yol haritasının dili).
    Telefonda sıra: durum, başlık, metin, örnek, künye, eylem. */
 
 .sayfa--urunler .etiket__no::after { content: " / 02"; }
@@ -71,7 +71,7 @@
 }
 .ur-durak {
   position: relative;
-  border-top: 2px solid var(--kobalt);
+  border-top: 2px solid var(--vurgu);
 }
 .ur-durak::before {
   content: "";
@@ -81,7 +81,7 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--kobalt);
+  background: var(--vurgu);
   box-shadow: 0 0 0 6px var(--gece);
 }
 .ur-durak a {
@@ -161,7 +161,7 @@
   letter-spacing: -.01em;
 }
 
-/* Künye: yalın öğeler, ad üstte, metin altında. Bugün olan kobalt nokta ve dolu çizgi, planlanan
+/* Künye: yalın öğeler, ad üstte, metin altında. Bugün olan dolu vurgu noktası ve dolu çizgi, planlanan
    içi boş okru nokta ve kesik okru çizgi; "Ne gerekir" durum bildirmez, noktası soluktur.
    Telefonda öğeler alt alta (örnekle künye arası eskisi gibi); geniş ekranda yan yana (aşağıda). */
 .ur-kunye {
@@ -190,7 +190,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--kobalt);
+  background: var(--vurgu);
   transform: translateY(-1px);
 }
 /* Satır yüksekliği metindeki bağlantının dokunma alanını alt satırın altında bırakmaz. Kısa
@@ -310,7 +310,7 @@
   }
   .ur-durak {
     border-top: 0;
-    border-left: 2px solid var(--kobalt);
+    border-left: 2px solid var(--vurgu);
   }
   .ur-durak::before { top: 0; left: -8px; }
   .ur-durak a { padding: 0 0 26px 26px; }
@@ -319,4 +319,21 @@
 
   .ur-sahne__eylem { margin-top: 30px; }
   .ur-sahne__eylem .dugme { width: 100%; }
+}
+
+/* Kilim motifi (1 Aralık 2026): açılışın boş sağ üst köşesinde tek, büyük ve çok soluk bir hayat
+   ağacı (süs; yazının arkasında değil, kıpırdamaz). Yalnız geniş ekranda. */
+@media (min-width: 1181px) {
+  .ur-acilis::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--ust) + clamp(24px, calc(var(--vh) * 5), 64px));
+    right: var(--kenar);
+    width: min(28vw, 420px);
+    aspect-ratio: 1;
+    background-color: color-mix(in srgb, var(--kirik-beyaz) 4%, transparent);
+    -webkit-mask: url("../ortak/desen/hayatagaci.svg") center / contain no-repeat;
+    mask: url("../ortak/desen/hayatagaci.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
 }

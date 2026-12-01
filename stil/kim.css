@@ -54,7 +54,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--kobalt);
+  background: var(--vurgu);
 }
 
 /* Başlık: ölçülü boy, tek ağırlık. İki anlam parçası satır içi blok: sığdığı sürece her
@@ -148,4 +148,22 @@
 /* Çok dar telefonda İngilizce başlığın ilk parçası ("An independent venture") tek satırda kalsın. */
 @media (max-width: 340px) {
   .kim-perde__baslik { font-size: 25px; }
+}
+
+/* Kilim motifi (1 Aralık 2026): açılışın boş sağ yanında tek, büyük ve çok soluk bir koçboynuzu
+   (güç, emek; süs, yazının arkasında değil, kıpırdamaz). Yalnız geniş ekranda. */
+@media (min-width: 1181px) {
+  .kim-perde::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: var(--kenar);
+    width: min(24vw, 360px);
+    aspect-ratio: 1;
+    transform: translateY(-40%);
+    background-color: color-mix(in srgb, var(--kirik-beyaz) 4%, transparent);
+    -webkit-mask: url("../ortak/desen/kocboynuzu.svg") center / contain no-repeat;
+    mask: url("../ortak/desen/kocboynuzu.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
 }

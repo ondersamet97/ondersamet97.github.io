@@ -5,7 +5,7 @@
    .sahne--yol ile karışmaz. Kutulu kart ve çip yok (kurucu, 30 Kasım 2026): bloklar yalın,
    belgeler satır içi bağlantı.
 
-   Sayfanın biçim fikri: yolun kendisi. Bitmiş iş dolu çizgi ve kalın yazı, bugün kobalt durak,
+   Sayfanın biçim fikri: yolun kendisi. Bitmiş iş dolu çizgi ve kalın yazı, bugün vurgu renginde durak,
    olmakta olan kesik okru çizgi ve ince yazı. Ağırlık durumu söyler (Sahne'nin kuralı).
    Bütün yollar aynı yöne akar: soldan sağa (telefonda yukarıdan aşağıya) eskiden yeniye.
 
@@ -97,14 +97,14 @@
   background: color-mix(in srgb, var(--kirik-beyaz) 60%, var(--gece));
   box-shadow: 0 0 0 6px var(--gece);
 }
-.yh-durak--simdi { border-top: 3px solid var(--kobalt); }
+.yh-durak--simdi { border-top: 3px solid var(--vurgu); }
 .yh-durak--simdi::before {
   top: -13px;
   left: -3px;
   width: 23px;
   height: 23px;
-  background: var(--kobalt);
-  box-shadow: 0 0 0 7px var(--gece), 0 0 0 9px color-mix(in srgb, var(--kobalt) 45%, transparent);
+  background: var(--vurgu);
+  box-shadow: 0 0 0 7px var(--gece), 0 0 0 9px color-mix(in srgb, var(--vurgu) 45%, transparent);
 }
 .yh-durak--sirada { border-top: 2px dashed color-mix(in srgb, var(--okru) 80%, transparent); }
 .yh-durak--sirada::before {
@@ -150,7 +150,7 @@
   font-weight: var(--dev-agirlik, 750);
   letter-spacing: var(--dev-aralik, -.015em);
 }
-.yh-durak--simdi .yh-durak__ust { color: var(--kobalt); }
+.yh-durak--simdi .yh-durak__ust { color: var(--vurgu); }
 .yh-durak--sirada .yh-durak__ad { font-weight: 200; letter-spacing: -.015em; }
 
 /* ---------- 01 · Şimdi: büyük okru sözcük, yanında durum; altında kilometre taşları ---------- */
@@ -353,9 +353,9 @@
   line-height: 1.25;
 }
 .yh-surum > p:not(.yh-surum__no):not(.yh-surum__tarih) { color: var(--soluk); max-width: 24em; }
-.yh-surum--acik { border-top-color: var(--kobalt); }
-.yh-surum--acik::before { background: var(--kobalt); }
-.yh-surum--acik .yh-surum__no { color: var(--kobalt); font-size: clamp(32px, 2.9vw, 54px); }
+.yh-surum--acik { border-top-color: var(--vurgu); }
+.yh-surum--acik::before { background: var(--vurgu); }
+.yh-surum--acik .yh-surum__no { color: var(--vurgu); font-size: clamp(32px, 2.9vw, 54px); }
 
 /* ---------- 04 · Belgeler: iki yalın blok, içerik boyunda ----------
    Bloklar hizalı (ortak .yalin-liste--hizali): başlık, metin ve bağlantılar iki blokta aynı
@@ -460,7 +460,7 @@
   .yh-durak--simdi,
   .yh-durak--sirada { border-top: 0; }
   .yh-durak { border-left: 2px solid color-mix(in srgb, var(--kirik-beyaz) 34%, transparent); }
-  .yh-durak--simdi { border-left: 3px solid var(--kobalt); }
+  .yh-durak--simdi { border-left: 3px solid var(--vurgu); }
   .yh-durak--sirada { border-left: 2px dashed color-mix(in srgb, var(--okru) 80%, transparent); }
   .yh-durak::before { top: 0; left: -8px; }
   .yh-durak--simdi::before { top: -2px; left: -13px; }
@@ -506,7 +506,7 @@
   }
   .yh-surum:last-child { padding-bottom: 4px; }
   .yh-surum::before { top: 2px; left: -8px; }
-  .yh-surum--acik { border-left-color: var(--kobalt); }
+  .yh-surum--acik { border-left-color: var(--vurgu); }
   .yh-surum__no { min-height: 0; font-size: clamp(32px, 9.4vw, 44px); }
   .yh-surum--acik .yh-surum__no { font-size: clamp(28px, 8vw, 38px); }
   .yh-surum__ad { margin-top: 2px; font-size: clamp(17px, 5.6vw, 19px); }
@@ -514,4 +514,22 @@
   .yh-kanitlar__baslik { font-size: clamp(56px, 17vw, 100px); line-height: var(--yh-satir); }
   .yh-kanitlar__govde { margin-top: 14px; }
   .yh-kanitlar__izgara { margin-top: 26px; }
+}
+
+/* Kilim motifi (1 Aralık 2026): açılışın sağ üst köşesinde, dev başlığın üstündeki boşlukta tek ve
+   çok soluk bir su yolu (yolculuk, süreklilik; süs, yazının arkasında değil, kıpırdamaz). Başlık
+   sayfayı enine doldurduğu için motif öteki açılışlardakinden küçük. Yalnız geniş ekranda. */
+@media (min-width: 1181px) {
+  .yh-acilis::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--ust) + clamp(20px, calc(var(--vh) * 3), 40px));
+    right: var(--kenar);
+    width: min(15vw, 240px);
+    aspect-ratio: 1;
+    background-color: color-mix(in srgb, var(--kirik-beyaz) 4%, transparent);
+    -webkit-mask: url("../ortak/desen/suyolu.svg") center / contain no-repeat;
+    mask: url("../ortak/desen/suyolu.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
 }
