@@ -26,9 +26,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="ortak/temel.css">
-<link rel="stylesheet" href="stil.css?s=5">
-<link rel="stylesheet" href="stil/yol.css?s=5">
-<script src="betik.js?s=5" defer></script>
+<link rel="stylesheet" href="stil.css?s=7">
+<link rel="stylesheet" href="stil/yol.css?s=8">
+<script src="betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--yol">
 <a class="atla" href="#icerik">İçeriğe geçin</a>
@@ -53,8 +53,8 @@
       <nav aria-label="Ana menü">
         <ul>
           <li><a href="index.html#sorun">Bilgi al</a></li>
-        <li><a href="urunler.html">Ürünler</a></li>
-        <li><a href="yol.html" aria-current="page">Yol haritası</a></li>
+          <li><a href="urunler.html">Ürünler</a></li>
+          <li><a href="yol.html" aria-current="page">Yol haritası</a></li>
           <li><a href="kim.html">Kim geliştiriyor</a></li>
         </ul>
       </nav>
@@ -99,8 +99,8 @@
     <div class="yh-sirada__ana">
       <p class="durum-satiri"><span class="durum durum--okru">Planlanıyor</span></p>
       <p class="yh-sirada__hedef">Defterde bugün çalışan kaynak kuralı, herkesin kendi yapay zekâsına ekleyebileceği ortak bir bilgi kaynağına dönüşüyor. İlk sürüm <b>15&nbsp;Aralık&nbsp;2026</b>’daki denemeyle geliyor.</p>
-      <ul class="cipler">
-        <li><a class="cip" href="katil.html"><span class="cip__tur">Katılmak için</span>Katıl<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
+      <ul class="belgeler">
+        <li><a href="katil.html">Katıl<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
       </ul>
     </div>
     <div class="yh-sonra">
@@ -130,28 +130,31 @@
     </div>
   </section>
 
-  <!-- 02 · Hedef ve destek -->
+  <!-- 02 · Hedef ve destek: solda hedef ve altında düğme, sağda destek; telefonda alt alta
+       (hedef, destek, düğme). -->
   <section class="sahne sahne--yuzey yh-gelecek" id="hedef" aria-labelledby="hedef-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>Hedef ve destek</p>
     <h2 class="yh-gelecek__baslik" id="hedef-baslik"><span class="yh-dev">Hedef</span> <span class="yh-gelecek__ince">ve destek</span></h2>
-    <div class="yh-gelecek__yollar">
-      <section class="yh-gyol yh-gyol--urun" aria-labelledby="destek-baslik">
-        <h3 class="yh-gyol__ad" id="destek-baslik">Destek neye harcanır</h3>
-        <ul class="soz-liste yh-liste">
+    <div class="yalin-liste yalin-liste--iki yh-gelecek__yollar">
+      <div class="yalin yh-nihai">
+        <p class="durum-satiri"><span class="durum durum--okru">Nihai hedef</span></p>
+        <p class="yh-nihai__metin">Büyük dil modellerinin töre’yi kaynak olarak kullanması.</p>
+      </div>
+      <div class="yalin yh-destek" id="destek">
+        <h3 class="yalin__ad" id="destek-baslik">Destek neye harcanır</h3>
+        <ul>
           <li>töre’ye ayrılan geliştirme zamanı</li>
           <li>Bağımsız güvenlik incelemesi</li>
           <li>Arşiv, telif ve kişisel veriler için hukuki inceleme</li>
           <li>Sunucu ve arşiv giderleri</li>
         </ul>
-      </section>
-      <section class="yh-gyol yh-gyol--bagimsizlik" aria-labelledby="sayim-baslik">
-        <h3 class="yh-gyol__ad" id="sayim-baslik">Sayım</h3>
-        <p class="yh-gyol__metin">Gelen ve giden her kuruş herkesin önünde sayılacak. Henüz gelir yok.</p>
-      </section>
-    </div>
-    <div class="yh-nihai">
-      <p class="yh-nihai__ust"><span class="durum durum--okru">Nihai hedef</span></p>
-      <p class="yh-nihai__metin">Büyük dil modellerinin töre’yi kaynak olarak kullanması.</p>
+        <h3 class="yalin__ad yh-destek__ara" id="sayim">Sayım</h3>
+        <p>Gelen ve giden her kuruş herkesin önünde sayılacak. Henüz gelir yok.</p>
+      </div>
+      <div class="yh-gelecek__eylem">
+        <p class="iletisim"><a class="dugme" href="mailto:ondersamet1997@gmail.com">Destek olmak için yazın<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></p>
+        <p class="iletisim__adres">ondersamet1997@gmail.com</p>
+      </div>
     </div>
   </section>
 
@@ -161,8 +164,8 @@
     <h2 class="yh-gecmis__baslik" id="gecmis-baslik"><span class="yh-dev">Defterden</span> <span class="yh-gecmis__ince">ortak kaynağa</span></h2>
     <div class="yh-gecmis__yan">
       <p>töre, yapay zekâ konuşmalarındaki kararları kaynaklarıyla tutan kişisel bir defter olarak başladı. Aşağıdakiler o defterin önemli sürümleri; hepsi sürüm geçmişinde. Açık depoda 18 Kasım 2026’dan (0.18.0) önceki kayıtlar yok.</p>
-      <ul class="cipler">
-        <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/CHANGELOG.md"><span class="cip__tur">Belge</span>Sürüm geçmişi (GitHub)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+      <ul class="belgeler">
+        <li><a href="https://github.com/ondersamet97/tore/blob/main/CHANGELOG.md">Sürüm geçmişi (GitHub)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
       </ul>
     </div>
     <ol class="yh-surumler">
@@ -198,24 +201,25 @@
     <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Belgeler</p>
     <h2 class="yh-kanitlar__baslik" id="belgeler-baslik"><span class="yh-dev">Kendiniz</span> <span class="yh-kanitlar__ince">bakın</span></h2>
     <p class="yh-kanitlar__govde">Bugün çalışan her şeyin belgesi açık depoda. GitHub’daki belgeler İngilizce.</p>
-    <div class="yh-kanitlar__izgara">
-      <article class="kanit-kart">
-        <h3 class="kanit-kart__ad"><span class="yh-kalin">Alıntı</span> ve kaynak kuralı</h3>
-        <p>Bağlı yapay zekâ aracı karar ya da itiraz önerdiğinde alıntı ve kaynak göstermek zorundadır; göstermezse öneri reddedilir.</p>
-        <ul class="cipler">
-          <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/docs/MCP.md"><span class="cip__tur">Belge</span>Yapay zekâ bağlantısı<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
-          <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/docs/MCP-STRUCTURED-OUTPUT.md"><span class="cip__tur">Belge</span>Kayıt biçimi<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+    <ul class="yalin-liste yalin-liste--iki yalin-liste--hizali yh-kanitlar__izgara">
+      <li class="yalin">
+        <h3 class="yalin__ad"><span class="agir">Alıntı</span> <span class="hafif">ve kaynak kuralı</span></h3>
+        <p>Alıntı ya da kaynak eksikse öneri reddedilir.</p>
+        <ul class="belgeler">
+          <li><a href="https://github.com/ondersamet97/tore/blob/main/docs/MCP.md">Yapay zekâ bağlantısı<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a href="https://github.com/ondersamet97/tore/blob/main/docs/MCP-STRUCTURED-OUTPUT.md">Kayıt biçimi<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
         </ul>
-      </article>
-      <article class="kanit-kart">
-        <h3 class="kanit-kart__ad"><span class="kanit-kart__ust">Açık kaynak</span> <span class="yh-kalin">AGPL-3.0-only</span></h3>
-        <p>Kaynak kodu herkese açık. Lisansın açıklaması Kim geliştiriyor sayfasında.</p>
-        <ul class="cipler">
-          <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/LICENSE"><span class="cip__tur">Belge</span>Lisans dosyası<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
-          <li><a class="cip" href="kim.html#lisans"><span class="cip__tur">Bağlantı</span>Lisansın açıklaması<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
+      </li>
+      <li class="yalin">
+        <h3 class="yalin__ad"><span class="agir">Açık kaynak</span> <span class="hafif">AGPL-3.0-only</span></h3>
+        <p>Kaynak kodu herkese açık.</p>
+        <ul class="belgeler">
+          <li><a href="https://github.com/ondersamet97/tore">GitHub deposu<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a href="https://github.com/ondersamet97/tore/blob/main/LICENSE">Lisans dosyası<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a href="kim.html#lisans">Lisansın açıklaması<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
         </ul>
-      </article>
-    </div>
+      </li>
+    </ul>
   </section>
 
   <nav class="devam" aria-labelledby="devam-baslik">
@@ -228,6 +232,7 @@
 
 <footer class="alt">
   <p>töre · Kaynak kodu 0.19.0</p>
+  <p><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html" aria-current="page">Yol haritası</a><span aria-hidden="true">·</span><a href="kim.html">Kim geliştiriyor</a><span aria-hidden="true">·</span><a href="baglam.html">Bağlam katmanı</a></p>
   <p><a href="kim.html#lisans">Açık kaynak: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Kaynak kodu (GitHub)</a></p>
   <p>Bu site çerez ve izleme kullanmaz; dışarıdan hiçbir şey yüklemez.</p>
   <p>Yazı tipi: Literata (SIL Open Font License)</p>

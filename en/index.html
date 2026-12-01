@@ -25,19 +25,38 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../ortak/temel.css">
-<link rel="stylesheet" href="../stil.css?s=5">
-<script src="../betik.js?s=5" defer></script>
+<link rel="stylesheet" href="../stil.css?s=7">
+<script src="../betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--ana">
 <a class="atla" href="#icerik">Skip to content</a>
 
-<header class="ust ust--yalin">
+<header class="ust ust--tek">
   <div class="ust__sol">
     <a class="ust__marka" href="index.html" aria-label="töre home page">töre</a>
+    <nav class="ust__menu" aria-label="Main menu">
+      <ul>
+        <li><a href="#sorun">Learn more</a></li>
+        <li><a href="urunler.html">Products</a></li>
+        <li><a href="yol.html">Roadmap</a></li>
+      </ul>
+    </nav>
   </div>
   <div class="ust__sag">
+    <a class="ust__kim" href="kim.html">Who develops töre</a>
     <a class="ust__katil" href="katil.html">Join</a>
     <a class="ust__dil" href="../index.html?dil=tr" hreflang="tr" lang="tr">TR<span class="gizli"> (Türkçe)</span></a>
+    <details class="ust__cekmece">
+      <summary><span class="ust__cekmece-ad">Menu</span></summary>
+      <nav aria-label="Main menu">
+        <ul>
+          <li><a href="#sorun">Learn more</a></li>
+          <li><a href="urunler.html">Products</a></li>
+          <li><a href="yol.html">Roadmap</a></li>
+          <li><a href="kim.html">Who develops töre</a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -46,8 +65,8 @@
   <!-- İlk ekran. Göz yukarıdan aşağı akar: başlık, tanım, durum, Katıl; sonra sağ altta Bilgi al. -->
   <section class="perde perde--a" aria-labelledby="baslik">
     <div class="perde__ust">
-      <p class="perde__durum"><span class="secenek__rozet secenek__rozet--plan">Planned · The trial starts on 15 December</span></p>
-      <h1 class="perde__baslik" id="baslik">Find reliable sources<br> while you create.</h1>
+      <p class="perde__durum"><span class="secenek__rozet secenek__rozet--plan">Planned · The trial starts on 15&nbsp;December</span></p>
+      <h1 class="perde__baslik" id="baslik">Find reliable sources<br> while you&nbsp;create.</h1>
       <p class="perde__metin">Use töre as a reliable assistant. Every piece of information from töre comes with its source, its quote and its objection status.</p>
     </div>
 
@@ -78,80 +97,76 @@
 
   <div class="bilgi-alani">
 
-    <!-- 01 · Sorun: başlık solda; altında metin, sağında yapay zekânın kaynaksız cümlesi; dipte kaynaklar. -->
+    <!-- 01 · Sorun: başlık; altında metin solda (üçte iki), yanında yapay zekânın kaynaksız cümlesi sağda (üçte bir, yalın örnek); dipte kaynaklar. -->
     <section class="sahne sahne--sorun" id="sorun" aria-labelledby="sorun-baslik">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">01</span>The problem</p>
-      <h2 class="sorun__baslik" id="sorun-baslik"><span class="ince">AI writes fluently, but sometimes it</span> <span class="anahtar">makes things up</span></h2>
+      <h2 class="sahne__baslik" id="sorun-baslik">AI writes fluently, but sometimes makes things up</h2>
       <div class="sorun__govde">
-        <p>It can cite a source that was never published.<sup><a href="#k1" aria-label="Source 1">1</a></sup> It makes more mistakes on little-known details.<sup><a href="#k2" aria-label="Source 2">2</a></sup> Its knowledge also stops on the day it was trained. It does not know an article published yesterday or a post people are talking about today.<sup><a href="#k3" aria-label="Source 3">3</a></sup></p>
+        <p>AI can cite a source that was never published.<sup><a href="#k1" aria-label="Source 1">1</a></sup> It makes more mistakes on <span class="kirilmaz">little-known</span> details.<sup><a href="#k2" aria-label="Source 2">2</a></sup> Its knowledge also stops on the day it was trained: it does not know an article published yesterday or a post people are talking about&nbsp;today.<sup><a href="#k3" aria-label="Source 3">3</a></sup></p>
         <p>When you prepare an article, a video or a post, it is up to you to catch these. Checking every piece of information one by one takes time.</p>
       </div>
-      <figure class="karisik-kayit">
-        <p class="kk__bas"><span>AI without töre</span><span class="kk__rozet">example</span></p>
-        <ul class="kk__satirlar">
-          <li><span class="kk__kim">Source?</span><span class="kk__soz">“Descartes first wrote ‘I think, therefore I am’ in Latin: cogito, ergo sum.”</span></li>
-        </ul>
-        <figcaption>A fluent sentence, but it has no source, and it is wrong. The same question, answered with töre, is in the next section.</figcaption>
+      <figure class="ornek-kayit ornek-kayit--sahne ornek-kayit--yanlis">
+        <p class="ornek-kayit__etiket">Example · AI without töre</p>
+        <p class="ornek-kayit__bilgi">“Descartes first wrote ‘I think, therefore I am’ in Latin: <span lang="la">cogito, ergo sum</span>.”</p>
+        <p class="ornek-kayit__durum">No source</p>
+        <figcaption>A fluent sentence, but a wrong one. The same question, answered with töre, is in the next section.</figcaption>
       </figure>
       <ol class="kaynakca" aria-label="Sources">
-        <li id="k1">Agrawal, A., Suzgun, M., Mackey, L. and Kalai, A. T. (2023). <a href="https://arxiv.org/abs/2305.18248" lang="en">Do Language Models Know When They’re Hallucinating References?</a> arXiv:2305.18248.</li>
-        <li id="k2">Kandpal, N., Deng, H., Roberts, A., Wallace, E. and Raffel, C. (2022). <a href="https://arxiv.org/abs/2211.08411" lang="en">Large Language Models Struggle to Learn Long-Tail Knowledge</a>. arXiv:2211.08411.</li>
-        <li id="k3">Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D. and Van Durme, B. (2024). <a href="https://arxiv.org/abs/2403.12958" lang="en">Dated Data: Tracing Knowledge Cutoffs in Large Language Models</a>. arXiv:2403.12958.</li>
+        <li id="k1">Agrawal, A., Suzgun, M., Mackey, L. and Kalai, A. T. (2023). <a href="https://arxiv.org/abs/2305.18248" lang="en">Do Language Models Know When They’re Hallucinating References?</a>&nbsp;arXiv:2305.18248.</li>
+        <li id="k2">Kandpal, N., Deng, H., Roberts, A., Wallace, E. and Raffel, C. (2022). <a href="https://arxiv.org/abs/2211.08411" lang="en">Large Language Models Struggle to Learn <span class="kirilmaz">Long-Tail</span> Knowledge</a>.&nbsp;arXiv:2211.08411.</li>
+        <li id="k3">Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D. and Van Durme, B. (2024). <a href="https://arxiv.org/abs/2403.12958" lang="en">Dated Data: Tracing Knowledge Cutoffs in Large Language Models</a>.&nbsp;arXiv:2403.12958.</li>
       </ol>
     </section>
 
-    <!-- 02 · Nasıl çalışacak: solda üç adım, sağda aynı sorunun töre'yle cevabı. -->
+    <!-- 02 · Nasıl çalışır: durum ve başlık; altında yan yana üç numaralı adım; en altta kısa not solda, aynı sorunun töre'yle cevabı sağda (yalın örnek, 03'ün altında). -->
     <section class="sahne sahne--yuzey sahne--nasil" id="nasil" aria-labelledby="nasil-baslik">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>How it works</p>
       <figure class="motif motif--blok motif--goz" aria-hidden="true"><span class="motif__sekil"></span></figure>
-      <h2 class="nasil__baslik" id="nasil-baslik"><span class="agir">Every piece of information</span> <span class="hafif">comes with its source</span></h2>
-      <p class="durum-satiri nasil__durum"><span class="durum durum--okru">Planned</span></p>
-      <div class="nasil__sol">
-        <dl class="uc-ses uc-ses--adim">
-          <div class="ses ses--kaynak">
-            <dt>Add</dt>
-            <dd>Add töre to the AI you use.</dd>
-          </div>
-          <div class="ses ses--soz">
-            <dt>Research</dt>
-            <dd>While you research, your AI asks töre.</dd>
-          </div>
-          <div class="ses ses--yz">
-            <dt>Check</dt>
-            <dd>töre gives the information with its source: which publication it comes from, the quote, and whether there is an objection. If you want, you can go to the source in one click.</dd>
-          </div>
-        </dl>
-        <p class="nasil__govde">The debatable part is yours: you bring the interpretation and the point of view. New things go into töre too: new publications, articles, social media posts. A post shows that something was said, not that it is true; töre keeps the two apart.</p>
-      </div>
-      <figure class="kayit">
-        <p class="kayit__bas"><span>The same question, with töre</span><span class="kayit__rozet">example</span></p>
-        <div class="kayit__ses kayit__ses--yz">
-          <p class="kayit__kim">Your AI’s answer</p>
-          <p class="kayit__soz">Descartes’s phrase was first published in French: “je pense, donc je suis” (1637).</p>
-          <p class="kayit__alt">Source: René Descartes, <i lang="fr">Discours de la méthode</i>, Part Four · from töre · <span class="durum">Founder’s approval</span> no objection</p>
-        </div>
-        <figcaption>The AI had said “Latin”; its answer with töre shows the source and the quote.</figcaption>
+      <p class="durum-satiri"><span class="durum durum--okru">Planned</span></p>
+      <h2 class="sahne__baslik" id="nasil-baslik"><span class="agir">Every piece of information</span> <span class="hafif">comes with its source</span></h2>
+      <ol class="yalin-liste yalin-liste--uc adimlar">
+        <li class="yalin">
+          <h3 class="yalin__ad"><span class="adimlar__no">01</span> Add</h3>
+          <p>Add töre to the AI you use.</p>
+        </li>
+        <li class="yalin">
+          <h3 class="yalin__ad"><span class="adimlar__no">02</span> Research</h3>
+          <p>While you research, your AI asks töre.</p>
+        </li>
+        <li class="yalin">
+          <h3 class="yalin__ad"><span class="adimlar__no">03</span> Check</h3>
+          <p>See the source, the quote and the objection status in the answer.</p>
+        </li>
+      </ol>
+      <p class="nasil__govde">Interpretation and point of view are yours. New publications and posts go into töre too. A post shows that something was said, not that it is true; töre keeps the two apart.</p>
+      <figure class="ornek-kayit ornek-kayit--sahne">
+        <p class="ornek-kayit__etiket">Example · Same question, with töre</p>
+        <p class="ornek-kayit__bilgi">Descartes’s phrase was first published in French (1637).</p>
+        <p class="ornek-kayit__alinti" lang="fr">“je pense, donc je suis”</p>
+        <a class="ornek-kayit__kaynak" href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie">René Descartes, <i lang="fr">Discours de la méthode</i>, Part&nbsp;Four&nbsp;↗</a>
+        <p class="ornek-kayit__durum">From töre · Founder’s approval · no objection</p>
+        <figcaption>The AI had said “Latin”; the answer it gets with töre also shows the source and the quote.</figcaption>
       </figure>
     </section>
 
-    <!-- 03 · Söz: başlık solda, açıklaması sağda; altında iki kart. -->
+    <!-- 03 · Söz: başlık, hemen altında açıklaması; altında yan yana iki yalın liste. -->
     <section class="sahne sahne--guven" id="soz" aria-labelledby="soz-baslik">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>The promise</p>
-      <h2 class="guven__baslik" id="soz-baslik"><span class="agir">Not “100% correct”,</span> <span class="hafif">but checkable</span></h2>
+      <h2 class="sahne__baslik" id="soz-baslik"><span class="agir">Not “100% correct”,</span><br> <span class="hafif">but checkable</span></h2>
       <p class="guven__govde">töre does not promise accuracy. It shows the source of every piece of information; checking it is up to you. <a href="katil.html#olcutler">How does information get into töre?</a></p>
-      <div class="guven__izgara">
-        <article class="kanit-kart">
-          <h3 class="kanit-kart__ad"><span class="agir">töre</span> promises</h3>
-          <ul class="soz-liste">
+      <div class="yalin-liste yalin-liste--iki guven__listeler">
+        <article class="yalin">
+          <h3 class="yalin__ad"><span class="agir">töre</span> <span class="hafif">promises</span></h3>
+          <ul>
             <li>Every piece of information comes with its source and its quote.</li>
             <li>A link to the source is shown; an archive copy is kept for sources that are hard to find.</li>
             <li>It shows who approved the information and whether there is an objection.</li>
             <li>The questions your AI asks töre are not stored.</li>
           </ul>
         </article>
-        <article class="kanit-kart kanit-kart--surec">
-          <h3 class="kanit-kart__ad hafif">töre does not promise</h3>
-          <ul class="soz-liste">
+        <article class="yalin">
+          <h3 class="yalin__ad hafif">töre does not promise</h3>
+          <ul>
             <li>That a piece of information is 100% correct.</li>
             <li>That there will be information on every topic.</li>
             <li>To offer interpretations and opinions.</li>
@@ -160,20 +175,22 @@
       </div>
     </section>
 
-    <!-- 04 · Bugün ve sırada: bölünmüş sahne; bugün olan solda kalın, planlanan sağda ince. -->
+    <!-- 04 · Bugün ve sırada: bölünmüş sahne ekranı doldurur; bugün olan solda kalın, planlanan sağda ince; içerik dikeyde ortada. -->
     <section id="bugun" aria-labelledby="bugun-baslik">
       <h2 class="gizli" id="bugun-baslik">Today and next</h2>
-      <div class="sahne sahne--bolunmus">
+      <div class="sahne sahne--bolunmus sahne--ekran">
         <div class="bolum bolum--bugun">
           <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Today and next</p>
           <p class="durum-satiri"><span class="durum">Available today</span></p>
           <h3 class="bolum__ad agir">töre MCP (preview)</h3>
-          <p class="bolum__govde">It connects your AI app to your own töre notebook. When the AI proposes a decision, it must show a quote and a source. If it does not, the proposal is rejected. <a href="urunler.html">Products</a></p>
+          <p class="bolum__govde">It connects your AI app to your töre notebook. The notebook is an <span class="kirilmaz">open-source</span> app that keeps the decisions from your conversations with AI, together with their sources, on your own computer. When the AI proposes a decision, it must show a quote and a source; if it does not, the proposal is rejected.</p>
+          <a class="ileri bolum__ileri" href="urunler.html">Products<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
         </div>
         <div class="bolum bolum--deneme">
           <p class="durum-satiri"><span class="durum durum--okru">Planned</span></p>
           <h3 class="bolum__ad hafif">Shared source of information</h3>
-          <p class="bolum__govde">This rule is turning into a shared source of information that anyone can add to their own AI. The first version comes with the trial on 15 December. <a href="yol.html">Roadmap</a></p>
+          <p class="bolum__govde">This rule is turning into a shared source of information that anyone can add to their own AI. The first version comes with the trial on 15&nbsp;December.</p>
+          <a class="ileri bolum__ileri" href="yol.html">Roadmap<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
         </div>
       </div>
     </section>
@@ -193,7 +210,7 @@
 
 <footer class="alt">
   <p>töre · Source code 0.19.0</p>
-  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a></p>
+  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">Context layer</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
   <p>Typeface: Literata (SIL Open Font License)</p>

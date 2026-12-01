@@ -1,15 +1,14 @@
 /* töre · Sahne: küçük yardımcılar.
-   Sayfa betiksiz de okunur ve gezilir; burada yalnız altı kolaylık var:
-   1) ilk sahne geçilince üst şeridin cam zemine dönmesi (ana sayfada üstteki Katıl
-      düğmesi de ancak o zaman belirir),
+   Sayfa betiksiz de okunur ve gezilir; burada yalnız beş kolaylık var:
+   1) sayfa kaydırılınca üst şeridin cam zemine dönmesi (ana sayfada üstteki Katıl
+      düğmesi ise ilk sahne geçilince belirir),
    2) dar ekran menüsünün kendiliğinden kapanması; menü çeviride uzayıp tek satıra
       sığmazsa geniş ekranda da açılır listeye geçilmesi,
    3) "Metni kopyala" düğmesi,
    4) dev sözcüklerin, çeviride uzarsa, tek satıra sığacak kadar küçülmesi
       (yalnız küçültür; sığan sözcüğe dokunmaz),
    5) sahnelerin, ziyaretçi kaydırmaya başladıktan sonra, ekrana girerken bir kez açılması
-      (hareket azaltma istenmişse hiç çalışmaz; içerik varsayılan olarak hep görünür),
-   6) kenar rayında içinde olunan sahnenin işaretlenmesi.
+      (hareket azaltma istenmişse hiç çalışmaz; içerik varsayılan olarak hep görünür).
    Dışarıya istek yok, kayıt yok, çerez yok. */
 (function () {
   "use strict";
@@ -17,9 +16,19 @@
   var kok = document.documentElement;
   kok.classList.add("js");
 
-  /* 1) Üst şerit */
+  /* 1) Üst şerit. Sayfa kaydırılınca (.kaydirildi) şerit cam zemine döner: içerik şeridin
+        altından geçerken yazılar üst üste binmez. İlk sahne geçilince (.asagi) ana sayfada
+        üstteki Katıl düğmesi ve ilerleme çizgisi belirir. */
   var perde = document.querySelector("[data-perde]");
   var ust = document.querySelector(".ust");
+  if (ust) {
+    var camla = function () {
+      kok.classList.toggle("kaydirildi", (window.scrollY || window.pageYOffset || 0) > 4);
+    };
+    camla();
+    window.addEventListener("scroll", camla, { passive: true });
+    window.addEventListener("pageshow", camla);
+  }
   if (perde && ust && "IntersectionObserver" in window) {
     var gozcu = new IntersectionObserver(function (kayitlar) {
       kok.classList.toggle("asagi", !kayitlar[0].isIntersecting);
@@ -136,43 +145,7 @@
     window.addEventListener("scroll", kaydi, { passive: true });
   }
 
-  /* 6) Kenar rayı: ekranın ortasındaki sahnenin bağlantısı işaretlenir (aria-current),
-        adı rayın altında yazılır. Betik yoksa ray yine bir bağlantı listesidir. */
-  var ray = document.querySelector(".ray");
-  if (ray && "IntersectionObserver" in window) {
-    var rayBaglari = ray.querySelectorAll("a[href^='#']");
-    var raySimdi = ray.querySelector(".ray__simdi");
-    var hedefler = [];
-    Array.prototype.forEach.call(rayBaglari, function (bag) {
-      var hedef = document.getElementById(bag.getAttribute("href").slice(1));
-      if (hedef) { hedefler.push({ el: hedef, bag: bag, gorunur: false }); }
-    });
-    var isaretle = function () {
-      var etkin = null;
-      for (var i = 0; i < hedefler.length; i++) {
-        if (hedefler[i].gorunur) { etkin = hedefler[i]; break; }
-      }
-      hedefler.forEach(function (h) {
-        if (h === etkin) { h.bag.setAttribute("aria-current", "location"); }
-        else { h.bag.removeAttribute("aria-current"); }
-      });
-      if (raySimdi) {
-        var ad = etkin ? etkin.bag.querySelector(".ray__ad") : null;
-        raySimdi.textContent = ad ? ad.textContent : "";
-      }
-      ray.classList.toggle("ray--perde", !!(etkin && etkin.el.classList.contains("sahne--kapanis")));
-    };
-    var rayGozcu = new IntersectionObserver(function (kayitlar) {
-      kayitlar.forEach(function (kayit) {
-        for (var i = 0; i < hedefler.length; i++) {
-          if (hedefler[i].el === kayit.target) { hedefler[i].gorunur = kayit.isIntersecting; }
-        }
-      });
-      isaretle();
-    }, { rootMargin: "-48% 0px -51% 0px" });
-    hedefler.forEach(function (h) { rayGozcu.observe(h.el); });
-  }
-
+  /* 3) Metni kopyala: düğmeler */
   var dugmeler = document.querySelectorAll("[data-kopyala]");
   Array.prototype.forEach.call(dugmeler, function (dugme) {
     var kaynak = document.getElementById(dugme.getAttribute("data-kopyala"));

@@ -25,29 +25,48 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../ortak/temel.css">
-<link rel="stylesheet" href="../stil.css?s=5">
-<link rel="stylesheet" href="../stil/baglam.css?s=4">
-<script src="../betik.js?s=5" defer></script>
+<link rel="stylesheet" href="../stil.css?s=7">
+<link rel="stylesheet" href="../stil/baglam.css?s=7">
+<script src="../betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--ana sayfa--baglam">
 <a class="atla" href="#icerik">Skip to content</a>
 
-<header class="ust ust--yalin">
+<header class="ust ust--tek">
   <div class="ust__sol">
     <a class="ust__marka" href="index.html" aria-label="töre home page">töre</a>
+    <nav class="ust__menu" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html#sorun">Learn more</a></li>
+        <li><a href="urunler.html">Products</a></li>
+        <li><a href="yol.html">Roadmap</a></li>
+      </ul>
+    </nav>
   </div>
   <div class="ust__sag">
+    <a class="ust__kim" href="kim.html">Who develops töre</a>
     <a class="ust__katil" href="katil.html">Join</a>
     <a class="ust__dil" href="../baglam.html?dil=tr" hreflang="tr" lang="tr">TR<span class="gizli"> (Türkçe)</span></a>
+    <details class="ust__cekmece">
+      <summary><span class="ust__cekmece-ad">Menu</span></summary>
+      <nav aria-label="Main menu">
+        <ul>
+          <li><a href="index.html#sorun">Learn more</a></li>
+          <li><a href="urunler.html">Products</a></li>
+          <li><a href="yol.html">Roadmap</a></li>
+          <li><a href="kim.html">Who develops töre</a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
 <main id="icerik">
 
-  <!-- İlk ekran: slogan, sağda modelin aldığı örnek kayıt; sol altta Join, sağ altta Learn more. -->
+  <!-- İlk ekran: slogan, sağda yapay zekânın aldığı örnek bağlam; sol altta Join, sağ altta Learn more. -->
   <section class="perde perde--a" aria-labelledby="baslik">
     <div class="perde__ust">
-      <p class="perde__durum"><span class="secenek__rozet secenek__rozet--plan">Planned · The trial starts on 15 December</span></p>
+      <p class="perde__durum"><span class="secenek__rozet secenek__rozet--plan">Planned · The trial starts on 15&nbsp;December</span></p>
       <h1 class="perde__baslik" id="baslik">A context layer<br> for AI.</h1>
       <p class="perde__metin">töre connects to your AI and gives it the right context: the information, its source, its quote and its objection status, together.</p>
     </div>
@@ -70,7 +89,7 @@
       <a class="secenek secenek--bilgi" href="#sorun" data-secenek="bilgi">
         <span class="secenek__ic">
           <span class="secenek__ad">Learn more</span>
-          <span class="secenek__alt">What is a context layer, and what does it give the model?</span>
+          <span class="secenek__alt">What is a context layer? What does your AI get?</span>
           <span class="secenek__ok" aria-hidden="true"><svg class="ok" viewBox="0 0 24 24" focusable="false"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
         </span>
       </a>
@@ -79,56 +98,53 @@
 
   <div class="bilgi-alani">
 
-    <!-- 01 · Sorun -->
+    <!-- 01 · Sorun: başlık; altında metin solda, bağlamsız yapay zekânın cümlesi sağda (yalın örnek, ana sayfadaki gibi); dipte kaynaklar. -->
     <section class="sahne sahne--sorun" id="sorun" aria-labelledby="sorun-baslik">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">01</span>The problem</p>
-      <h2 class="sorun__baslik" id="sorun-baslik"><span class="ince">The model has knowledge,</span> <span class="anahtar">not grounding</span></h2>
+      <h2 class="sahne__baslik" id="sorun-baslik"><span class="hafif">AI has knowledge,</span><br> <span class="agir">not grounding</span></h2>
       <div class="sorun__govde">
-        <p>A model can cite a publication that was never published.<sup><a href="#k1" aria-label="Source 1">1</a></sup> It makes more mistakes on little-known details.<sup><a href="#k2" aria-label="Source 2">2</a></sup> What it knows stops on the day it was trained.<sup><a href="#k3" aria-label="Source 3">3</a></sup></p>
-        <p>Putting more text in front of it is not enough: models use information in the middle of a long input less well.<sup><a href="#k4" aria-label="Source 4">4</a></sup> Answers built on information retrieved from the right source are more specific and more factual.<sup><a href="#k5" aria-label="Source 5">5</a></sup></p>
+        <p>AI can cite a publication that was never published.<sup><a href="#k1" aria-label="Source 1">1</a></sup> It makes more mistakes on <span class="kirilmaz">little-known</span> details.<sup><a href="#k2" aria-label="Source 2">2</a></sup> What it knows stops on the day it was trained.<sup><a href="#k3" aria-label="Source 3">3</a></sup></p>
+        <p>Putting more text in front of it is not enough: AI uses information in the middle of a long input less well.<sup><a href="#k4" aria-label="Source 4">4</a></sup> Answers built on information retrieved from the right source are more specific and more&nbsp;factual.<sup><a href="#k5" aria-label="Source 5">5</a></sup></p>
       </div>
-      <figure class="karisik-kayit">
-        <p class="kk__bas"><span>The model, without context</span><span class="kk__rozet">example</span></p>
-        <ul class="kk__satirlar">
-          <li><span class="kk__kim">Source?</span><span class="kk__soz">“Descartes first wrote ‘I think, therefore I am’ in Latin: cogito, ergo sum.”</span></li>
-        </ul>
-        <figcaption>A fluent sentence, but it has no grounding, and it is wrong. The same question, with töre’s context, is in the next section.</figcaption>
+      <figure class="ornek-kayit ornek-kayit--sahne ornek-kayit--yanlis">
+        <p class="ornek-kayit__etiket">Example · AI without context</p>
+        <p class="ornek-kayit__bilgi">“Descartes first wrote ‘I think, therefore I am’ in Latin: <span lang="la">cogito, ergo sum</span>.”</p>
+        <p class="ornek-kayit__durum">No source</p>
+        <figcaption>A fluent sentence, but a wrong one. The same question, with töre’s context, is in the next section.</figcaption>
       </figure>
       <ol class="kaynakca" aria-label="Sources">
-        <li id="k1">Agrawal, A., Suzgun, M., Mackey, L. and Kalai, A. T. (2023). <a href="https://arxiv.org/abs/2305.18248">Do Language Models Know When They’re Hallucinating References?</a> arXiv:2305.18248.</li>
-        <li id="k2">Kandpal, N., Deng, H., Roberts, A., Wallace, E. and Raffel, C. (2022). <a href="https://arxiv.org/abs/2211.08411">Large Language Models Struggle to Learn Long-Tail Knowledge</a>. arXiv:2211.08411.</li>
-        <li id="k3">Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D. and Van Durme, B. (2024). <a href="https://arxiv.org/abs/2403.12958">Dated Data: Tracing Knowledge Cutoffs in Large Language Models</a>. arXiv:2403.12958.</li>
-        <li id="k4">Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F. and Liang, P. (2023). <a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts</a>. arXiv:2307.03172.</li>
-        <li id="k5">Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S. and Kiela, D. (2020). <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>. arXiv:2005.11401.</li>
+        <li id="k1">Agrawal, A., Suzgun, M., Mackey, L. and Kalai, A. T. (2023). <a href="https://arxiv.org/abs/2305.18248">Do Language Models Know When They’re Hallucinating References?</a>&nbsp;arXiv:2305.18248.</li>
+        <li id="k2">Kandpal, N., Deng, H., Roberts, A., Wallace, E. and Raffel, C. (2022). <a href="https://arxiv.org/abs/2211.08411">Large Language Models Struggle to Learn <span class="kirilmaz">Long-Tail</span> Knowledge</a>.&nbsp;arXiv:2211.08411.</li>
+        <li id="k3">Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D. and Van Durme, B. (2024). <a href="https://arxiv.org/abs/2403.12958">Dated Data: Tracing Knowledge Cutoffs in Large Language Models</a>.&nbsp;arXiv:2403.12958.</li>
+        <li id="k4">Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F. and Liang, P. (2023). <a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts</a>.&nbsp;arXiv:2307.03172.</li>
+        <li id="k5">Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S. and Kiela, D. (2020). <a href="https://arxiv.org/abs/2005.11401"><span class="kirilmaz">Retrieval-Augmented</span> Generation for <span class="kirilmaz">Knowledge-Intensive</span> NLP Tasks</a>.&nbsp;arXiv:2005.11401.</li>
       </ol>
     </section>
 
-    <!-- 02 · Katman -->
+    <!-- 02 · Katman: durum ve başlık; altında yan yana üç numaralı adım (ana sayfadaki gibi); en altta kısa not solda, yapay zekânın töre'den aldığı kayıt sağda, alan alan (03'ün altında). -->
     <section class="sahne sahne--yuzey sahne--nasil" id="katman" aria-labelledby="katman-baslik">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>The layer</p>
       <figure class="motif motif--blok motif--goz" aria-hidden="true"><span class="motif__sekil"></span></figure>
-      <h2 class="nasil__baslik" id="katman-baslik"><span class="agir">The model asks,</span> <span class="hafif">töre gives context</span></h2>
-      <p class="durum-satiri nasil__durum"><span class="durum durum--okru">Planned</span></p>
-      <div class="nasil__sol">
-        <dl class="uc-ses uc-ses--adim">
-          <div class="ses ses--kaynak">
-            <dt>Connect</dt>
-            <dd>Add töre to the AI app you use, over MCP.</dd>
-          </div>
-          <div class="ses ses--soz">
-            <dt>It asks</dt>
-            <dd>When your model needs a piece of information, it asks töre.</dd>
-          </div>
-          <div class="ses ses--yz">
-            <dt>It answers with grounding</dt>
-            <dd>töre gives the information in separate fields; the model grounds its answer in that record and shows its source.</dd>
-          </div>
-        </dl>
-        <p class="nasil__govde">töre does not produce interpretations; it puts a checkable basis in front of the model. A post shows that something was said, not that it is true; töre keeps the two as separate record types.</p>
-      </div>
-      <figure class="kayit baglam-kaydi">
-        <p class="kayit__bas"><span>The record the model gets from töre</span><span class="kayit__rozet">example</span></p>
-        <dl class="baglam-kaydi__alanlar">
+      <p class="durum-satiri"><span class="durum durum--okru">Planned</span></p>
+      <h2 class="sahne__baslik" id="katman-baslik"><span class="agir">Your AI asks,</span><br> <span class="hafif">töre gives context</span></h2>
+      <ol class="yalin-liste yalin-liste--uc adimlar">
+        <li class="yalin">
+          <h3 class="yalin__ad"><span class="adimlar__no">01</span> Connect</h3>
+          <p>Add töre to the AI app you use, over MCP.</p>
+        </li>
+        <li class="yalin">
+          <h3 class="yalin__ad"><span class="adimlar__no">02</span> Research</h3>
+          <p>While you research, your AI asks töre when it needs a piece of information.</p>
+        </li>
+        <li class="yalin">
+          <h3 class="yalin__ad"><span class="adimlar__no">03</span> Get the source</h3>
+          <p>töre gives the information in separate fields; your AI grounds its answer in that record and shows its source.</p>
+        </li>
+      </ol>
+      <p class="nasil__govde">töre does not produce interpretations; it puts a checkable basis in front of your AI. A post shows that something was said, not that it is true; töre keeps the two as separate record types.</p>
+      <figure class="ornek-kayit ornek-kayit--sahne">
+        <p class="ornek-kayit__etiket">Example · töre’s context</p>
+        <dl class="baglam-kaydi">
           <div class="baglam-kaydi__alan baglam-kaydi__alan--bilgi">
             <dt>claim</dt>
             <dd>Descartes’s phrase was first published in French (1637).</dd>
@@ -139,76 +155,69 @@
           </div>
           <div class="baglam-kaydi__alan">
             <dt>source</dt>
-            <dd>René Descartes, <i lang="fr">Discours de la méthode</i>, Part Four</dd>
-          </div>
-          <div class="baglam-kaydi__alan">
-            <dt>link</dt>
-            <dd><a href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie">fr.wikisource.org&nbsp;↗</a></dd>
-          </div>
-          <div class="baglam-kaydi__alan">
-            <dt>type</dt>
-            <dd>Publication</dd>
+            <dd><a href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie">René Descartes, <i lang="fr">Discours de la méthode</i>, Part&nbsp;Four&nbsp;↗</a></dd>
           </div>
           <div class="baglam-kaydi__alan">
             <dt>approval</dt>
-            <dd><span class="durum">Founder’s approval</span></dd>
+            <dd>Founder’s approval</dd>
           </div>
           <div class="baglam-kaydi__alan">
             <dt>objection</dt>
             <dd>None</dd>
           </div>
         </dl>
-        <figcaption>The model sees separate fields, not plain text: it knows which part is the claim, which is the quote and which is the source. These are the fields of the planned information record.</figcaption>
       </figure>
     </section>
 
-    <!-- 03 · Fark -->
+    <!-- 03 · Fark: başlık, hemen altında açıklaması; altında yan yana iki yalın liste. -->
     <section class="sahne sahne--guven" id="fark" aria-labelledby="fark-baslik">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>The difference</p>
-      <h2 class="guven__baslik" id="fark-baslik"><span class="agir">Not longer context,</span> <span class="hafif">better context</span></h2>
-      <p class="guven__govde">töre does not promise accuracy; it makes the information the model relies on visible. Checking it is up to you. <a href="katil.html#olcutler">How does information get into töre?</a></p>
-      <div class="guven__izgara">
-        <article class="kanit-kart">
-          <h3 class="kanit-kart__ad"><span class="agir">töre</span> context</h3>
-          <ul class="soz-liste">
+      <h2 class="sahne__baslik" id="fark-baslik"><span class="agir">Not longer context,</span><br> <span class="hafif">better context</span></h2>
+      <p class="guven__govde">töre does not promise accuracy; it makes the information your AI relies on visible. Checking it is up to you. <a href="katil.html#olcutler">How does information get into töre?</a></p>
+      <ul class="yalin-liste yalin-liste--iki guven__listeler">
+        <li class="yalin">
+          <h3 class="yalin__ad"><span class="agir">töre</span> <span class="hafif">context</span></h3>
+          <ul>
             <li>Short: only the information asked for.</li>
             <li>Claim, quote and source sit in separate fields.</li>
             <li>It shows who approved the information and whether there is an objection.</li>
             <li>A link to the source is shown; an archive copy is kept for sources that are hard to find.</li>
             <li>The questions your AI asks töre are not stored.</li>
           </ul>
-        </article>
-        <article class="kanit-kart kanit-kart--surec">
-          <h3 class="kanit-kart__ad hafif">Raw context</h3>
-          <ul class="soz-liste">
+        </li>
+        <li class="yalin">
+          <h3 class="yalin__ad hafif">Raw context</h3>
+          <ul>
             <li>Long chat histories and pasted documents.</li>
             <li>Quotes, interpretation and guesses mixed together.</li>
             <li>No way to tell where a sentence came from.</li>
             <li>Loaded again in every conversation.</li>
           </ul>
-        </article>
-      </div>
+        </li>
+      </ul>
     </section>
 
-    <!-- 04 · Bugün ve sırada -->
+    <!-- 04 · Bugün ve sırada: bölünmüş sahne (ana sayfadaki gibi); bugün olan solda kalın, planlanan sağda ince; her panelin dibinde ileri bağlantısı. -->
     <section id="bugun" aria-labelledby="bugun-baslik">
       <h2 class="gizli" id="bugun-baslik">Today and next</h2>
-      <div class="sahne sahne--bolunmus">
+      <div class="sahne sahne--bolunmus sahne--ekran">
         <div class="bolum bolum--bugun">
           <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Today and next</p>
           <p class="durum-satiri"><span class="durum">Available today</span></p>
           <h3 class="bolum__ad agir">töre MCP (preview)</h3>
-          <p class="bolum__govde">It connects your AI app to your own töre notebook. The model reads only the topics you open and cannot change the notebook; if it proposes a decision without a quote and a source, the proposal is rejected. <a href="urunler.html">Products</a></p>
+          <p class="bolum__govde">It connects your AI app to your own töre notebook. The app reads only the topics you open and cannot change the notebook; a decision proposal without a quote and a source is rejected.</p>
+          <a class="ileri bolum__ileri" href="urunler.html">Products<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
         </div>
         <div class="bolum bolum--deneme">
           <p class="durum-satiri"><span class="durum durum--okru">Planned</span></p>
           <h3 class="bolum__ad hafif">Shared source of information</h3>
-          <p class="bolum__govde">The same connection is opening up to a shared source of information that anyone can add to their own AI. The first version comes with the free, invite-only trial on 15 December. <a href="yol.html">Roadmap</a></p>
+          <p class="bolum__govde">The same connection is opening up to a shared source of information that anyone can add to their own AI. The first version comes with the free, invite-only trial on 15&nbsp;December.</p>
+          <a class="ileri bolum__ileri" href="yol.html">Roadmap<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
         </div>
       </div>
     </section>
 
-  <!-- 05 · Katıl -->
+  <!-- 05 · Katıl: perde yeniden açılır. -->
   <section class="sahne sahne--kapanis" id="katil-son" aria-labelledby="son-baslik">
     <p class="etiket kapanis__etiket"><span class="etiket__no" aria-hidden="true">05</span>Join</p>
     <figure class="motif motif--blok motif--perde motif--bukagi" aria-hidden="true"><span class="motif__sekil"></span></figure>
@@ -223,7 +232,7 @@
 
 <footer class="alt">
   <p>töre · Source code 0.19.0</p>
-  <p><a href="index.html">Home</a><span aria-hidden="true">·</span><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a></p>
+  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html" aria-current="page">Context layer</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
   <p>Typeface: Literata (SIL Open Font License)</p>

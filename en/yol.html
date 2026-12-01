@@ -25,9 +25,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="../ortak/temel.css">
-<link rel="stylesheet" href="../stil.css?s=5">
-<link rel="stylesheet" href="../stil/yol.css?s=5">
-<script src="../betik.js?s=5" defer></script>
+<link rel="stylesheet" href="../stil.css?s=7">
+<link rel="stylesheet" href="../stil/yol.css?s=8">
+<script src="../betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--yol">
 <a class="atla" href="#icerik">Skip to content</a>
@@ -52,8 +52,8 @@
       <nav aria-label="Main menu">
         <ul>
           <li><a href="index.html#sorun">Learn more</a></li>
-        <li><a href="urunler.html">Products</a></li>
-        <li><a href="yol.html" aria-current="page">Roadmap</a></li>
+          <li><a href="urunler.html">Products</a></li>
+          <li><a href="yol.html" aria-current="page">Roadmap</a></li>
           <li><a href="kim.html">Who develops töre</a></li>
         </ul>
       </nav>
@@ -98,8 +98,8 @@
     <div class="yh-sirada__ana">
       <p class="durum-satiri"><span class="durum durum--okru">Planned</span></p>
       <p class="yh-sirada__hedef">The source rule works in the notebook today. It is turning into a shared source of information that anyone can add to their own AI. The first version comes with the trial on <b>15&nbsp;December&nbsp;2026</b>.</p>
-      <ul class="cipler">
-        <li><a class="cip" href="katil.html"><span class="cip__tur">To join</span>Join<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
+      <ul class="belgeler">
+        <li><a href="katil.html">Join<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
       </ul>
     </div>
     <div class="yh-sonra">
@@ -129,39 +129,42 @@
     </div>
   </section>
 
-  <!-- 02 · Hedef ve destek -->
+  <!-- 02 · Hedef ve destek: solda hedef ve altında düğme, sağda destek; telefonda alt alta
+       (hedef, destek, düğme). -->
   <section class="sahne sahne--yuzey yh-gelecek" id="hedef" aria-labelledby="hedef-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>Goal and support</p>
     <h2 class="yh-gelecek__baslik" id="hedef-baslik"><span class="yh-dev">Goal</span> <span class="yh-gelecek__ince">and support</span></h2>
-    <div class="yh-gelecek__yollar">
-      <section class="yh-gyol yh-gyol--urun" aria-labelledby="destek-baslik">
-        <h3 class="yh-gyol__ad" id="destek-baslik">What support is spent on</h3>
-        <ul class="soz-liste yh-liste">
+    <div class="yalin-liste yalin-liste--iki yh-gelecek__yollar">
+      <div class="yalin yh-nihai">
+        <p class="durum-satiri"><span class="durum durum--okru">Ultimate goal</span></p>
+        <p class="yh-nihai__metin">For large language models to use töre as a source.</p>
+      </div>
+      <div class="yalin yh-destek" id="destek">
+        <h3 class="yalin__ad" id="destek-baslik">What support is spent on</h3>
+        <ul>
           <li>Development time dedicated to töre</li>
           <li>Independent security review</li>
           <li>Legal review of archiving, copyright and personal data</li>
           <li>Server and archive costs</li>
         </ul>
-      </section>
-      <section class="yh-gyol yh-gyol--bagimsizlik" aria-labelledby="sayim-baslik">
-        <h3 class="yh-gyol__ad" id="sayim-baslik">Sayım (Turkish for “count”)</h3>
-        <p class="yh-gyol__metin">Every penny that comes in or goes out will be counted in public. There is no income yet.</p>
-      </section>
-    </div>
-    <div class="yh-nihai">
-      <p class="yh-nihai__ust"><span class="durum durum--okru">Ultimate goal</span></p>
-      <p class="yh-nihai__metin">For large language models to use töre as a source.</p>
+        <h3 class="yalin__ad yh-destek__ara" id="sayim"><span class="agir">Sayım</span> <span class="hafif">(Turkish for “count”)</span></h3>
+        <p>Every penny that comes in or goes out will be counted in public. There is no income yet.</p>
+      </div>
+      <div class="yh-gelecek__eylem">
+        <p class="iletisim"><a class="dugme" href="mailto:ondersamet1997@gmail.com">Write to offer support<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></p>
+        <p class="iletisim__adres">ondersamet1997@gmail.com</p>
+      </div>
     </div>
   </section>
 
   <!-- 03 · Geçmiş sürümler -->
   <section class="sahne yh-gecmis" id="gecmis" aria-labelledby="gecmis-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>Past versions</p>
-    <h2 class="yh-gecmis__baslik" id="gecmis-baslik"><span class="yh-dev">From a notebook</span> <span class="yh-gecmis__ince">to a shared source</span></h2>
+    <h2 class="yh-gecmis__baslik" id="gecmis-baslik"><span class="yh-dev">From a notebook</span> <span class="yh-gecmis__ince">to a shared&nbsp;source</span></h2>
     <div class="yh-gecmis__yan">
       <p>töre started as a personal notebook that keeps the decisions from AI conversations with their sources. Below are that notebook’s key versions; all of them are in the version history. The public repository has no commits from before 18 November 2026 (0.18.0).</p>
-      <ul class="cipler">
-        <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/CHANGELOG.md"><span class="cip__tur">Document</span>Version history (GitHub)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+      <ul class="belgeler">
+        <li><a href="https://github.com/ondersamet97/tore/blob/main/CHANGELOG.md">Version history (GitHub)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
       </ul>
     </div>
     <ol class="yh-surumler">
@@ -197,24 +200,25 @@
     <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Documents</p>
     <h2 class="yh-kanitlar__baslik" id="belgeler-baslik"><span class="yh-dev">See</span> <span class="yh-kanitlar__ince">for yourself</span></h2>
     <p class="yh-kanitlar__govde">Everything that works today is documented in the public repository.</p>
-    <div class="yh-kanitlar__izgara">
-      <article class="kanit-kart">
-        <h3 class="kanit-kart__ad"><span class="yh-kalin">Quote</span> and source rule</h3>
-        <p>When a connected AI tool proposes a decision or an objection, it must show a quote and a source. If it does not, the proposal is rejected.</p>
-        <ul class="cipler">
-          <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/docs/MCP.md"><span class="cip__tur">Document</span>AI connection<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
-          <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/docs/MCP-STRUCTURED-OUTPUT.md"><span class="cip__tur">Document</span>Record format<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+    <ul class="yalin-liste yalin-liste--iki yalin-liste--hizali yh-kanitlar__izgara">
+      <li class="yalin">
+        <h3 class="yalin__ad"><span class="agir">Quote</span> <span class="hafif">and source rule</span></h3>
+        <p>A proposal missing a quote or a source is rejected.</p>
+        <ul class="belgeler">
+          <li><a href="https://github.com/ondersamet97/tore/blob/main/docs/MCP.md">AI connection<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a href="https://github.com/ondersamet97/tore/blob/main/docs/MCP-STRUCTURED-OUTPUT.md">Record format<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
         </ul>
-      </article>
-      <article class="kanit-kart">
-        <h3 class="kanit-kart__ad"><span class="kanit-kart__ust">Open source</span> <span class="yh-kalin">AGPL-3.0-only</span></h3>
-        <p>The source code is open to everyone. The license is explained on the Who develops töre page.</p>
-        <ul class="cipler">
-          <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/LICENSE"><span class="cip__tur">Document</span>License file<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
-          <li><a class="cip" href="kim.html#lisans"><span class="cip__tur">Link</span>The license explained<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
+      </li>
+      <li class="yalin">
+        <h3 class="yalin__ad"><span class="agir">Open source</span> <span class="hafif">AGPL-3.0-only</span></h3>
+        <p>The source code is open to everyone.</p>
+        <ul class="belgeler">
+          <li><a href="https://github.com/ondersamet97/tore">GitHub repository<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a href="https://github.com/ondersamet97/tore/blob/main/LICENSE">License file<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a href="kim.html#lisans">The license explained<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
         </ul>
-      </article>
-    </div>
+      </li>
+    </ul>
   </section>
 
   <nav class="devam" aria-labelledby="devam-baslik">
@@ -227,6 +231,7 @@
 
 <footer class="alt">
   <p>töre · Source code 0.19.0</p>
+  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html" aria-current="page">Roadmap</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">Context layer</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
   <p>Typeface: Literata (SIL Open Font License)</p>

@@ -26,9 +26,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="ortak/temel.css">
-<link rel="stylesheet" href="stil.css?s=5">
-<link rel="stylesheet" href="stil/urunler.css?s=5">
-<script src="betik.js?s=5" defer></script>
+<link rel="stylesheet" href="stil.css?s=7">
+<link rel="stylesheet" href="stil/urunler.css?s=8">
+<script src="betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--urunler">
 <a class="atla" href="#icerik">İçeriğe geçin</a>
@@ -53,8 +53,8 @@
       <nav aria-label="Ana menü">
         <ul>
           <li><a href="index.html#sorun">Bilgi al</a></li>
-        <li><a href="urunler.html" aria-current="page">Ürünler</a></li>
-        <li><a href="yol.html">Yol haritası</a></li>
+          <li><a href="urunler.html" aria-current="page">Ürünler</a></li>
+          <li><a href="yol.html">Yol haritası</a></li>
           <li><a href="kim.html">Kim geliştiriyor</a></li>
         </ul>
       </nav>
@@ -63,102 +63,107 @@
 </header>
 
 <main id="icerik">
-<!-- İlk ekran: başlık ve iki yarı: töre MCP ve kayıt biçimi. -->
-  <section class="perde perde--urunler" data-perde aria-labelledby="baslik">
-    <div class="urunler-acilis">
-      <h1 class="urunler-acilis__baslik" id="baslik">Ürünler</h1>
-      <p class="urunler-acilis__govde">Bugün iki şey var: yapay zekâ uygulamanızı töre’ye bağlayan töre MCP ve töre kayıtlarının açık biçimi.</p>
-    </div>
-    <div class="iki-urun">
-      <a class="yari yari--tore" href="#mcp">
-        <span class="yari__bas">
-          <span class="yari__no" aria-hidden="true">01</span>
-          <span class="yari__tur">Bağlantı</span>
-        </span>
-        <span class="yari__ok" aria-hidden="true"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
-        <span class="yari__alt">
-          <span class="yari__ad" data-sigdir>töre MCP</span>
-          <span class="yari__oz">Yapay zekâ uygulamanızı töre’ye bağlar.</span>
-          <span class="yari__durum"><span class="durum">Bugün var · önizleme</span></span>
-        </span>
-      </a>
-      <a class="yari yari--beklemede" href="#kayit-bicimi">
-        <span class="yari__bas">
-          <span class="yari__no" aria-hidden="true">02</span>
-          <span class="yari__tur">Biçim</span>
-        </span>
-        <span class="yari__ok" aria-hidden="true"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
-        <span class="yari__alt">
-          <span class="yari__ad" data-sigdir>Kayıt biçimi</span>
-          <span class="yari__oz">töre kayıtlarının açık biçimi; başka araçlar da okuyabilir.</span>
-          <span class="yari__durum"><span class="durum">Bugün var</span></span>
-        </span>
-      </a>
-    </div>
+<!-- Açılış: Yol haritası açılışının kalıbı. Dev ad, kısa cümle, altta iki duraklı çizgi; iki ürün de bugün var. -->
+  <section class="ur-acilis" data-perde aria-labelledby="baslik">
+    <h1 class="ur-acilis__baslik" id="baslik">Ürünler</h1>
+    <p class="ur-acilis__govde">Bugün iki şey var: yapay zekâ uygulamanızı töre’ye bağlayan töre&nbsp;MCP ve töre kayıtlarının açık biçimi.</p>
+    <ol class="ur-yol" aria-label="Kısaca">
+      <li class="ur-durak">
+        <a href="#mcp">
+          <span class="ur-durak__ust">Bugün var</span>
+          <span class="ur-durak__ad">töre MCP</span>
+          <span class="ur-durak__alt">Önizleme · 0.19.0</span>
+        </a>
+      </li>
+      <li class="ur-durak">
+        <a href="#kayit-bicimi">
+          <span class="ur-durak__ust">Bugün var</span>
+          <span class="ur-durak__ad">Kayıt biçimi</span>
+          <span class="ur-durak__alt"><code>tore.context/1</code></span>
+        </a>
+      </li>
+    </ol>
   </section>
 
-  <!-- 01 · töre MCP -->
-  <section class="sahne urun-sahne urun-sahne--tore" id="mcp" aria-labelledby="mcp-baslik">
+  <div class="bilgi-alani">
+
+  <!-- 01 · töre MCP: ana sayfanın bölüm kalıbı. Etiket, durum, başlık; altında metin solda (üçte iki), yapay zekânın aldığı kayıt sağda (üçte bir); altlarında künye satırı, en altta eylem. -->
+  <section class="sahne ur-sahne" id="mcp" aria-labelledby="mcp-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">01</span>Bağlantı</p>
-    <h2 class="urun-sahne__ad" id="mcp-baslik" data-sigdir>töre MCP</h2>
-    <dl class="durum-panel" aria-label="töre MCP’nin durumu">
-      <div class="durum-panel__satir">
-        <dt><span class="nokta" aria-hidden="true"></span>Bugün</dt>
-        <dd>Önizleme, sürüm 0.19.0. Kaynak koddan kurulur.</dd>
+    <p class="durum-satiri"><span class="durum">Bugün var</span></p>
+    <h2 class="sahne__baslik" id="mcp-baslik"><span class="agir">töre MCP</span> <span class="hafif">önizleme</span></h2>
+    <div class="ur-sahne__metin">
+      <p>Bağladığınız yapay zekâ aracı, kendi töre defterinizde açtığınız konuları okur. Defteri değiştiremez; önerileri ayrı bir kutuda sizi bekler.</p>
+      <p>Karar ya da itiraz önerirken alıntı ve kaynak göstermek zorundadır; göstermezse öneri reddedilir.</p>
+      <p class="not">Kaynak aynı konudaki bir kayıtsa töre alıntının orada birebir geçip geçmediğini gösterir; değilse “denetlenmedi” yazar.</p>
+    </div>
+    <figure class="ornek-kayit ornek-kayit--sahne" aria-labelledby="mcp-ornek">
+      <p class="ornek-kayit__etiket" id="mcp-ornek">Sentetik örnek · Yapay zekânın aldığı kayıt</p>
+      <p class="ornek-kayit__bilgi">Descartes’ın sözü Fransızca aslından alıntılanır.</p>
+      <p class="ornek-kayit__durum">Benimsenmiş karar · kişinin kendi sözü</p>
+    </figure>
+    <dl class="ur-kunye">
+      <div>
+        <dt>Bugün</dt>
+        <dd>Sürüm&nbsp;0.19.0; kaynak koddan kurulur.</dd>
       </div>
-      <div class="durum-panel__satir">
-        <dt><span class="nokta" aria-hidden="true"></span>Ne gerekir</dt>
-        <dd>MCP destekleyen bir yapay zekâ uygulaması ve kendi töre defteriniz.</dd>
+      <div class="ur-kunye__gerek">
+        <dt>Ne gerekir</dt>
+        <dd><a href="https://modelcontextprotocol.io/">MCP</a> destekleyen bir yapay zekâ uygulaması ve kendi töre defteriniz.</dd>
       </div>
-      <div class="durum-panel__satir">
-        <dt><span class="nokta nokta--okru" aria-hidden="true"></span>Planlanıyor</dt>
-        <dd>15 Aralık’taki denemeyle ortak bilgi kaynağına da bağlanacak.</dd>
+      <div class="ur-kunye__plan">
+        <dt>Planlanıyor</dt>
+        <dd>Ortak bilgi kaynağına bağlantı, 15&nbsp;Aralık’taki denemeyle.</dd>
       </div>
     </dl>
-    <div class="urun-sahne__govde">
-      <p class="urun-sahne__bugun">Bağladığınız yapay zekâ aracı, kendi töre defterinizde açtığınız konuları okur. Defteri değiştiremez; önerisi bir gelen kutusunda sizi bekler.</p>
-      <p class="urun-sahne__yarin">Karar ya da itiraz önerirken alıntı ve kaynak göstermek zorundadır; göstermezse öneri reddedilir.</p>
-    </div>
-    <div class="urun-sahne__yan">
-      <div class="urun-sahne__eylem">
-        <a class="dugme" href="https://github.com/ondersamet97/tore">Kaynak kodu<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-        <p class="not"><a href="https://modelcontextprotocol.io/">MCP</a>, yapay zekâ uygulamalarının dış araçlara bağlanmasını sağlayan açık bir standarttır.</p>
-      </div>
-      <p class="urun-sahne__ayrinti">Kaynak aynı konudaki bir kayıtsa töre alıntının orada birebir geçip geçmediğini gösterir; değilse “denetlenmedi” yazar.</p>
-    </div>
-    <div class="urun-sahne__bant">
-      <ul class="cipler">
-        <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/docs/MCP.md"><span class="cip__tur">Belge</span>MCP belgesi<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
-        <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/LICENSE"><span class="cip__tur">Belge</span>Lisans: AGPL-3.0-only<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+    <div class="ur-sahne__eylem">
+      <a class="dugme" href="https://github.com/ondersamet97/tore">Kaynak kodu<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+      <ul class="belgeler">
+        <li><a href="https://github.com/ondersamet97/tore/blob/main/docs/MCP.md">MCP belgesi<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+        <li><a href="https://github.com/ondersamet97/tore/blob/main/LICENSE">Lisans: AGPL-3.0-only<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
       </ul>
       <p class="not">GitHub’daki belgeler İngilizce.</p>
+      <p class="ur-baglam">Yapay zekâ ürünü geliştirenler için: <a href="baglam.html">bağlam katmanı<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></p>
     </div>
   </section>
 
-  <!-- 02 · Kayıt biçimi -->
-  <section class="sahne sahne--yuzey urun-sahne urun-sahne--tore urun-sahne--bicim" id="kayit-bicimi" aria-labelledby="kb-baslik">
+  <!-- 02 · Kayıt biçimi: aynı kalıp; sağda aynı kaydın alanları. -->
+  <section class="sahne sahne--yuzey ur-sahne" id="kayit-bicimi" aria-labelledby="kb-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>Biçim</p>
-    <h2 class="urun-sahne__ad" id="kb-baslik" data-sigdir>Kayıt biçimi</h2>
-    <dl class="durum-panel" aria-label="Kayıt biçiminin durumu">
-      <div class="durum-panel__satir">
-        <dt><span class="nokta" aria-hidden="true"></span>Bugün</dt>
-        <dd>Defter kayıtları için: <code>tore.context/1</code></dd>
+    <p class="durum-satiri"><span class="durum">Bugün var</span></p>
+    <h2 class="sahne__baslik" id="kb-baslik"><span class="agir">Kayıt biçimi</span> <span class="hafif"><code>tore.context/1</code></span></h2>
+    <div class="ur-sahne__metin">
+      <p>töre her kaydı sabit bir biçimle de verir: bir cümlenin kişinin kendi sözü mü, yapay zekâ önerisi mi, kaynak mı olduğu ayrı bir alanda yazar.</p>
+      <p>Biçim açık olduğu için başka araçlar da aynı kayıtları okuyabilir; bilgi töre’ye&nbsp;kilitlenmez.</p>
+    </div>
+    <figure class="ornek-kayit ornek-kayit--sahne ur-alanlar" aria-labelledby="kb-ornek">
+      <p class="ornek-kayit__etiket" id="kb-ornek">Sentetik örnek · Aynı kayıt, alan alan</p>
+      <dl>
+        <div><dt><code>kind</code></dt><dd><code>decision</code></dd></div>
+        <div><dt><code>voice</code></dt><dd><code>person</code></dd></div>
+        <div><dt><code>status</code></dt><dd><code>adopted</code></dd></div>
+        <div><dt><code>origin</code></dt><dd><code>user_authored</code></dd></div>
+        <div class="ur-alanlar__metin"><dt><code>text</code></dt><dd>Descartes’ın sözü Fransızca aslından alıntılanır.</dd></div>
+      </dl>
+    </figure>
+    <dl class="ur-kunye">
+      <div>
+        <dt>Bugün</dt>
+        <dd>Defter kayıtları için.</dd>
       </div>
-      <div class="durum-panel__satir">
-        <dt><span class="nokta nokta--okru" aria-hidden="true"></span>Planlanıyor</dt>
+      <div class="ur-kunye__plan">
+        <dt>Planlanıyor</dt>
         <dd>Bilgi kaydı (bilgi, kaynak, alıntı, bağlantı, onay, itiraz) için yeni bir sürüm.</dd>
       </div>
     </dl>
-    <div class="urun-sahne__govde">
-      <p class="urun-sahne__bugun">töre her kaydı sabit bir biçimle de verir: bir cümlenin kişinin kendi sözü mü, yapay zekâ önerisi mi, kaynak mı olduğu ayrı bir alanda yazar.</p>
-      <p class="urun-sahne__yarin">Biçim açık olduğu için başka araçlar da aynı kayıtları okuyabilir; bilgi töre’ye kilitlenmez.</p>
-    </div>
-    <div class="urun-sahne__bant">
-      <ul class="cipler">
-        <li><a class="cip" href="https://github.com/ondersamet97/tore/blob/main/docs/MCP-STRUCTURED-OUTPUT.md"><span class="cip__tur">Belge</span>Kayıt biçiminin belgesi<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+    <div class="ur-sahne__eylem">
+      <ul class="belgeler">
+        <li><a href="https://github.com/ondersamet97/tore/blob/main/docs/MCP-STRUCTURED-OUTPUT.md">Kayıt biçiminin belgesi<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
       </ul>
     </div>
   </section>
+
+  </div>
 
   <nav class="devam" aria-labelledby="devam-baslik">
     <h2 id="devam-baslik">Okumaya devam edin</h2>
@@ -171,6 +176,7 @@
 
 <footer class="alt">
   <p>töre · Kaynak kodu 0.19.0</p>
+  <p><a href="urunler.html" aria-current="page">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html">Yol haritası</a><span aria-hidden="true">·</span><a href="kim.html">Kim geliştiriyor</a><span aria-hidden="true">·</span><a href="baglam.html">Bağlam katmanı</a></p>
   <p><a href="kim.html#lisans">Açık kaynak: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Kaynak kodu (GitHub)</a></p>
   <p>Bu site çerez ve izleme kullanmaz; dışarıdan hiçbir şey yüklemez.</p>
   <p>Yazı tipi: Literata (SIL Open Font License)</p>

@@ -1,335 +1,92 @@
 /* töre · Sahne: Bağlam katmanı sayfası (stil.css'ten sonra yüklenir).
-   Sayfa ana sayfanın düzenini kullanır (body.sayfa--ana); burada yalnız iki ek var:
-   - Katıl'ın sol çizgisi bu sayfanın sloganına göre hesaplanır,
-   - "Modelin töre'den aldığı kayıt": modelin gördüğü bilgi kaydı, alan alan.
-   Yalnız palet değişkenleri, yalnız Literata. */
+   Sayfa ana sayfanın düzenini ve bölüm bileşenlerini kullanır (body.sayfa--ana.sayfa--baglam):
+   .sahne__baslik, .ornek-kayit--sahne, .adimlar, .guven__listeler, .sahne--ekran, .bolum__ileri.
+   Bölümlerin yerleşimi stil.css'te, .sayfa--ana altında; iki sayfa aynı kuralları kullanır.
+   Burada yalnız bu sayfaya özgü dört şey var: ilk ekranda slogan bloğunun genişliği, 02'de
+   notun hizası, yapay zekânın gördüğü bilgi kaydı ve satır kırılımı. Hepsi .sayfa--baglam ile
+   başlar. Yalnız palet değişkenleri, yalnız Literata. */
 
-/* ---------- Ana sayfanın yeni ilk ekranı (stil.css'e henüz yayınlanmadı) ----------
-   Aşağıdaki blok stil.css'in sonundaki "29 Kasım 2026: yeni yön" bölümünün kopyasıdır.
-   O bölüm yayına çıkınca buradan silinebilir. */
+/* ---------- İlk ekran: slogan bloğu ve Katıl aynı sol çizgide ----------
+   Hesap ortaktır (stil.css, "Ana sayfa: ilk ekran"): Katıl, slogan bloğunun genişliğinden
+   (--slogan-g) hizalanır. Bu sayfanın en uzun satırı "bağlam katmanı." yaklaşık 8,3 em
+   (İngilizcede "A context layer" 7,3 em); alt metin de bu genişliğe sığdırılır, böylece blok
+   genişliği sloganınki olur. */
 
-/* ==========================================================================
-   29 Kasım 2026: yeni yön. Bu bölüm yukarıdaki Sahne düzeninin üstüne yazar.
-   Göz yukarıdan aşağıya, soldan sağa akar. Her bölümde etiket, başlık ve metin
-   aynı sol çizgiden başlar; örnek sağda durur. Canlanma yok: içerik hep görünür.
-   ========================================================================== */
-
-/* ---------- Genel ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .kaydi .sahne:not(.gorundu) > * { opacity: 1; }
-  .sahne.acildi > *,
-  .perde__baslik,
-  .secenek--katil .secenek__ad,
-  .secenek__rozet,
-  .secenek__alt,
-  .secenek__ok,
-  body .urunler-acilis__baslik, body .urunler-acilis__govde,
-  body .yari__ad, body .yari__bas, body .yari__oz, body .yari__durum, body .yari__ok,
-  body .yh-acilis__baslik, body .yh-acilis__govde, body .yh-yol,
-  body .kim-perde__baslik, body .kim-perde__etiket, body .kim-perde__alt,
-  body .kd, body .katil__baslik, body .katil__giris { animation: none; }
-}
-code { font-family: inherit; font-size: inherit; }
-
-/* ---------- Üst şerit ----------
-   Ana sayfada yalnız kimlik ve dil. Alt sayfalarda menü kimlikten ayrı ve mavi perdenin
-   ortasında; "Kim geliştiriyor" sağda, koyu tarafta. */
-.ust__sol { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; }
-.ust__sol .ust__marka { justify-self: start; }
-.ust__sol .ust__menu { grid-column: 2; flex: none; }
-.ust__marka { font-size: 34px; }
-.ust__dil { font-size: 20px; }
-.ust__kim {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 10px;
-  margin-right: auto;
-  margin-left: clamp(20px, 2.4vw, 40px);
-  color: inherit;
-  font-weight: 450;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.ust__kim:hover { text-decoration: underline; text-decoration-thickness: .08em; }
-.ust__kim[aria-current] { text-decoration: underline; }
-@media (max-width: 1180px) { .ust__kim { display: none; } }
-@media (max-width: 760px) {
-  .ust__marka { font-size: 30px; }
-  .ust__dil { font-size: 18px; }
-}
-
-/* ---------- Ana sayfa: ilk ekran ----------
-   Solda mavi perde: durum, slogan ve tanım. Blok mavi alanın ortasında, metin sola yaslı;
-   Katıl altta, blokla aynı sol çizgide. Sağda koyu sütun: örnek kayıt, altında Bilgi al.
-   Gözün sırası (Z): 1 slogan, 2 örnek kayıt, 3 Katıl, 4 Bilgi al. */
-.perde--a .perde__ust { grid-column: 1; z-index: 1; pointer-events: none; color: var(--perde-yazi); text-align: left; }
-.perde__durum { display: flex; margin-bottom: clamp(16px, calc(var(--vh) * 3), 28px); }
-.perde__durum .secenek__rozet { display: inline-flex; box-sizing: border-box; height: 36px; margin: 0; }
-.secenek__rozet--plan::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
-.perde--a .perde__ust .perde__baslik {
-  max-width: none;
-  padding: 0;
-  font-size: clamp(32px, min(5vw, calc(var(--vh) * 8.5)), 84px);
-  font-weight: 750;
-  line-height: 1.02;
-  letter-spacing: -.022em;
-}
-.perde__metin {
-  max-width: 30em;
-  margin-top: clamp(14px, calc(var(--vh) * 2.6), 28px);
-  font-size: clamp(17px, 1.45vw, 24px);
-  line-height: 1.42;
-  color: var(--perde-soluk);
-}
-
-/* Katıl, Bilgi al ile eşit: yazı boyu Bilgi al başlığı ile açıklamasının toplamı kadar;
-   iki ok halkasının merkezi aynı yükseklikte. */
-.sayfa--ana .perde--a .secenek--katil .secenek__ic {
-  --ok-k: var(--ok-b);
-  grid-template-columns: max-content var(--ok-b) minmax(0, 1fr);
-  grid-template-areas: "ad ok .";
-  align-items: center;
-  align-content: end;
-  padding-bottom: calc(var(--perde-alt) + 10px + 2.8 * clamp(15px, 1.15vw, 17px) + var(--ok-b) / 2 - .55 * (clamp(24px, 2.5vw, 38px) + clamp(15px, 1.15vw, 17px)));
-}
-.sayfa--ana .perde--a .secenek--katil .secenek__ad {
-  margin-left: 0;
-  padding-bottom: 0;
-  font-size: calc(clamp(24px, 2.5vw, 38px) + clamp(15px, 1.15vw, 17px));
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -.015em;
-}
-.sayfa--ana .perde--a .secenek--katil .secenek__ok { align-self: center; margin-bottom: 0; }
-
-/* Sağ sütunun kendi kutusu yok: örnek kayıt ve Bilgi al doğrudan perdenin ızgarasına yerleşir. */
-.perde__sag { display: contents; }
-.perde__sag .secenek--bilgi { display: block; grid-row: 5; min-height: 0; background: transparent; }
-.perde__sag .secenek--bilgi:hover { background: color-mix(in srgb, var(--murekkep) 90%, var(--kobalt)); }
-.perde__sag .secenek--bilgi .secenek__ic { grid-template-rows: auto auto; grid-template-areas: "ad ok" "alt alt"; padding-top: 18px; }
-.perde__sag .secenek--bilgi .secenek__ic::before { content: none; }
-/* Açıklama iki satıra yer ayırır: kırılsa da Bilgi al, Katıl ile aynı çizgide kalır. */
-.perde__sag .secenek--bilgi .secenek__alt { min-height: calc(2 * 1.4 * clamp(15px, 1.15vw, 17px)); }
-
-/* Örnek kayıt: yalın, kutusuz. */
-.ornek-kayit { margin: 0 var(--bilgi-ic); padding: 18px 0 0; border-top: 1px solid var(--cizgi); font-size: 15px; line-height: 1.45; }
-.ornek-kayit__etiket {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--soluk);
-}
-.ornek-kayit__etiket::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--kobalt); }
-.ornek-kayit__bilgi { margin: 14px 0 0; font-size: clamp(20px, 1.75vw, 26px); font-weight: 700; line-height: 1.22; letter-spacing: -.01em; }
-.ornek-kayit__alinti { margin-top: 14px; font-size: clamp(17px, 1.35vw, 20px); font-style: italic; color: color-mix(in srgb, var(--kirik-beyaz) 82%, var(--murekkep)); }
-.ornek-kayit__kaynak { display: inline-block; margin-top: 12px; font-size: 15px; color: var(--kobalt); }
-.ornek-kayit__durum { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--soluk); }
-
-/* Geniş ekran: perde beş satır (şerit, boşluk, slogan ve kayıt, boşluk, Katıl ve Bilgi al); koyu
-   sağ sütunu perdenin ::after öğesi çizer. Örnek kaydın kaynak satırı alt metnin son satırıyla
-   aynı çizgide biter, durum satırı onun altına sarkar. Katıl, slogan bloğunun sol kenarından
-   başlar: blok genişliği sloganın en uzun satırı kadardır (Türkçe yaklaşık 11,875, İngilizce
-   10,306 × yazı boyu); mavi alan ekranın 2,35 / 3,35'idir. */
-@media (min-width: 761px) {
-  .perde--a { grid-template-rows: var(--ust) minmax(20px, 1fr) auto minmax(20px, 1fr) auto; }
-  .perde--a::after { content: ""; grid-column: 2; grid-row: 1 / -1; background: var(--murekkep); }
-  .perde--a .perde__ust { grid-row: 3; align-self: end; justify-self: center; padding: 0 clamp(24px, 4vw, 64px); }
-  .perde--a .ornek-kayit { position: relative; z-index: 1; grid-column: 2; grid-row: 3; align-self: end; margin-bottom: -30px; }
-  .sayfa--ana .perde--a .secenek--katil .secenek__ic {
-    grid-row: 5;
-    padding-left: max(var(--kenar), calc((100vw * 2.35 / 3.35 - 11.875 * clamp(32px, min(5vw, calc(var(--vh) * 8.5)), 84px)) / 2));
-  }
-  .sayfa--ana .perde--a .secenek--katil .secenek__ic:lang(en) {
-    padding-left: max(var(--kenar), calc((100vw * 2.35 / 3.35 - 10.306 * clamp(32px, min(5vw, calc(var(--vh) * 8.5)), 84px)) / 2));
-  }
-  .perde--a .perde__sag .secenek--bilgi { position: relative; z-index: 1; grid-column: 2; align-self: end; }
-}
-/* Telefon: tek sütun; slogan, örnek kayıt, Katıl, Bilgi al sırayla. */
-@media (max-width: 760px) {
-  .perde--a .perde__ust { grid-row: 2; align-self: start; padding: 16px 32px 0 var(--kenar); }
-  .perde__metin { font-size: 16px; }
-  .ornek-kayit { grid-column: 1; grid-row: 3; align-self: start; z-index: 1; margin: 22px var(--kenar) 22px; }
-  .sayfa--ana .perde--a .secenek--katil .secenek__ic { padding-left: var(--kenar); padding-bottom: 22px; }
-  .sayfa--ana .perde--a .secenek--katil .secenek__ad { font-size: 41px; }
-  .perde__sag .secenek--bilgi { grid-column: 1; background: var(--murekkep); }
-  .perde__sag .secenek--bilgi .secenek__alt { min-height: 0; }
-}
-
-/* ---------- Ana sayfa: bölümler ----------
-   Sahneler içerik boyunda; başlık hep solda. */
-.sayfa--ana .etiket__no::after { content: " / 05"; }
-.sayfa--ana .sahne { min-height: 0; }
-.sayfa--ana .sahne--kapanis { min-height: calc(var(--vh) * 70); }
-.sayfa--ana .sorun__baslik { grid-column: 1 / -1; text-align: left; }
-.sayfa--ana .sorun__govde,
-.sayfa--ana .karisik-kayit,
-.sayfa--ana .nasil__sol,
-.sayfa--ana .kayit { align-self: start; }
-.sayfa--ana .sahne--guven { align-content: start; }
-@media (min-width: 761px) {
-  .sayfa--ana .sahne--sorun { grid-template-rows: auto auto clamp(28px, calc(var(--vh) * 5), 56px) auto auto; }
-  .sayfa--ana .sahne--nasil { grid-template-rows: auto auto clamp(28px, calc(var(--vh) * 5), 56px) auto; }
-  .kaynakca { grid-row: 5; }
-}
-
-/* Sorun: kaynaklar iddianın hemen altında, küçük. */
-.sorun__govde sup { font-size: .62em; line-height: 0; }
-.sorun__govde sup a { padding: 0 2px; color: var(--kobalt); text-decoration: none; }
-.kaynakca {
-  margin-top: clamp(28px, calc(var(--vh) * 5), 56px);
-  padding-left: 1.4em;
-  list-style: decimal;
-  display: grid;
-  gap: 6px;
-  font-size: var(--kucuk);
-  line-height: 1.45;
-  color: var(--soluk);
-}
-.kaynakca a { color: inherit; }
-.kaynakca li:target { color: var(--kirik-beyaz); }
-
-/* Nasıl çalışır: üç adım aynı ağırlıkta; turkuaz yalnız yapay zekânın sesine kalır.
-   Kilim motifi etiketin satırında, sağda; başlığın üstüne binmez. */
-.uc-ses--adim { margin-top: 0; }
-.uc-ses--adim .ses dt { font-weight: 750; color: var(--kirik-beyaz); }
-.uc-ses--adim + .nasil__govde { margin-top: clamp(20px, calc(var(--vh) * 3.6), 36px); }
-.sayfa--ana .kayit__ses { width: 100%; margin-left: 0; }
-.sayfa--ana .kayit__ses + .kayit__ses { margin-top: 10px; }
-.sayfa--ana .sahne--nasil > .etiket { grid-row: 1; }
-.sayfa--ana .sahne--nasil .motif { grid-row: 1; justify-self: end; margin: 0; }
-
-/* Söz: kartlardaki listeler (yol haritasında da). Telefonda kartlar alt alta, yana kaydırma yok. */
-.soz-liste { display: grid; gap: 10px; margin-top: 6px; }
-.soz-liste li { position: relative; padding-left: 1.2em; }
-.soz-liste li::before { content: "–"; position: absolute; left: 0; color: var(--soluk); }
-@media (max-width: 760px) {
-  .sayfa--ana .guven__izgara {
-    grid-auto-flow: row;
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-columns: auto;
-    overflow: visible;
-    scroll-snap-type: none;
-    margin-inline: 0;
-    padding-inline: 0;
-  }
-  .sayfa--ana .guven__izgara > * { width: auto; }
-}
-
-/* Bugün ve sırada: bölünmüş sahnede etiket panelin üstünde. */
-.bolum > .etiket { grid-row: 1; align-self: start; margin-bottom: clamp(12px, calc(var(--vh) * 2), 20px); }
-
-/* ---------- Alt sayfalar ---------- */
-html body.sayfa--yol .etiket__no::after { content: " / 04"; }
-@media (min-width: 761px) { .sayfa--katil .kd ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* Telefonda çipler alt satıra geçer; uzun çip metni taşmaz. */
-@media (max-width: 760px) {
-  body .urun-sahne__bant .cipler, body .cipler { flex-wrap: wrap; }
-  body .urun-sahne__bant .cip, body .cip { white-space: normal; max-width: 100%; }
-  body .urun-sahne__bant .cipler li { flex: 0 1 auto; max-width: 100%; }
-}
-
-/* Sorular (Katıl): başlık solda, sorular altında; açılır satırlar ince çizgiyle ayrılır. */
-.sahne--sorular { min-height: 0; }
-.sorular__baslik { grid-column: 1 / span 6; font-size: var(--baslik); line-height: 1; }
-.sss { grid-column: 1 / span 8; margin-top: clamp(24px, calc(var(--vh) * 4), 44px); border-top: 1px solid var(--cizgi); }
-.sss details { padding: clamp(14px, calc(var(--vh) * 2.2), 22px) 0; border-bottom: 1px solid var(--cizgi); }
-.sss summary { display: flex; justify-content: space-between; gap: 20px; font-size: var(--govde-b); font-weight: 650; cursor: pointer; list-style: none; }
-.sss summary::-webkit-details-marker { display: none; }
-.sss summary::after { content: "+"; flex: none; font-weight: 400; color: var(--soluk); }
-.sss details[open] > summary::after { content: "–"; }
-.sss details > :not(summary) { max-width: 40em; margin-top: 12px; font-size: var(--govde); color: color-mix(in srgb, var(--kirik-beyaz) 86%, var(--murekkep)); }
-.olcutler { display: grid; gap: 6px; padding-left: 1.4em; list-style: decimal; }
-@media (max-width: 760px) { .sorular__baslik, .sss { grid-column: 1; } }
-
-/* ---------- 404 ---------- */
-.sahne--yok { align-content: center; }
-.sahne--yok .etiket__no::after { content: none; }
-.yok__baslik { font-size: var(--baslik); line-height: 1; }
-.yok__govde { max-width: 34em; margin-top: clamp(16px, calc(var(--vh) * 3), 28px); font-size: var(--govde-b); }
-.yok__baglar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(20px, calc(var(--vh) * 4), 36px); }
-.yok__en { margin-top: clamp(48px, calc(var(--vh) * 9), 96px); padding-top: clamp(28px, calc(var(--vh) * 5), 48px); border-top: 1px solid var(--cizgi); }
-.yok__en h2 { font-size: var(--buyuk); font-weight: 300; line-height: 1.1; }
-.yok__en p:not(.yok__baglar) { max-width: 34em; margin-top: 14px; font-size: var(--govde); color: var(--soluk); }
-
-/* ---------- İlk ekran: Katıl, sloganla aynı sol çizgide ----------
-   Ana sayfada slogan bloğunun genişliği en uzun satırdır (11,875 em). Bu sayfanın en uzun
-   satırı "bağlam katmanı." yaklaşık 8,3 em; alt metin de bu genişliğe sığdırılır, böylece
-   blok genişliği sloganınki olur ve Katıl aynı formülle hizalanır.
-   İngilizcede en uzun satır "A context layer" yaklaşık 7,3 em. */
-
-.sayfa--baglam {
-  --slogan-b: clamp(32px, min(5vw, calc(var(--vh) * 8.5)), 84px);
+.sayfa--baglam .perde--a {
   --slogan-em: 8.3;
+  --metin-g: calc(var(--slogan-em) * var(--slogan-b));
 }
-.sayfa--baglam:lang(en) { --slogan-em: 7.3; }
+.sayfa--baglam .perde--a:lang(en) { --slogan-em: 7.3; }
 @media (min-width: 761px) {
-  .sayfa--baglam .perde--a .perde__metin { max-width: calc(var(--slogan-em) * var(--slogan-b)); }
-  .sayfa--baglam .perde--a .secenek--katil .secenek__ic,
-  .sayfa--baglam .perde--a .secenek--katil .secenek__ic:lang(en) {
-    padding-left: max(var(--kenar), calc((100vw * 2.35 / 3.35 - var(--slogan-em) * var(--slogan-b)) / 2));
-  }
+  .sayfa--baglam .perde--a .perde__metin { max-width: var(--metin-g); }
+  /* Bu sayfanın sloganı kısa: 761–1000 px'te durum rozeti sloganı aşar ve bloğu genişletirdi;
+     blok sola kayar, Katıl sloganın sol çizgisinden 24–38 px içeride kalırdı. Rozet bloğun
+     genişliğine katılmaz (taşarsa sağa, mavi alanın içinde taşar), kendisi de daralmaz. */
+  .sayfa--baglam .perde--a .perde__durum { contain: inline-size; }
+  .sayfa--baglam .perde--a .perde__durum .secenek__rozet { flex: none; }
 }
 
-/* ---------- Bilgi kaydı: alanlar ---------- */
+/* ---------- 02: not, kaydın cümlesiyle aynı çizgide ----------
+   Ana sayfadaki kural (stil.css): notun ilk satırı örneğin cümlesinin ilk satırıyla aynı çizgide
+   başlar. Burada cümle kaydın "bilgi" alanıdır: çizgi 1 px, iç boşluk 18 px, etiket 14 × 1,45 px,
+   kaydın üst boşluğu 14 px, alan adı 12 × 1,3 px ve alan adıyla cümle arası 6 px. */
+.sayfa--baglam .sahne--nasil { --ornek-cumle: calc(1px + 18px + 14px * 1.45 + 14px + 12px * 1.3 + 6px); }
 
-.baglam-kaydi__alanlar {
-  margin: 0;
-  padding: 6px 22px;
-  border-radius: 20px;
-  background: var(--kart);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--kobalt) 55%, var(--cizgi)), 0 20px 44px -24px var(--golge);
-}
-.baglam-kaydi__alan {
+/* ---------- Bilgi kaydı: yapay zekânın töre'den aldığı alanlar ----------
+   Katman bölümündeki örnek (.ornek-kayit--sahne) düz bir cümle değil, alan alan bir kayıttır:
+   bilgi, alıntı, kaynak (bağlantılı), onay, itiraz. İlk ekrandaki örnekle aynı beş parça; kayıt
+   kısa tutulur ki 02'de soldaki notla dengeli dursun.
+   Bilgi kaydın ana cümlesidir: adı üstte, cümle bütün genişlikte ve ana sayfadaki örnek
+   cümlesiyle aynı boyda. Öteki alanlarda solda küçük alan adı, sağda değeri; satırlar ince
+   çizgiyle ayrılır. Alan adı sütunu en uzun ad kadardır (subgrid); desteklemeyen tarayıcıda
+   sabit genişlik. Kutu, zemin ve gölge yok. */
+.sayfa--baglam .baglam-kaydi {
   display: grid;
-  grid-template-columns: 6.5em minmax(0, 1fr);
-  column-gap: 18px;
-  align-items: baseline;
-  padding: 11px 0;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 16px;
+  margin-top: 14px;
 }
-.baglam-kaydi__alan + .baglam-kaydi__alan { border-top: 1px solid var(--ince-cizgi); }
-.baglam-kaydi__alan dt {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
+.sayfa--baglam .baglam-kaydi__alan {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: baseline;
+  padding: 9px 0;
+}
+@supports (grid-template-columns: subgrid) {
+  .sayfa--baglam .baglam-kaydi__alan { grid-template-columns: subgrid; }
+}
+.sayfa--baglam .baglam-kaydi__alan + .baglam-kaydi__alan { border-top: 1px solid var(--ince-cizgi); }
+.sayfa--baglam .baglam-kaydi__alan--bilgi { row-gap: 6px; padding-top: 0; }
+.sayfa--baglam .baglam-kaydi__alan--bilgi > * { grid-column: 1 / -1; }
+.sayfa--baglam .baglam-kaydi__alan dt {
+  font-size: 12px;
   font-weight: 700;
+  line-height: 1.3;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--soluk);
 }
-.baglam-kaydi__alan dt::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--kobalt) 70%, transparent);
-}
-.baglam-kaydi__alan dd {
-  margin: 0;
-  font-size: var(--govde);
-  line-height: 1.35;
-}
-.baglam-kaydi__alan--bilgi dd {
-  font-size: clamp(18px, 1.5vw, 24px);
+.sayfa--baglam .baglam-kaydi__alan dd { margin: 0; }
+.sayfa--baglam .baglam-kaydi__alan--bilgi dd {
+  font-size: var(--govde-b);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.35;
   letter-spacing: -.01em;
 }
-.baglam-kaydi__alinti {
+.sayfa--baglam .baglam-kaydi__alinti {
+  font-size: var(--govde);
   font-style: italic;
   color: color-mix(in srgb, var(--kirik-beyaz) 82%, var(--murekkep));
 }
-.baglam-kaydi__alan a { color: var(--kobalt); }
-.baglam-kaydi__alan .durum { vertical-align: baseline; }
+.sayfa--baglam .baglam-kaydi__alan a { color: var(--kobalt); }
 
+/* ---------- Satır kırılımı ----------
+   Paragraf, liste, tanım ve alt yazıda son satıra tek sözcük düşmez (stil.css'teki ortak kural).
+   "pretty" kısa metinde tek sözcüğü her zaman önlemiyor: kısa adım metinleri her genişlikte,
+   liste maddeleri ve kaynaklar telefonda dengeli kırılır. */
+.sayfa--baglam .adimlar p { text-wrap: balance; }
 @media (max-width: 760px) {
-  .baglam-kaydi__alanlar { padding: 4px 16px; }
-  .baglam-kaydi__alan { grid-template-columns: 5.6em minmax(0, 1fr); column-gap: 12px; padding: 10px 0; }
-  .baglam-kaydi__alan dt { font-size: 12px; letter-spacing: .06em; }
+  .sayfa--baglam :is(.guven__listeler ul li, .kaynakca li) { text-wrap: balance; }
 }

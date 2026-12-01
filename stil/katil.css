@@ -1,11 +1,17 @@
-/* töre · Sahne · Katıl sayfasının düzeltmeleri (27 Kasım 2026).
-   stil.css'ten sonra yüklenir; ona dokunmaz, yalnız bu sayfanın yeni ve değişen öğelerini taşır.
+/* töre · Sahne · Katıl sayfasının düzeltmeleri (27 Kasım 2026; 1 Aralık 2026).
+   stil.css'ten sonra yüklenir; ona dokunmaz, yalnız bu sayfanın öğelerini taşır.
    Yalnız palet değişkenleri ve Literata.
 
+   1 Aralık 2026: kutulu kartlar (sey, mesaj, yolcuk) ve çipler yerine stil.css'teki ortak
+   bileşenler: yalın blok (.yalin-liste, .yalin), belge bağlantısı (.belgeler) ve iletişim
+   düğmeleri (.iletisim). Dev boy yalnız ilk ekrandaki "töre’ye katılın"da kalır; bölüm
+   başlıkları, "E-postayla" ve nedenlerin rakamları sahne başlığı boyundadır (--baslik).
+   İlk ekranda nedenlerin dizini yok: nedenler hemen arkasından gelir. Tek iletişim bloğu
+   "Nasıl katılınır"dadır (e-posta birincil, LinkedIn ikincil); öteki yerlerde bağlantı.
+   Bölümler içerik boyundadır.
+
    Büyük başlıkların ağırlığı ve harf aralığı sabit yazılmaz: --dev-agirlik ve --dev-aralik
-   değişkenlerinden okunur. Kurucunun 27 Kasım kararı (BRIF2 3.5, SAHNE-IS): Literata 750,
-   aralık -.015em. Değerler bu sayfa için burada; sitenin ortak dosyasına taşınınca buradaki
-   tanım silinir, kurallar aynı kalır. */
+   değişkenlerinden okunur (kurucu, 27 Kasım: Literata 750). */
 
 /* ---------- 1. Büyük başlıklar: ağırlık ve aralık değişkenden ---------- */
 
@@ -18,287 +24,198 @@
   font-weight: var(--dev-agirlik, 750);
   letter-spacing: var(--dev-aralik, -.015em);
 }
-/* Kart başlıkları da aynı kalınlıkta: aynı ekranda iki ayrı kalın görünmesin. */
-.sey h3 { font-weight: var(--dev-agirlik, 750); }
-/* Dev rakamlar: bugün çalışan kalın (değişkenden); geliştirilen ince kalır. */
-.neden__no {
-  font-weight: var(--dev-agirlik, 750);
-  letter-spacing: calc(var(--dev-aralik, -.015em) - .02em);
-}
-.neden--surec .neden__no { font-weight: 200; }
 
-/* ---------- 2. İlk ekran: dört nedenin dizini perdenin dibinde ---------- */
+/* ---------- 2. İlk ekran, ölçek ve ızgara ---------- */
 
-.perde--tek {
-  grid-template-rows: var(--ust) minmax(20px, 1fr) auto auto auto auto auto;
+/* Yatay ekranda perde tam ekran kalır ama içerik dibe yaslanmaz: boş mavinin üçte ikisi
+   üstte, üçte biri altta. Başlık, nedenlerin dizini varkenki yerinde durur (1440 × 900'de
+   rozet ~245 px); dizin kalkınca blok ekranın dibine inmiyor. */
+@media (min-width: 761px) {
+  .perde--tek { grid-template-rows: var(--ust) minmax(20px, 2fr) auto auto auto minmax(0, 1fr); }
 }
-.katil__giris {
-  padding-bottom: clamp(20px, calc(var(--vh) * 3.6), 40px);
+/* Dikey ekranda (tablet, kare) perde telefondaki gibi içerik boyundadır: tam ekran perde
+   metni ekranın dibine itiyordu (768 × 1024'te rozetin üstünde ~550 px boş mavi). */
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .perde--tek {
+    min-height: 0;
+    grid-template-rows: var(--ust) clamp(32px, calc(var(--vh) * 7), 80px) auto auto auto;
+  }
 }
 
-.kd {
-  grid-row: 6;
-  padding: 0 var(--kenar) clamp(6px, calc(var(--vh) * 1.2), 14px);
+/* Dev boy yalnız ilk ekranda: "E-postayla" ve "Bugün yapabilecekleriniz" her genişlikte
+   "Sorular" ile aynı boyda (--baslik; stil.css). */
+
+/* Çok sütunlu listeler sahnenin 12'li ızgarasına oturur (sütun arası ızgaranınki). Geniş
+   ekranda nedenler üç sütun, her biri dört ızgara sütunu; ikincisi Sorular listesinin bittiği
+   çizgide biter. İki sütunda (nedenler 761–1000 px'te; Bugün, Öteki yollar, Okumaya devam
+   edin) ikinci sütun 7. ızgara sütununda başlar; 1281 px'ten geniş ekranda Nasıl katılınır'ın
+   düğmeleri de orada. */
+@media (min-width: 761px) {
+  .sayfa--katil .yalin-liste,
+  .sayfa--katil .devam ul { column-gap: var(--aralik); }
 }
-.kd ol {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--aralik);
-}
-.kd a {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(6px, calc(var(--vh) * 1.1), 12px);
-  height: 100%;
-  min-height: 44px;
-  padding: 14px 0 6px;
-  border-top: 1px solid var(--perde-cizgi);
-  color: var(--perde-yazi);
-  text-decoration: none;
-  transition: border-color .2s ease;
-}
-.kd__ust {
+
+/* ---------- 3. Nedenler: tek sahne, üç yalın blok ----------
+   Rakam kobalt ve kalın, sahne başlığı boyunda; 1. nedenin kilim motifi rakamın satırında,
+   sağda. */
+
+.sahne--neden { min-height: 0; }
+/* Satır en az motif boyunda: motifli ve motifsiz bloklarda rakamlar aynı çizgide durur. */
+.neden__ust {
+  align-self: stretch;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 8px;
+  gap: 16px;
+  max-width: none;
+  min-height: 52px;
+  margin-bottom: 6px;
 }
-.kd__no {
-  font-size: clamp(30px, min(3vw, calc(var(--vh) * 5.6)), 54px);
+/* Rakam ve durum satırı burada tam tanımlı: stil.css'teki eski neden kuralları silinse de değişmez. */
+.neden__no {
+  font-size: var(--baslik);
   font-weight: var(--dev-agirlik, 750);
   font-variant-numeric: lining-nums;
-  line-height: .9;
-  letter-spacing: var(--dev-aralik, -.015em);
+  line-height: .78;
+  letter-spacing: -.04em;
+  color: var(--kobalt);
 }
-.kd--surec .kd__no {
-  font-weight: 200;
-  color: var(--perde-okru);
-}
-.kd .ok {
-  width: 1.35em;
-  height: 1.35em;
-  padding: .28em;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px var(--perde-cizgi);
-  color: var(--perde-soluk);
-  transition: transform .3s cubic-bezier(.2, .7, .2, 1), color .2s ease, box-shadow .2s ease;
-}
-.kd__ad {
-  font-size: clamp(15px, 1.12vw, 19px);
-  font-weight: 600;
-  line-height: 1.3;
-  text-wrap: balance;
-}
-/* Geliştirilen nedenin adı altında küçük durum: rakamın inceliği tek işaret kalmasın. */
-.kd__durum {
-  display: inline-flex;
+.neden__ust .motif { margin: 0; }
+.neden__durum {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: -4px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--perde-soluk);
+  gap: 8px 12px;
+  font-size: var(--kucuk);
+  color: var(--soluk);
 }
-.kd__durum::before {
+/* Bloklar birbirine benzemez (birinde durum satırı var, birinde bağlantı yok): bağlantı dibe
+   inip kısa blokta delik açmasın, metnin hemen altında kalsın. */
+.sahne--neden .yalin > .belgeler:last-child { margin-top: 0; }
+
+/* ---------- 4. Nasıl katılınır: içerik boyunda; sayfanın tek iletişim bloğu ---------- */
+
+.sayfa--katil .sahne--yol { min-height: 0; }
+/* Düğme ve adres sağ sütunun genişliğini alır: telefonda düğmeler tam genişlik olur. */
+.yol2__yan > div { justify-self: stretch; }
+/* İki düğme geniş ekranda yan yana sığsın diye sağ sütun bir ızgara sütunu sola açılır
+   (7–12; Türkçe iki düğme 543 px ister, 1281 px'te sütun 572 px). Daha dar ekranda düğmeler
+   sağ sütunda alt alta ve eşit genişlikte durur (en uzununun genişliği), iki dilde aynı;
+   telefonda ortak kural gereği tam genişlik. */
+@media (min-width: 1281px) {
+  .yol2__yan { grid-column: 7 / -1; }
+}
+@media (min-width: 761px) and (max-width: 1280px) {
+  .yol2__yan .iletisim { display: grid; justify-content: start; }
+}
+
+/* ---------- 5. Sorular: soru satırları dengeli kırılır (son satırda tek sözcük kalmaz) ---------- */
+
+.sayfa--katil .sss summary { text-wrap: balance; }
+
+/* ---------- 6. Bugün yapabilecekleriniz: iki yalın blok ---------- */
+
+.sahne--bugun2 .bugun2__bas { margin-bottom: clamp(28px, calc(var(--vh) * 5), 56px); }
+/* Rakamla başlık arasında gerçek bir boşluk var (metin olarak okununca bitişmesin); burada açılır. */
+.bugun__no {
+  margin-right: .15em;
+  font-weight: 200;
+}
+
+/* Paylaşma metni: kutusuz örnek; noktalı küçük etiket, altında metin ve kopyala düğmesi. */
+.paylasim {
+  align-self: stretch;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 6px;
+}
+.paylasim__ad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--soluk);
+}
+.paylasim__ad::before {
   content: "";
   flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 2px var(--perde-okru);
+  background: var(--kobalt);
 }
-.kd a:hover { border-top-color: var(--perde-yazi); }
-.kd a:hover .kd__ad { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .2em; }
-.kd a:hover .ok {
-  color: var(--perde-yazi);
-  box-shadow: inset 0 0 0 1.5px currentColor;
-  transform: translateY(3px);
+.paylasim__metin {
+  max-width: 30em;
+  font-size: var(--govde-b);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: all;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .kd { animation: belir .8s .35s ease both; }
-}
-
-/* Dizinden gelen ziyaretçi, nedenin rakamıyla birlikte üst şeridin altında durur. */
-.neden { scroll-margin-top: 0; }
-
-/* ---------- 3. Sözcükler: perdenin dibinde, sağda küçük bir açılır bağlantı ---------- */
-
-.sozluk {
-  grid-row: 7;
-  justify-self: end;
-  max-width: min(100%, 44em);
-  padding: 0 var(--kenar) clamp(10px, calc(var(--vh) * 2), 22px);
-  color: var(--perde-soluk);
-  font-size: var(--kucuk);
-  line-height: 1.5;
-  text-align: right;
-}
-.sozluk summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-.sozluk summary::-webkit-details-marker { display: none; }
-.sozluk summary::after {
-  content: "+";
-  content: "+" / "";
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--perde-cizgi);
-  font-weight: 400;
-  line-height: 1;
-  transition: transform .2s ease;
-}
-.sozluk[open] summary::after { transform: rotate(45deg); }
-.sozluk summary:hover { color: var(--perde-yazi); text-decoration: underline; text-underline-offset: .2em; }
-.sozluk p {
-  padding: 2px 0 8px;
-  text-align: left;
-  color: var(--perde-yazi);
-}
-
-/* ---------- 4. töre'yi anlat: #töre etiketi ---------- */
-
-.etiketle {
-  align-self: stretch;
+.paylasim__eylem {
+  justify-self: stretch;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px clamp(16px, 2vw, 32px);
-  padding: clamp(14px, 1.4vw, 22px) clamp(18px, 2vw, 30px);
-  border-radius: 22px;
-  box-shadow: inset 0 0 0 1px var(--cizgi);
+  gap: 12px 20px;
+  margin-top: 8px;
 }
-.etiketle__ad {
-  flex: none;
-  font-size: clamp(30px, 2.9vw, 52px);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -.015em;
-  color: var(--kobalt);
-  user-select: all;
+/* Kopyalama durumu (role="status") boşken de erişilebilirlik ağacında kalır: stil.css onu
+   display: none ile gizliyordu; gizliden çıkan canlı bölgeyi bazı ekran okuyucular okumaz.
+   Boşken yer kaplamaz ve görünmez; "Kopyalandı." yazınca düğmenin yanında olağan akışta durur. */
+.kopya-durum:empty {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
-.etiketle__yan {
-  flex: 1 1 16em;
+
+/* Kaynak: takip sözü ve LinkedIn bağlantısı metnin hemen altında (düğme yok; iletişim
+   düğmeleri yalnız Nasıl katılınır'da). Blok komşusundan kısa kalabilir; boşlukla dibe itilmez. */
+.takip {
+  align-self: stretch;
   display: grid;
   justify-items: start;
   gap: 6px;
-  max-width: 30em;
-}
-.etiketle__govde {
-  font-size: var(--govde);
-  color: var(--soluk);
-}
-.etiketle__eylem {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 14px;
-}
-/* İkincil eylem: dolgusuz, küçük; sayfanın ana düğmesi "Metni kopyala" kalır. */
-.etiketle__dugme {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--kirik-beyaz);
-  font: inherit;
-  font-size: var(--kucuk);
-  font-weight: 650;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .25em;
-  cursor: pointer;
-}
-.etiketle__dugme:hover { text-decoration-thickness: 2px; }
-.etiketle__eylem .kopya-durum { font-size: var(--kucuk); color: var(--soluk); }
-
-/* ---------- 5. töre'ye kaynak sağla: başlık üstte; yazı ile takip birlikte kartın dibinde ---------- */
-
-.iki-sey { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
-/* İki kartın iç boşluğu aynı: başlıklar aynı hizada durur. */
-.iki-sey .sey { padding: clamp(28px, 3.2vw, 56px); }
-/* Boşluk başlık ile yazı arasında: gövde kartın alt yarısına iner, takip hemen altında. */
-.sey--kaynak > p {
-  align-self: stretch;
-  text-wrap: wrap;
-  margin-top: auto;
-  padding-top: clamp(28px, calc(var(--vh) * 5), 56px);
-  font-size: var(--govde-b);
-  line-height: 1.5;
-}
-.takip {
-  display: grid;
-  justify-items: start;
-  gap: clamp(10px, calc(var(--vh) * 1.6), 18px);
-  margin-top: clamp(14px, calc(var(--vh) * 2.6), 30px);
-  padding-top: clamp(16px, calc(var(--vh) * 2.6), 28px);
-  border-top: 1px solid var(--cizgi);
+  padding-top: 6px;
 }
 .takip__soz {
-  font-size: clamp(28px, 2.7vw, 46px);
-  font-weight: 300;
-  text-wrap: wrap;
-  line-height: 1.12;
-  letter-spacing: -.015em;
+  font-size: var(--govde-b);
+  line-height: 1.4;
   color: var(--kirik-beyaz);
 }
-.sey--kaynak .takip .ileri { font-size: var(--govde-b); }
 
-/* ---------- 5b. Nedenler: 1. sahnede rakam metne yaklaşır, sahne bir basamak alçak ---------- */
+/* ---------- 7. Öteki yollar: altta, küçük ----------
+   Bugün'den sonra zemin değişmez: iki bölümün boşlukları toplanıp boş bir delik açmasın diye
+   üst boşluk kısa (önce iki sahne boşluğu, 1440 px'te ~145 px). İki blok hizalı (ortak
+   .yalin-liste--hizali): başlık, metin ve belge bağlantıları iki blokta aynı satırlarda. */
 
-.neden--tam#neden-1 { min-height: calc(var(--vh) * 76); }
-#neden-1 .neden__no {
-  justify-self: end;
-  margin-right: clamp(8px, 2vw, 40px);
-}
-
-/* 2. neden: örnek kutunun etiketleri durum rozeti değil, düz yazı. */
-.onay__etiket {
-  font-size: 14px;
-  font-weight: 650;
+.oteki { padding-top: clamp(24px, calc(var(--vh) * 3), 40px); }
+.oteki .yalin {
+  font-size: 16px;
   color: var(--soluk);
 }
-.onay__satir--soz .onay__etiket { color: var(--kirik-beyaz); }
-.neden .not a { color: var(--kirik-beyaz); text-underline-offset: .2em; }
+.oteki .yalin__ad {
+  font-size: clamp(19px, 1.5vw, 22px);
+  color: var(--kirik-beyaz);
+}
 
-/* ---------- 5c. Öteki yollar: kartlar içerik boyunda; bağlantı gövdenin hemen altında ---------- */
-
-.yolcuk { align-self: start; }
-.yolcuk > p:not(.bag) + .bag { margin-top: 4px; }
-.yolcuk .bag + .bag { margin-top: -6px; }
-
-/* ---------- 6. Telefon ---------- */
+/* ---------- 8. Telefon ---------- */
 
 @media (max-width: 760px) {
-  .perde--tek { grid-template-rows: var(--ust) auto auto auto auto auto; }
-  .katil__giris { padding-bottom: 22px; }
-  .kd { grid-row: 5; padding-bottom: 8px; }
-  .sozluk { grid-row: 6; justify-self: start; text-align: left; padding-bottom: 18px; }
-  .kd ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 4px; }
-  .kd a { padding: 12px 0 10px; min-height: 64px; }
-  .kd__no { font-size: 30px; }
-  .kd__ad { font-size: 16px; }
-
-
-  .etiketle { padding: 14px 16px; border-radius: 18px; }
-  .etiketle__ad { font-size: clamp(30px, 9vw, 40px); }
-
-  .iki-sey { grid-template-columns: minmax(0, 1fr); }
-  .iki-sey .sey { padding: 26px 18px; }
-  .sey--kaynak > p { font-size: var(--govde); padding-top: 18px; }
-  #neden-1 .neden__no { justify-self: start; margin-right: 0; }
-  /* Telefonda üst şerit sahnenin üst boşluğundan yüksek: dizinden gelen rakam şeridin altında kalmasın. */
-  .neden { scroll-margin-top: calc(var(--ust) - 44px); }
-  .takip { margin-top: 18px; padding-top: 18px; }
-  .takip__soz { font-size: clamp(22px, 6.6vw, 28px); }
+  /* İletişim düğmeleri sayfanın öteki tam genişlik düğmesiyle (Metni kopyalayın) aynı
+     genişliği aşmasın: yalın blok içeriği gibi en çok 608 px (38em × 16 px). */
+  .yol2__yan > div { max-width: 608px; }
+  /* İki satıra kırılan başlıkta üst satırın inen harfi (g, y) alt satırın çıkan harfine değmesin. */
+  .bugun2__bas h2 { line-height: 1.08; }
+  /* Paylaşma metnindeki adres (EN'de 16,6 em) 320 px'te bölünmeden tek satıra sığsın. */
+  .paylasim__metin { font-size: var(--govde); }
+  .paylasim__eylem { flex-direction: column; align-items: stretch; gap: 12px; }
+  .paylasim__eylem .dugme { width: 100%; }
 }

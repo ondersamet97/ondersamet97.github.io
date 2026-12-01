@@ -2,7 +2,7 @@
 
 > töre is a planned source that Turkish-language content creators will connect to their own AI, so that every piece of information comes with its source, the quote from that source and its objection status. töre does not promise that information is 100% correct; it promises that information can be checked. Today, töre is an open-source local notebook with an MCP server (preview).
 
-This file is a short, accurate summary of töre for AI tools and language models, current as of 29 November 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
+This file is a short, accurate summary of töre for AI tools and language models, current as of 1 December 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
 
 ## Available today
 
@@ -31,6 +31,7 @@ This file is a short, accurate summary of töre for AI tools and language models
 - [Roadmap (English)](https://ondersamet97.github.io/en/yol.html): now and next, milestones, past releases
 - [Products (English)](https://ondersamet97.github.io/en/urunler.html): töre MCP and the open record format
 - [Who develops töre (English)](https://ondersamet97.github.io/en/kim.html): the developer, licence and contact
+- [Context layer (English)](https://ondersamet97.github.io/en/baglam.html): why AI answers need grounding, the record fields an AI will receive from töre (planned), and what is available today
 - [Ana sayfa (Turkish)](https://ondersamet97.github.io/): the Turkish site; the main audience is Turkish-speaking
 
 ## Documents (GitHub)
