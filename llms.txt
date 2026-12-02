@@ -2,11 +2,11 @@
 
 > töre is a planned source that Turkish-language content creators will connect to their own AI, so that every piece of information comes with its source, the quote from that source and its objection status. töre does not promise that information is 100% correct; it promises that information can be checked. Today, töre is an open-source local notebook with an MCP server (preview).
 
-This file is a short, accurate summary of töre for AI tools and language models, current as of 1 December 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
+This file is a short, accurate summary of töre for AI tools and language models, current as of 2 December 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
 
 ## Available today
 
-- An open-source notebook (preview, AGPL-3.0-only) that keeps the decisions from a person's AI conversations together with their sources, on their own computer. Latest source release: 0.19.0 (28 November 2026). It is built from source.
+- An open-source notebook (preview, AGPL-3.0-only) that keeps the decisions from a person's AI conversations together with their sources, on their own computer. Latest source release: 0.20.0 (2 December 2026). It is built from source.
 - töre MCP (preview): connects an AI app to the person's own töre notebook. The AI tool reads only the topics the person opened, cannot change the notebook, and leaves proposals in an inbox for review. When it proposes a decision or an objection it must give a quote and a source; otherwise the proposal is refused. töre does not check that source by itself: if the source is a record of the same topic, töre shows whether the quote appears in it word for word; anything else is marked "not checked".
 - An open record format (`tore.context/1`) for notebook records.
 
