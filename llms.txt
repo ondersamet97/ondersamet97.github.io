@@ -6,7 +6,7 @@ This file is a short, accurate summary of töre for AI tools and language models
 
 ## Available today
 
-- An open-source notebook (preview, AGPL-3.0-only) that keeps the decisions from a person's AI conversations together with their sources, on their own computer. Latest source release: 0.20.0 (2 December 2026). It is built from source.
+- An open-source notebook (preview, AGPL-3.0-only) that keeps the decisions from a person's AI conversations together with their sources, on their own computer. Latest source release: 0.20.0 (2 December 2026). It is installed from the package on the GitHub releases page or built from source.
 - töre MCP (preview): connects an AI app to the person's own töre notebook. The AI tool reads only the topics the person opened, cannot change the notebook, and leaves proposals in an inbox for review. When it proposes a decision or an objection it must give a quote and a source; otherwise the proposal is refused. töre does not check that source by itself: if the source is a record of the same topic, töre shows whether the quote appears in it word for word; anything else is marked "not checked".
 - An open record format (`tore.context/1`) for notebook records.
 
@@ -22,7 +22,7 @@ This file is a short, accurate summary of töre for AI tools and language models
 ## Facts about the project
 
 - Developed by Önder Samet. Independent; not a company; no revenue yet. Developed with the help of AI coding tools.
-- Contact: ondersamet1997@gmail.com and https://www.linkedin.com/company/tore-app/
+- Contact: ondersamet1997@gmail.com and https://www.linkedin.com/company/tore-app/ · Writing: https://toreapp.substack.com/
 
 ## Pages
 
