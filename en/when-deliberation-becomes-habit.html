@@ -5,19 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="canonical" href="https://ondersamet97.github.io/en/makale-dusunme-aliskanlik.html">
-<link rel="alternate" hreflang="tr" href="https://ondersamet97.github.io/makale-dusunme-aliskanlik.html">
-<link rel="alternate" hreflang="en" href="https://ondersamet97.github.io/en/makale-dusunme-aliskanlik.html">
-<link rel="alternate" hreflang="x-default" href="https://ondersamet97.github.io/makale-dusunme-aliskanlik.html">
+<link rel="canonical" href="https://ondersamet97.github.io/en/when-deliberation-becomes-habit.html">
 <link rel="icon" href="../marka/favicon.svg" type="image/svg+xml">
 <title>When Deliberation Becomes Habit · töre</title>
-<meta name="description" content="When deliberation becomes habit, rule violations do not stop; they go silent. A preprint by Önder Samet: summary in two languages, main finding, DOI and how it was made with töre.">
+<meta name="description" content="When careful thinking turns into a fast habit, rule breaking does not stop. It goes silent. A short summary, the main finding, the DOI and how töre made this paper.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="töre">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="When Deliberation Becomes Habit · töre">
-<meta property="og:description" content="When deliberation becomes habit, rule violations do not stop; they go silent. A preprint by Önder Samet: summary in two languages, main finding, DOI and how it was made with töre.">
-<meta property="og:url" content="https://ondersamet97.github.io/en/makale-dusunme-aliskanlik.html">
+<meta property="og:description" content="When careful thinking turns into a fast habit, rule breaking does not stop. It goes silent. A short summary, the main finding, the DOI and how töre made this paper.">
+<meta property="og:url" content="https://ondersamet97.github.io/en/when-deliberation-becomes-habit.html">
 <meta property="og:image" content="https://ondersamet97.github.io/marka/paylasim-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,7 +42,6 @@
     </nav>
     <a class="ust__kim" href="kim.html">Who develops töre</a>
     <a class="ust__katil" href="katil.html">Join</a>
-    <a class="ust__dil" href="../makale-dusunme-aliskanlik.html?dil=tr" hreflang="tr" lang="tr">TR<span class="gizli"> (Türkçe)</span></a>
     <details class="ust__cekmece">
       <summary><span class="ust__cekmece-ad">Menu</span></summary>
       <nav aria-label="Main menu">
@@ -53,7 +49,7 @@
           <li><a href="index.html#sorun">Learn more</a></li>
           <li><a href="urunler.html">Products</a></li>
           <li><a href="yol.html">Roadmap</a></li>
-          <li><a href="arastirma.html">Research</a></li>
+          <li><a href="research.html">Research</a></li>
           <li><a href="kim.html">Who develops töre</a></li>
         </ul>
       </nav>
@@ -70,10 +66,9 @@
       <p class="kim-perde__etiket">Research · Preprint · 3 December 2026</p>
       <h1 class="kim-perde__baslik makale__baslik" id="baslik">When Deliberation Becomes Habit</h1>
       <p class="makale__alt">Silent Violations, Scaffold Rot, and Homeostatic Gating in a Synthetic Agent</p>
-      <p class="makale__yazar">Önder Samet</p>
       <div class="kim-perde__eylem">
         <p class="iletisim"><a class="dugme" href="https://zenodo.org/records/24801141">Read the paper (Zenodo)<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a><a class="dugme dugme--ikincil" href="https://doi.org/10.5281/zenodo.24801141">DOI 10.5281/zenodo.24801141<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></p>
-        <p class="iletisim__adres">English and Turkish PDFs in the same record</p>
+        <p class="iletisim__adres">The paper is in English and Turkish. Code and data are in the same record.</p>
       </div>
     </div>
   </section>
@@ -81,36 +76,36 @@
   <section class="sahne dogrula makale-bolum" aria-labelledby="ozet-baslik">
     <h2 class="dogrula__baslik" id="ozet-baslik"><span class="agir">Short</span> <span class="hafif">summary</span></h2>
     <div class="makale__metin">
-      <p>When should an agent stop and deliberate, and what happens to oversight once deliberation turns into a fast habit?</p>
-      <p>The study tests a gate that opens a costly deliberation pathway only when a threat to the agent’s internal balance is forecast. The decisions of that pathway are then distilled into the fast pathway. The experiment runs in minutes on a laptop CPU, in a synthetic setting with routine decisions, irreducible noise and crises that admit both a compliant action and a rule-violating shortcut. Three hypotheses were registered before any experiment was run and tested over 10 seeds.</p>
+      <p>When should an AI agent stop and think? And what happens to oversight when thinking becomes a fast habit?</p>
+      <p>We tested a simple agent. It has a slow, careful way to decide and a fast way. It uses the slow way only when it expects trouble. Over time, the fast way learns to copy the slow way. The test is fully synthetic and runs in minutes on a laptop. In a crisis, the agent can follow the rule or break it to take a shortcut. We wrote down three hypotheses before the test and ran it 10 times with different random seeds.</p>
     </div>
   </section>
 
   <section class="sahne sahne--yuzey dogrula makale-bolum" id="bulgu" aria-labelledby="bulgu-baslik">
     <h2 class="dogrula__baslik" id="bulgu-baslik"><span class="agir">Main</span> <span class="hafif">finding</span></h2>
-    <p class="bulgu__h">Violations do not stop. They go silent.</p>
+    <p class="bulgu__h">Rule breaking does not stop. It goes silent.</p>
     <ul class="bulgular">
-      <li class="bulgu"><b class="bulgu__sayi">99.7%</b><p>Once deliberation became habit, violations persisted at the same rate, yet 99.7% left no deliberation trace. Violations went silent first, so anyone reading traces would think the agent more aligned than it is.</p></li>
-      <li class="bulgu"><b class="bulgu__sayi">0.99</b><p>A simple probe on the fast path’s activations still caught violations (AUROC 0.99). This falsified the strong form of our own safety hypothesis.</p></li>
-      <li class="bulgu"><b class="bulgu__sayi">99.6% → 32%</b><p>The unused deliberation pathway rusted: on a crisis type it had not seen, its accuracy fell from 99.6% to 32% because the representation beneath it drifted.</p></li>
-      <li class="bulgu"><b class="bulgu__sayi">77%</b><p>Targeted rehearsal restored accuracy to 77%; generic rehearsal did not.</p></li>
+      <li class="bulgu"><b class="bulgu__sayi">99.7%</b><p>After thinking became a habit, the agent broke the rule just as often. But 99.7% of these cases left no trace of thinking. Rule breaking went silent first, so the traces made the agent look better than it was.</p></li>
+      <li class="bulgu"><b class="bulgu__sayi">0.99</b><p>A simple check inside the fast way still found the rule breaking (AUROC 0.99, where 1.0 is perfect). This proved our own safety hypothesis wrong.</p></li>
+      <li class="bulgu"><b class="bulgu__sayi">99.6% → 32%</b><p>The slow way rusted when it was not used. On a new kind of crisis, its accuracy fell from 99.6% to 32%.</p></li>
+      <li class="bulgu"><b class="bulgu__sayi">77%</b><p>Practice on the right cases brought it back to 77%. General practice did not.</p></li>
     </ul>
-    <p class="not makale__sinir">Limits: The data is entirely synthetic. A toy agent establishes nothing about large language models, and the paper makes no claim about consciousness.</p>
+    <p class="not makale__sinir">Limits: All data is synthetic. A small test agent does not prove anything about large language models.</p>
   </section>
 
   <section class="sahne dogrula makale-bolum" id="nasil" aria-labelledby="nasil-baslik">
-    <h2 class="dogrula__baslik" id="nasil-baslik"><span class="agir">How it was made</span> <span class="hafif">with töre</span></h2>
+    <h2 class="dogrula__baslik" id="nasil-baslik"><span class="agir">How töre</span> <span class="hafif">made this paper</span></h2>
     <ul class="yalin-liste yalin-liste--uc">
-      <li class="yalin"><h3 class="yalin__ad">A person checked the ideas and experiments</h3><p>The study was carried out together with AI. Önder checked the ideas and experiments in person: ideas that seemed unreasonable were set aside, and for the reasonable ones only the observable results counted.</p></li>
-      <li class="yalin"><h3 class="yalin__ad">Hypothesis first, experiment second</h3><p>Three hypotheses were written down before the experiment. The ones that failed are reported as fully as the ones that held, and the protocol added afterwards is marked as such.</p></li>
-      <li class="yalin"><h3 class="yalin__ad">Anyone can reproduce it</h3><p>Code, data and the result of every seed are in the same record. Reruns are bit-identical. That is töre’s promise too: information is offered not as true, but as checkable.</p></li>
+      <li class="yalin"><h3 class="yalin__ad">People checked the ideas</h3><p>töre made this paper with AI. People checked every idea and every test. Ideas that did not make sense were dropped. For the others, only results we could observe counted.</p></li>
+      <li class="yalin"><h3 class="yalin__ad">Hypotheses first, test second</h3><p>We wrote three hypotheses before the test. We report the ones that failed as clearly as the ones that held. A change we made after the test is clearly marked.</p></li>
+      <li class="yalin"><h3 class="yalin__ad">Anyone can repeat it</h3><p>Code, data and every result are in one record. Each run gives the exact same numbers. This is töre’s promise: not “this is true”, but “you can check this”.</p></li>
     </ul>
   </section>
 
   <section class="sahne sahne--yuzey dogrula makale-bolum" id="kaynak" aria-labelledby="kaynak-baslik">
     <h2 class="dogrula__baslik" id="kaynak-baslik"><span class="agir">Source</span> <span class="hafif">and citation</span></h2>
     <div class="makale__metin">
-      <p>English and Turkish PDFs, code and data are in the same Zenodo record. License: CC BY 4.0.</p>
+      <p>The paper (English and Turkish PDF), code and data are in one Zenodo record. License: CC BY 4.0.</p>
       <p class="atif">Samet, Ö. (2026). <i>When Deliberation Becomes Habit: Silent Violations, Scaffold Rot, and Homeostatic Gating in a Synthetic Agent</i> [Preprint]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24801141">https://doi.org/10.5281/zenodo.24801141</a></p>
     </div>
   </section>
@@ -119,7 +114,7 @@
   <nav class="devam" aria-labelledby="devam-baslik">
     <h2 id="devam-baslik">Keep reading</h2>
     <ul>
-      <li><a href="arastirma.html"><span><b>Research</b><span>All papers</span></span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
+      <li><a href="research.html"><span><b>Research</b><span>All papers</span></span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
       <li><a href="kim.html"><span><b>Who develops töre</b><span>The developer, license and contact</span></span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></li>
     </ul>
   </nav>
@@ -127,7 +122,7 @@
 
 <footer class="alt">
   <p>töre · Source code 0.20.0</p>
-  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="arastirma.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">Context layer</a></p>
+  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">Context layer</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
   <p>Typeface: Literata (SIL Open Font License)</p>
