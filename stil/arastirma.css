@@ -1,0 +1,103 @@
+/* töre · Research section (en/research.html, en/when-deliberation-becomes-habit.html). stil.css ve
+   stil/kim.css'ten sonra yüklenir: açılış perdesi ve bölüm başlıkları Kim geliştiriyor
+   sayfasınınkiyle aynıdır; burada yalnız makale listesi ve makale sayfasının düzeni var.
+   Yalnız palet değişkenleri; sabit renk kodu yok. (3 Aralık 2026) */
+
+/* ---------- Makale listesi ---------- */
+
+.makale-kart { gap: 10px; }
+.makale-kart__tarih {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--soluk);
+}
+.makale-kart .yalin__ad a { color: inherit; text-decoration: none; }
+.makale-kart .yalin__ad a:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .18em; }
+.makale-kart__alt {
+  font-weight: 300;
+  font-style: italic;
+  color: color-mix(in srgb, var(--kirik-beyaz) 82%, var(--gece));
+}
+
+/* ---------- Makale sayfası: açılış ---------- */
+
+.makale__baslik { max-width: 16em; }
+.makale__alt {
+  max-width: 30em;
+  margin-top: clamp(14px, calc(var(--vh) * 2.2), 22px);
+  font-size: clamp(19px, 1.6vw, 26px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--kirik-beyaz) 82%, var(--gece));
+}
+.makale__yazar {
+  margin-top: 14px;
+  font-size: clamp(16px, 1.15vw, 19px);
+  font-weight: 650;
+  color: var(--soluk);
+}
+
+/* ---------- Bölümler ---------- */
+
+.makale-bolum { row-gap: clamp(20px, calc(var(--vh) * 3.4), 36px); }
+.makale__metin {
+  display: grid;
+  gap: 16px;
+  max-width: 40em;
+  font-size: var(--govde);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--kirik-beyaz) 88%, var(--gece));
+}
+.makale__metin p:first-child { color: var(--kirik-beyaz); }
+
+.bulgu__h {
+  max-width: 22em;
+  font-size: clamp(24px, 2.4vw, 40px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+
+/* Dört sayı: geniş ekranda dört, ortada iki, telefonda tek sütun. Sayı vurgu renginde. */
+.bulgular {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 3vw, 48px) clamp(24px, 3vw, 56px);
+  list-style: none;
+}
+@media (min-width: 761px) { .bulgular { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1181px) { .bulgular { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.bulgu {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  font-size: clamp(16px, 1.1vw, 19px);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--kirik-beyaz) 88%, var(--gece));
+}
+.bulgu__sayi {
+  font-size: clamp(32px, 2.8vw, 48px);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -.02em;
+  font-variant-numeric: lining-nums;
+  color: var(--vurgu);
+  white-space: nowrap;
+}
+.makale__sinir { max-width: 44em; }
+
+.atif {
+  padding-left: 16px;
+  border-left: 2px solid var(--vurgu);
+  font-size: var(--kucuk, 16px);
+  overflow-wrap: anywhere;
+}
+.atif a { color: var(--vurgu); }
+
+@media (max-width: 760px) {
+  .makale__alt { font-size: 18px; }
+  .makale__metin { font-size: 16.5px; }
+}
