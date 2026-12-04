@@ -621,3 +621,56 @@ main section .sahne--bolunmus,
 }
 /* Sayfa açılışlarındaki büyük motif de ekran kenarından kesilmez. */
 .kose-motif { right: var(--kenar); top: calc(var(--ust) + 6vh); width: min(24vw, 38vh); }
+
+/* Tur 5 · en alta inince geri çekmesin: altbilgiye de bir yaslanma noktası */
+@media (min-width: 1181px) {
+  .sayfa--ana > footer, .sayfa--ana footer.alt { scroll-snap-align: end; }
+}
+
+/* ---------- Tur 5 · Descartes: terazi (seçim B). Kutu yok; iki cevap ortadaki çizginin iki yanında.
+   Terazi töre'den yana ağır basar: töre'nin cevabı daha geniş, daha büyük, kalın ve tamgalı;
+   yapay zekânın cevabı küçük ve soluk. ---------- */
+.iki--terazi .iki__soru {
+  justify-self: center; text-align: center; max-width: 28em;
+  font-size: clamp(22px, 2vw, 36px); text-wrap: balance;
+}
+.iki--terazi .cevap { background: none !important; border: 0; border-radius: 0; padding: 8px clamp(16px, 2.6vw, 52px); }
+.iki--terazi .cevap--tore::after { display: none; }
+.iki--terazi .iki__orta { display: none; }
+.iki--terazi .cevap--yz .cevap__kim { color: var(--turkuaz-yazi); }
+.iki--terazi .cevap--yz .cevap__soz { font-size: clamp(18px, 1.4vw, 24px); color: color-mix(in srgb, var(--kirik-beyaz) 58%, var(--gece)) !important; }
+.iki--terazi .cevap--yz .cevap__soz { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--mercan) 70%, transparent); text-decoration-thickness: 2px; }
+.iki--terazi .cevap--tore .cevap__soz { font-size: clamp(24px, 2.5vw, 44px); font-weight: 700; line-height: 1.25; }
+.iki--terazi .cevap--tore .cevap__kim { font-size: 15px; letter-spacing: .02em; }
+.iki--terazi .cevap--tore .cevap__durum { font-size: 16px; }
+.iki--terazi .cevap--tore .cevap__durum::before {
+  content: ""; display: inline-block; width: 1.5em; aspect-ratio: 1; margin-right: .5em; vertical-align: -.35em;
+  background: var(--tamga) center / contain no-repeat;
+}
+@media (min-width: 761px) {
+  .iki--terazi .iki__kartlar { grid-template-columns: minmax(0, 4fr) 72px minmax(0, 7fr); gap: 0; align-items: center; }
+  .iki--terazi .cevap--yz { text-align: right; justify-items: end; }
+  .iki--terazi .iki__orta { display: block; position: relative; align-self: stretch; min-height: 180px; }
+  .iki--terazi .iki__orta::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; translate: -1px 0;
+    background: linear-gradient(var(--turkuaz-yazi), var(--tore)); opacity: .55;
+  }
+  .iki--terazi .iki__orta::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 56px; aspect-ratio: 1; translate: -50% -50%;
+    background: var(--tamga) center / contain no-repeat, var(--gece); border-radius: 50%;
+  }
+  .iki--terazi .cevap--tore .cevap__durum::before { display: none; }
+}
+@media (max-width: 760px) {
+  .iki--terazi .cevap--yz { border-left: 2px solid color-mix(in srgb, var(--turkuaz-yazi) 50%, transparent); }
+  .iki--terazi .cevap--tore { border-left: 3px solid var(--tore); }
+}
+/* #iki bir flex sütunu: ortalama align-self ile; çok geniş ekranda terazi okunur genişlikte kalır */
+.iki--terazi .iki__soru { align-self: center; margin-inline: auto; }
+.iki--terazi .iki__kartlar { width: min(100%, 1500px); align-self: center; margin-inline: auto; }
+@media (min-width: 1800px) {
+  .iki--terazi .iki__soru { font-size: clamp(30px, 1.9vw, 44px); }
+  .iki--terazi .cevap--yz .cevap__soz { font-size: 26px; }
+  .iki--terazi .cevap--tore .cevap__soz { font-size: clamp(44px, 2.4vw, 58px); }
+  .iki--terazi .cevap__kim, .iki--terazi .cevap__durum { font-size: 18px !important; }
+}
