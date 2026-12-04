@@ -1,0 +1,38 @@
+/* töre · sakin katman (4 Aralık 2026, tasarım eleştirisi: /mnt/project-files/stres-test/elestiri.md).
+   Her sayfada en son yüklenir. Kurucunun eski/yeni karşılaştırmasında seçtiği dört değişiklik:
+   2. Üst şeritteki Katıl kaydırınca dolmaz: çerçeveli kalır. Dolu sarı yalnız asıl çağrıda.
+   3. Dev boy yalnız açılışta: kapanıştaki "töre'ye katılın" bölüm başlığından bir basamak büyük.
+   7. Kaynakça ve makale gövdesi okunur satır uzunluğunda; kayıt alan adları 13 px'ten küçük değil.
+   8. Geniş ekranda ana sayfa slaytlara oturur. */
+
+/* ---------- 2 · Üst şeritteki Katıl: çerçeveli kalır ---------- */
+.kaydirildi .ust__katil,
+.asagi .ust__katil {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--vurgu) 70%, transparent);
+}
+.kaydirildi .ust__katil:hover,
+.asagi .ust__katil:hover { box-shadow: inset 0 0 0 1.5px var(--vurgu); }
+
+/* ---------- 3 · Dev boy yalnız açılışta ---------- */
+.kapanis__baslik {
+  font-size: clamp(36px, 4.4vw, 76px);
+  font-weight: 700;
+  line-height: 1.08;
+}
+.kapanis__govde { font-size: var(--govde); line-height: 1.5; }
+
+/* ---------- 7 · Satır uzunluğu ve en küçük yazı ---------- */
+.kaynakca { max-width: 72ch; }
+.makale__sinir { max-width: 40em; }
+.sayfa--baglam .baglam-kaydi__alan dt,
+.kayit__alanlar dt { font-size: 13.5px; }
+
+/* ---------- 8 · Slaytlara oturma ----------
+   Tekerlekle kaydırma bir slaytın başına yakın bırakılırsa oraya yaslanır (proximity: zorlamaz,
+   uzun okumada serbest kalır). Göz yarım başlığa düşmez. */
+@media (min-width: 1181px) {
+  html:has(.sayfa--ana) { scroll-snap-type: y proximity; }
+  .sayfa--ana :is(.perde--a, [data-slayt]) { scroll-snap-align: start; }
+}
