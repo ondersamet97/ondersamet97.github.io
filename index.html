@@ -30,7 +30,8 @@
 <link rel="stylesheet" href="ortak/temel.css?s=2">
 <link rel="stylesheet" href="stil.css?s=9">
 <link rel="stylesheet" href="stil/secim.css?s=1">
-<link rel="stylesheet" href="stil/sakin.css?s=4">
+<link rel="stylesheet" href="stil/sakin.css?s=5">
+<link rel="stylesheet" href="stil/tanitim.css?s=1">
 <script src="betik.js?s=6" defer></script>
 <script src="secim.js?s=1" defer></script>
 </head>
@@ -89,8 +90,7 @@
       <figure class="pencere" data-giris="4" aria-label="Sentetik örnek: yapay zekâ uygulamanızda sorulan bir soru ve töre’den gelen kayıt">
         <div class="pencere__cubuk">
           <span class="pencere__noktalar" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="pencere__ad">Yapay zekâ uygulamanız</span>
-          <span class="pencere__etiket">Sentetik örnek</span>
+          <span class="pencere__ad">Yapay zekânız</span>
         </div>
         <div class="pencere__govde">
           <p class="pencere__soru">Descartes’ın “Düşünüyorum, öyleyse varım” sözü ilk hangi dilde yayımlandı?</p>
@@ -127,35 +127,23 @@
       <p class="etiket"><span class="etiket__no" aria-hidden="true">01</span>Sorun</p>
       <h2 class="sahne__baslik" id="sorun-baslik" data-dalga>Yapay zekâ akıcı yazar, ama bazen uydurur</h2>
       <div class="sorun__govde">
-        <p>Yapay zekâ, hiç yayımlanmamış bir yayını kaynak diye gösterebilir.<sup><a href="#k1" aria-label="Kaynak 1">1</a></sup> Az bilinen ayrıntılarda daha sık yanılır.<sup><a href="#k2" aria-label="Kaynak 2">2</a></sup> Bilgisi de eğitildiği günde kalır: dün çıkan bir makaleyi, bugün konuşulan bir paylaşımı&nbsp;bilmez.<sup><a href="#k3" aria-label="Kaynak 3">3</a></sup></p>
+        <p>Yapay zekâ, hiç yayımlanmamış bir yayını kaynak diye gösterebilir.<sup><a href="https://arxiv.org/abs/2305.18248" aria-label="Kaynak 1">1</a></sup> Az bilinen ayrıntılarda daha sık yanılır.<sup><a href="https://arxiv.org/abs/2211.08411" aria-label="Kaynak 2">2</a></sup> Bilgisi de eğitildiği günde kalır: dün çıkan bir makaleyi, bugün konuşulan bir paylaşımı&nbsp;bilmez.<sup><a href="https://arxiv.org/abs/2403.12958" aria-label="Kaynak 3">3</a></sup></p>
         <p>Bir yazı, video ya da paylaşım hazırlarken bunları fark etmek size kalır. Her bilgiyi tek tek doğrulamak zaman alır.</p>
       </div>
-      <div class="iki" id="iki" role="group" aria-labelledby="iki-yonerge" data-slayt="Aynı soru iki kez">
-        <p class="iki__yonerge" id="iki-yonerge">(Aynı soru iki kez sorulur: önce töre’siz, sonra töre’yle.)</p>
-        <div class="replik replik--yz">
-          <p class="replik__kim">Yapay zekâ <span class="replik__alt">Sentetik örnek</span></p>
-          <div class="replik__soz">
-            <p class="replik__cumle">“Descartes, ‘Düşünüyorum, öyleyse varım’ sözünü ilk kez Latince yazdı: <span lang="la" translate="no">cogito, ergo sum</span>.”</p>
-            <p class="replik__durum"><span class="replik__yok">Kaynak yok</span> · Akıcı bir cümle, ama yanlış.<sup><a href="#k4" aria-label="Kaynak 4">4</a></sup></p>
+      <div class="iki iki--kisa" id="iki" role="group" aria-label="Aynı soru iki kez: önce töre’siz, sonra töre’yle" data-slayt="Aynı soru iki kez">
+        <p class="iki__soru">“Descartes’ın ‘Düşünüyorum, öyleyse varım’ sözü ilk hangi dilde yayımlandı?”</p>
+        <div class="iki__kartlar">
+          <div class="cevap cevap--yz">
+            <p class="cevap__kim">Yapay zekâ, töre’siz</p>
+            <p class="cevap__soz">“İlk kez Latince yazdı: <span lang="la" translate="no">cogito, ergo sum</span>.”</p>
+            <p class="cevap__durum"><span class="replik__yok">Kaynak yok</span> · yanlış</p>
+          </div>
+          <div class="cevap cevap--tore">
+            <p class="cevap__kim">Yapay zekâ, <span translate="no">töre</span>’yle</p>
+            <p class="cevap__soz">“İlk olarak Fransızca yayımlandı (1637): <span lang="fr" translate="no">je pense, donc je suis</span>.”</p>
+            <p class="cevap__durum"><a href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie">Kaynak: <i lang="fr">Discours de la méthode</i><span aria-hidden="true">&nbsp;↗</span></a> · Kurucu onayı</p>
           </div>
         </div>
-        <div class="replik replik--tore" data-isik>
-          <p class="replik__kim"><span translate="no">töre</span> <span class="replik__alt">Örnek kayıt · Felsefe</span></p>
-          <dl class="kayit__alanlar">
-            <div class="kayit__bilgi"><dt>Bilgi</dt><dd>Descartes’ın ünlü sözü ilk olarak Fransızca yayımlandı (1637).</dd></div>
-            <div><dt>Alıntı</dt><dd class="kayit__alinti" lang="fr" translate="no">“je pense, donc je suis”</dd></div>
-            <div><dt>Kaynak</dt><dd><a href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie">René Descartes, <i lang="fr">Discours de la méthode</i>, 4.&nbsp;bölüm<span aria-hidden="true">&nbsp;↗</span></a></dd></div>
-            <div><dt>Onay</dt><dd>Kurucu onayı</dd></div>
-            <div><dt>İtiraz</dt><dd>Yok</dd></div>
-          </dl>
-        </div>
-        <p class="iki__yonerge">(Yapay zekâ “Latince” demişti; töre’yle aldığı cevap ise kaynağını ve alıntısını da gösteriyor.)</p>
-        <ol class="kaynakca" aria-label="Kaynaklar">
-          <li id="k1">Agrawal, A., Suzgun, M., Mackey, L. ve Kalai, A. T. (2023). <a href="https://arxiv.org/abs/2305.18248" lang="en">Do Language Models Know When They’re Hallucinating References?</a>&nbsp;<span translate="no">arXiv:2305.18248</span>.</li>
-          <li id="k2">Kandpal, N., Deng, H., Roberts, A., Wallace, E. ve Raffel, C. (2022). <a href="https://arxiv.org/abs/2211.08411" lang="en">Large Language Models Struggle to Learn <span class="kirilmaz">Long-Tail</span> Knowledge</a>.&nbsp;<span translate="no">arXiv:2211.08411</span>.</li>
-          <li id="k3">Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D. ve Van Durme, B. (2024). <a href="https://arxiv.org/abs/2403.12958" lang="en">Dated Data: Tracing Knowledge Cutoffs in Large Language Models</a>.&nbsp;<span translate="no">arXiv:2403.12958</span>.</li>
-          <li id="k4">Descartes, R. (1637). <a href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie"><i lang="fr">Discours de la méthode</i>, 4.&nbsp;bölüm</a>. Wikisource.</li>
-        </ol>
       </div>
     </section>
 
@@ -219,24 +207,7 @@
           </ul>
         </article>
       </div>
-      <div class="sorular-yerinde sorular-yerinde--iki" id="sorular" data-slayt="Sorular">
-        <div class="soru" id="olcutler">
-          <h3 class="soru__ad">Bilgi töre’ye nasıl girer?</h3>
-          <p>Başlangıçta her bilgiyi töre’nin kurucusu tek tek onaylar; bu yüzden kayıtlar yavaş artar. Her kayıtta bu onay açıkça görünür. Onay ölçütleri:</p>
-          <ol class="olcutler">
-            <li>Kaynak asıl yayındır ve erişilebilir.</li>
-            <li>Alıntı kaynakta birebir geçer.</li>
-            <li>Bilgi, alıntının söylediğinden fazlasını söylemez.</li>
-            <li>Herkesin bildiği bir bilgi değildir; araştırmayla ulaşılan bir ayrıntıdır.</li>
-            <li>Tartışmalı bir iddiaysa “söylendi” kaydı olarak girer: söylendiğini gösterir, doğru olduğunu değil.</li>
-          </ol>
-          <p>Zamanla kurucunun onayladığı kişiler katılacak. Onaylanan her kişi bir kişi daha getirebilir ve ondan sorumludur. Yanıltmaya çalışan erişimini kaybeder, geçmiş katkıları yeniden incelenir.</p>
-        </div>
-        <div class="soru">
-          <h3 class="soru__ad">Sorduğum sorular saklanacak mı?</h3>
-          <p>Hayır. töre, kendisine bilerek gönderilmeyen hiçbir şeyi saklamaz; toplam soru sayısı bile tutulmaz. töre’nin çeyrek raporları soruları değil, üye sayısını ve üyelerin ne sıklıkla bilgi ekleyip incelediğini sayar.</p>
-        </div>
-      </div>
+      <p class="sss"><a class="ileri" href="katil.html#sorular">Bilgi nasıl girer, sorular saklanır mı? Sık sorulan sorular<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></p>
     </section>
 
     <!-- 04 · Bugün ve sırada: bölünmüş sahne ekranı doldurur; bugün olan solda kalın (üstte düz kobalt çizgi),
@@ -248,29 +219,13 @@
           <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Bugün ve sırada</p>
           <p class="durum-satiri"><span class="durum">Bugün var</span></p>
           <h3 class="bolum__ad agir"><span translate="no">töre MCP</span> (önizleme)</h3>
-          <p class="bolum__govde">Yapay zekâ uygulamanızı töre defterinize bağlar. Defter, yapay zekâyla konuşmalarınızdaki kararları kaynaklarıyla birlikte kendi bilgisayarınızda tutan açık kaynak bir uygulamadır. Yapay zekâ bir karar önerirken alıntı ve kaynak göstermek zorunda; göstermezse öneri reddedilir.</p>
-          <div class="bolum__sorular">
-            <div class="soru">
-              <h4 class="soru__ad">Ne gerekiyor?</h4>
-              <p><span translate="no">MCP</span> bağlantısını destekleyen bir yapay zekâ uygulaması ve bir bilgisayar. <a href="https://modelcontextprotocol.io/" translate="no">MCP</a>, yapay zekâ uygulamalarının dış araçlara bağlanmasını sağlayan açık bir standarttır. Kurulum adımları <a href="https://github.com/ondersamet97/tore#quick-start">GitHub’daki töre sayfasında</a>.</p>
-            </div>
-          </div>
+          <p class="bolum__govde">Yapay zekâ uygulamanızı töre defterinize bağlar: kararlarınız kaynaklarıyla birlikte kendi bilgisayarınızda kalır.</p>
           <a class="ileri bolum__ileri" href="urunler.html">Ürünler<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
         </div>
         <div class="bolum bolum--deneme">
           <p class="durum-satiri"><span class="durum durum--okru">Planlanıyor</span></p>
           <h3 class="bolum__ad hafif">Ortak bilgi kaynağı</h3>
-          <p class="bolum__govde">Bu kural, herkesin kendi yapay zekâsına ekleyebileceği ortak bir bilgi kaynağına dönüşüyor. İlk adım 8&nbsp;Aralık’taki kapalı deneme: üyeler telefondan katılır. Kaynaklı bilgi sonraki sürümle gelir.</p>
-          <div class="bolum__sorular">
-            <div class="soru">
-              <h4 class="soru__ad">Hangi konularla başlanacak?</h4>
-              <p>İlk konuları töre’nin kurucusu seçer.</p>
-            </div>
-            <div class="soru">
-              <h4 class="soru__ad">Eklediğim bilgi kimin olacak?</h4>
-              <p>Eklenen bilgiler <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.tr" translate="no">CC BY-NC 4.0</a> lisansıyla herkese açık olur: töre’yi ve asıl kaynağı gösteren herkes ticari olmayan işlerde kullanabilir. Ticari işlerde kullanmak isteyen kurum ve kişiler lisans için öder. Okumak ve eklemek her zaman ücretsizdir. Eklerken adınızı yazabilir ya da anonim kalabilirsiniz.</p>
-            </div>
-          </div>
+          <p class="bolum__govde">Herkesin kendi yapay zekâsına ekleyebileceği ortak bilgi kaynağı. İlk adım 8&nbsp;Aralık’taki kapalı deneme.</p>
           <a class="ileri bolum__ileri" href="yol.html">Yol haritası<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
         </div>
       </div>
@@ -280,46 +235,13 @@
        solda mesajda olacak dört satır, sağda e-posta (birincil, konu ve dört satır hazır) ve LinkedIn
        (ikincil), adres ve not; en altta deneme sorusu ve paylaşma metni. Zeminde saten doku: secim.js
        akıtır, köşedeki düğme durdurur; betiksiz ve hareket azaltılınca durgun. -->
-  <section class="sahne sahne--kapanis" id="katil" aria-labelledby="son-baslik" data-slayt="Katıl">
-    <div class="saten" aria-hidden="true"></div>
+  <section class="sahne sahne--kapanis kapanis--sade" id="katil" aria-labelledby="son-baslik" data-slayt="Katıl">
     <p class="etiket kapanis__etiket"><span class="etiket__no" aria-hidden="true">05</span>Katıl</p>
     <figure class="motif motif--blok motif--perde motif--bukagi" aria-hidden="true"><span class="motif__sekil"></span></figure>
     <h2 class="kapanis__baslik" id="son-baslik">töre’ye katılın</h2>
-    <p class="kapanis__govde">Hangi sosyal medyayı kullanırsanız kullanın, güvenebileceğiniz bilgi istiyorsanız yazın. töre önce Türkçe konuşanlarla başlıyor. Deneme ücretsiz, davetle ve az sayıda kişiyle başlıyor.</p>
-    <div class="katil-blok">
-      <div class="katil-blok__yaz">
-        <h3 class="soru__ad" id="mesaj-baslik">Mesajınızda şunlar olsun</h3>
-        <ol class="katil-blok__satirlar" role="list" aria-labelledby="mesaj-baslik">
-          <li>Adınız ya da takma adınız</li>
-          <li>Hangi sosyal medyayı kullandığınız</li>
-          <li>Bir örnek bağlantı</li>
-          <li>Hangi yapay zekâ uygulamasını kullandığınız</li>
-        </ol>
-      </div>
-      <div class="katil-blok__gonder">
-        <p class="iletisim"><a class="dugme" href="mailto:ondersamet1997@gmail.com?subject=t%C3%B6re%20denemesi&amp;body=Ad%C4%B1n%C4%B1z%20ya%20da%20takma%20ad%C4%B1n%C4%B1z%3A%20%0D%0AHangi%20sosyal%20medyay%C4%B1%20kulland%C4%B1%C4%9F%C4%B1n%C4%B1z%3A%20%0D%0ABir%20%C3%B6rnek%20ba%C4%9Flant%C4%B1%3A%20%0D%0AHangi%20yapay%20zek%C3%A2%20uygulamas%C4%B1n%C4%B1%20kulland%C4%B1%C4%9F%C4%B1n%C4%B1z%3A%20%0D%0A">E-postayla yazın<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><a class="dugme dugme--ikincil" href="https://www.linkedin.com/company/tore-app/">LinkedIn’den yazın<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></p>
-        <p class="iletisim__adres">ondersamet1997@gmail.com</p>
-        <p class="katil-blok__not">E-posta bağlantısı kendi e-posta uygulamanızı açar; bu site sizden bilgi toplamaz.</p>
-      </div>
-    </div>
-    <div class="katil-alt" id="deneme" data-slayt="Deneme ve paylaşım">
-      <div class="sorular-yerinde">
-        <div class="soru">
-          <h3 class="soru__ad">Deneme size ne verir, sizden ne ister?</h3>
-          <p>töre’nin ilk sürümünü kullanır, ilk konulardaki bilgileri içeriklerinizde kaynağıyla kullanırsınız. Sizden istenen, kullandıkça kısa geri bildirim; isterseniz araştırdığınız bilgileri kaynağıyla eklemeniz.</p>
-        </div>
-      </div>
-      <div class="paylasim" id="paylas">
-        <h3 class="soru__ad">töre’yi anlatın</h3>
-        <p class="paylasim__aciklama">Bu metni tanıdıklarınıza gönderin.</p>
-        <p class="paylasim__ad">Paylaşma metni</p>
-        <p class="paylasim__metin" id="paylas-metni">töre: denetlenebilir bir ortam. Her bilgi kaynağıyla, alıntısıyla ve itiraz durumuyla gelir. Kapalı deneme 8&nbsp;Aralık’ta başlıyor: https://ondersamet97.github.io/</p>
-        <div class="paylasim__eylem">
-          <button class="dugme dugme--ikincil" type="button" data-kopyala="paylas-metni" data-durum="kopya-durum">Metni kopyalayın</button>
-          <p class="kopya-durum" id="kopya-durum" role="status" data-tamam="Kopyalandı." data-olmadi="Kopyalanamadı; metni elle seçip kopyalayın."></p>
-        </div>
-      </div>
-    </div>
+    <p class="kapanis__govde">Kapalı deneme 8&nbsp;Aralık’ta, davetle ve ücretsiz başlıyor. Önce Türkçe konuşanlarla.</p>
+    <p class="iletisim kapanis__eylem"><a class="dugme" href="mailto:ondersamet1997@gmail.com?subject=t%C3%B6re%20denemesi&amp;body=Ad%C4%B1n%C4%B1z%20ya%20da%20takma%20ad%C4%B1n%C4%B1z%3A%20%0D%0AHangi%20sosyal%20medyay%C4%B1%20kulland%C4%B1%C4%9F%C4%B1n%C4%B1z%3A%20%0D%0ABir%20%C3%B6rnek%20ba%C4%9Flant%C4%B1%3A%20%0D%0AHangi%20yapay%20zek%C3%A2%20uygulamas%C4%B1n%C4%B1%20kulland%C4%B1%C4%9F%C4%B1n%C4%B1z%3A%20%0D%0A">E-postayla katılın<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><a class="dugme dugme--ikincil" href="https://www.linkedin.com/company/tore-app/">LinkedIn’den yazın<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></p>
+    <a class="ileri kapanis__ileri" href="katil.html">Deneme neler istiyor, nasıl paylaşılır<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
   </section>
 
   </div>

@@ -29,7 +29,8 @@
 <link rel="stylesheet" href="../ortak/temel.css?s=2">
 <link rel="stylesheet" href="../stil.css?s=9">
 <link rel="stylesheet" href="../stil/secim.css?s=1">
-<link rel="stylesheet" href="../stil/sakin.css?s=4">
+<link rel="stylesheet" href="../stil/sakin.css?s=5">
+<link rel="stylesheet" href="../stil/tanitim.css?s=1">
 <script src="../betik.js?s=6" defer></script>
 <script src="../secim.js?s=1" defer></script>
 </head>
@@ -87,8 +88,7 @@
       <figure class="pencere" data-giris="4" aria-label="Synthetic example: a question asked in your AI app and the record that comes from töre">
         <div class="pencere__cubuk">
           <span class="pencere__noktalar" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="pencere__ad">Your AI app</span>
-          <span class="pencere__etiket">Synthetic example</span>
+          <span class="pencere__ad">Your AI</span>
         </div>
         <div class="pencere__govde">
           <p class="pencere__soru">In which language was Descartes’s phrase “I think, therefore I am” first published?</p>
@@ -124,35 +124,23 @@
       <p class="etiket"><span class="etiket__no" aria-hidden="true">01</span>The problem</p>
       <h2 class="sahne__baslik" id="sorun-baslik" data-dalga>AI writes fluently, but sometimes makes things up</h2>
       <div class="sorun__govde">
-        <p>AI can cite a source that was never published.<sup><a href="#k1" aria-label="Source 1">1</a></sup> It makes more mistakes on <span class="kirilmaz">little-known</span> details.<sup><a href="#k2" aria-label="Source 2">2</a></sup> Its knowledge also stops on the day it was trained: it does not know an article published yesterday or a post people are talking about&nbsp;today.<sup><a href="#k3" aria-label="Source 3">3</a></sup></p>
+        <p>AI can cite a source that was never published.<sup><a href="https://arxiv.org/abs/2305.18248" aria-label="Source 1">1</a></sup> It makes more mistakes on <span class="kirilmaz">little-known</span> details.<sup><a href="https://arxiv.org/abs/2211.08411" aria-label="Source 2">2</a></sup> Its knowledge also stops on the day it was trained: it does not know an article published yesterday or a post people are talking about&nbsp;today.<sup><a href="https://arxiv.org/abs/2403.12958" aria-label="Source 3">3</a></sup></p>
         <p>When you prepare an article, a video or a post, it is up to you to catch these. Checking every piece of information one by one takes time.</p>
       </div>
-      <div class="iki" id="iki" role="group" aria-labelledby="iki-yonerge" data-slayt="Same question twice">
-        <p class="iki__yonerge" id="iki-yonerge">(The same question is asked twice: first without töre, then with töre.)</p>
-        <div class="replik replik--yz">
-          <p class="replik__kim">AI <span class="replik__alt">Synthetic example</span></p>
-          <div class="replik__soz">
-            <p class="replik__cumle">“Descartes first wrote ‘I think, therefore I am’ in Latin: <span lang="la" translate="no">cogito, ergo sum</span>.”</p>
-            <p class="replik__durum"><span class="replik__yok">No source</span> · A fluent sentence, but a wrong one.<sup><a href="#k4" aria-label="Source 4">4</a></sup></p>
+      <div class="iki iki--kisa" id="iki" role="group" aria-label="The same question twice: first without töre, then with töre" data-slayt="Same question twice">
+        <p class="iki__soru">“In which language was Descartes’s ‘I think, therefore I am’ first published?”</p>
+        <div class="iki__kartlar">
+          <div class="cevap cevap--yz">
+            <p class="cevap__kim">AI without töre</p>
+            <p class="cevap__soz">“He first wrote it in Latin: <span lang="la" translate="no">cogito, ergo sum</span>.”</p>
+            <p class="cevap__durum"><span class="replik__yok">No source</span> · wrong</p>
+          </div>
+          <div class="cevap cevap--tore">
+            <p class="cevap__kim">AI with <span translate="no">töre</span></p>
+            <p class="cevap__soz">“It was first published in French (1637): <span lang="fr" translate="no">je pense, donc je suis</span>.”</p>
+            <p class="cevap__durum"><a href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie">Source: <i lang="fr">Discours de la méthode</i><span aria-hidden="true">&nbsp;↗</span></a> · Founder’s approval</p>
           </div>
         </div>
-        <div class="replik replik--tore" data-isik>
-          <p class="replik__kim"><span translate="no">töre</span> <span class="replik__alt">Example record · Philosophy</span></p>
-          <dl class="kayit__alanlar">
-            <div class="kayit__bilgi"><dt>Information</dt><dd>Descartes’s famous phrase was first published in French (1637).</dd></div>
-            <div><dt>Quote</dt><dd class="kayit__alinti" lang="fr" translate="no">“je pense, donc je suis”</dd></div>
-            <div><dt>Source</dt><dd><a href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie">René Descartes, <i lang="fr">Discours de la méthode</i>, Part&nbsp;Four<span aria-hidden="true">&nbsp;↗</span></a></dd></div>
-            <div><dt>Approval</dt><dd>Founder’s approval</dd></div>
-            <div><dt>Objection</dt><dd>None</dd></div>
-          </dl>
-        </div>
-        <p class="iki__yonerge">(The AI had said “Latin”; the answer it gets with töre also shows the source and the quote.)</p>
-        <ol class="kaynakca" aria-label="Sources">
-          <li id="k1">Agrawal, A., Suzgun, M., Mackey, L. and Kalai, A. T. (2023). <a href="https://arxiv.org/abs/2305.18248" lang="en">Do Language Models Know When They’re Hallucinating References?</a>&nbsp;<span translate="no">arXiv:2305.18248</span>.</li>
-          <li id="k2">Kandpal, N., Deng, H., Roberts, A., Wallace, E. and Raffel, C. (2022). <a href="https://arxiv.org/abs/2211.08411" lang="en">Large Language Models Struggle to Learn <span class="kirilmaz">Long-Tail</span> Knowledge</a>.&nbsp;<span translate="no">arXiv:2211.08411</span>.</li>
-          <li id="k3">Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D. and Van Durme, B. (2024). <a href="https://arxiv.org/abs/2403.12958" lang="en">Dated Data: Tracing Knowledge Cutoffs in Large Language Models</a>.&nbsp;<span translate="no">arXiv:2403.12958</span>.</li>
-          <li id="k4">Descartes, R. (1637). <a href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie"><i lang="fr">Discours de la méthode</i>, Part&nbsp;Four</a>. Wikisource.</li>
-        </ol>
       </div>
     </section>
 
@@ -215,24 +203,7 @@
           </ul>
         </article>
       </div>
-      <div class="sorular-yerinde sorular-yerinde--iki" id="sorular" data-slayt="Questions">
-        <div class="soru" id="olcutler">
-          <h3 class="soru__ad">How does information get into töre?</h3>
-          <p>At the start, töre’s founder approves each piece of information one by one, so records grow slowly. Every record clearly shows this approval. The approval criteria:</p>
-          <ol class="olcutler">
-            <li>The source is the original publication, and it is accessible.</li>
-            <li>The quote appears word for word in the source.</li>
-            <li>The information says no more than the quote says.</li>
-            <li>It is not common knowledge; it is a detail found through research.</li>
-            <li>If it is a disputed claim, it goes in as a “said” record. This shows that it was said, not that it is true.</li>
-          </ol>
-          <p>Over time, people the founder approves will join. Each approved person can bring in one more person and is responsible for them. Anyone who tries to mislead loses access, and their past contributions are checked again.</p>
-        </div>
-        <div class="soru">
-          <h3 class="soru__ad">Will the questions I ask be stored?</h3>
-          <p>No. töre stores nothing that is not sent to it on purpose; not even the total number of questions is kept. töre’s quarterly reports count members and how often they add or review information, never questions.</p>
-        </div>
-      </div>
+      <p class="sss"><a class="ileri" href="katil.html#sorular">How does information get in? Are questions stored? Common questions<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></p>
     </section>
 
     <!-- 04 · Today and next: bölünmüş sahne ekranı doldurur; bugün olan solda kalın (üstte düz çizgi),
@@ -244,29 +215,13 @@
           <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Today and next</p>
           <p class="durum-satiri"><span class="durum">Available today</span></p>
           <h3 class="bolum__ad agir"><span translate="no">töre MCP</span> (preview)</h3>
-          <p class="bolum__govde">It connects your AI app to your töre notebook. The notebook is an <span class="kirilmaz">open-source</span> app that keeps the decisions from your conversations with AI, together with their sources, on your own computer. When the AI proposes a decision, it must show a quote and a source; if it does not, the proposal is rejected.</p>
-          <div class="bolum__sorular">
-            <div class="soru">
-              <h4 class="soru__ad">What do you need?</h4>
-              <p>An AI app that supports <span translate="no">MCP</span> connections, and a computer. <a href="https://modelcontextprotocol.io/" translate="no">MCP</a> is an open standard that lets AI apps connect to outside tools. Setup steps are on <a href="https://github.com/ondersamet97/tore#quick-start">töre’s GitHub page</a>.</p>
-            </div>
-          </div>
+          <p class="bolum__govde">It connects your AI app to your töre notebook: your decisions stay on your own computer, with their sources.</p>
           <a class="ileri bolum__ileri" href="urunler.html">Products<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
         </div>
         <div class="bolum bolum--deneme">
           <p class="durum-satiri"><span class="durum durum--okru">Planned</span></p>
           <h3 class="bolum__ad hafif">Shared source of information</h3>
-          <p class="bolum__govde">This rule is turning into a shared source of information that anyone can add to their own AI. The first step is the closed trial on 8&nbsp;December: members join from their phones. Sourced information comes with the next release.</p>
-          <div class="bolum__sorular">
-            <div class="soru">
-              <h4 class="soru__ad">Which topics will it start with?</h4>
-              <p>töre’s founder chooses the first topics.</p>
-            </div>
-            <div class="soru">
-              <h4 class="soru__ad">Who will own the information I add?</h4>
-              <p>Information you add becomes open to everyone under the <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en" translate="no">CC BY-NC 4.0</a> license. Anyone can use it in non-commercial work, as long as they credit töre and the original source. Institutions and individuals who want to use it in commercial work pay for a license. Reading and adding information is always free. When you add something, you can give your name or stay anonymous.</p>
-            </div>
-          </div>
+          <p class="bolum__govde">A shared source of information anyone can add to their own AI. The first step is the closed trial on 8&nbsp;December.</p>
           <a class="ileri bolum__ileri" href="yol.html">Roadmap<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
         </div>
       </div>
@@ -275,46 +230,13 @@
   <!-- 05 · Join: perde yeniden açılır ve sayfanın tek katılma bloğu olur: dev başlık; solda mesajda olacak
        dört satır, sağda e-posta (birincil, konu ve dört satır hazır) ve LinkedIn (ikincil), adres ve not;
        en altta deneme sorusu ve paylaşma metni. Zeminde saten doku (secim.js; duraklatma düğmesi). -->
-  <section class="sahne sahne--kapanis" id="katil" aria-labelledby="son-baslik" data-slayt="Join">
-    <div class="saten" aria-hidden="true"></div>
+  <section class="sahne sahne--kapanis kapanis--sade" id="katil" aria-labelledby="son-baslik" data-slayt="Join">
     <p class="etiket kapanis__etiket"><span class="etiket__no" aria-hidden="true">05</span>Join</p>
     <figure class="motif motif--blok motif--perde motif--bukagi" aria-hidden="true"><span class="motif__sekil"></span></figure>
     <h2 class="kapanis__baslik" id="son-baslik">Join töre</h2>
-    <p class="kapanis__govde">Whatever social media you use, if you want information you can trust, get in touch. töre starts with Turkish speakers. The trial is free; it starts by invitation, with a small number of people.</p>
-    <div class="katil-blok">
-      <div class="katil-blok__yaz">
-        <h3 class="soru__ad" id="mesaj-baslik">Include these in your message</h3>
-        <ol class="katil-blok__satirlar" role="list" aria-labelledby="mesaj-baslik">
-          <li>Your name or nickname</li>
-          <li>Which social media you use</li>
-          <li>A link to an example</li>
-          <li>Which AI app you use</li>
-        </ol>
-      </div>
-      <div class="katil-blok__gonder">
-        <p class="iletisim"><a class="dugme" href="mailto:ondersamet1997@gmail.com?subject=t%C3%B6re%20trial&amp;body=Your%20name%20or%20nickname%3A%20%0D%0AWhich%20social%20media%20you%20use%3A%20%0D%0AA%20link%20to%20an%20example%3A%20%0D%0AWhich%20AI%20app%20you%20use%3A%20%0D%0A">Write by email<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><a class="dugme dugme--ikincil" href="https://www.linkedin.com/company/tore-app/">Write on LinkedIn<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></p>
-        <p class="iletisim__adres">ondersamet1997@gmail.com</p>
-        <p class="katil-blok__not">The email link opens your own email app; this site collects no information from you.</p>
-      </div>
-    </div>
-    <div class="katil-alt" id="deneme" data-slayt="Trial and sharing">
-      <div class="sorular-yerinde">
-        <div class="soru">
-          <h3 class="soru__ad">What does the trial give you, and what does it ask of you?</h3>
-          <p>You try the first version of töre and use information on the first topics in your content, with its sources. In return, you give short feedback as you use it. If you want, you can also add information you research, with its source.</p>
-        </div>
-      </div>
-      <div class="paylasim" id="paylas">
-        <h3 class="soru__ad">Tell people about töre</h3>
-        <p class="paylasim__aciklama">Send this text to people you know.</p>
-        <p class="paylasim__ad">Text to share</p>
-        <p class="paylasim__metin" id="paylas-metni">töre: an auditable medium. Every piece of information comes with its source, its quote and its objection status. The closed trial starts on 8&nbsp;December: https://ondersamet97.github.io/en/</p>
-        <div class="paylasim__eylem">
-          <button class="dugme dugme--ikincil" type="button" data-kopyala="paylas-metni" data-durum="kopya-durum">Copy the text</button>
-          <p class="kopya-durum" id="kopya-durum" role="status" data-tamam="Copied." data-olmadi="Could not copy; select the text and copy it by hand."></p>
-        </div>
-      </div>
-    </div>
+    <p class="kapanis__govde">The closed trial starts on 8&nbsp;December, by invitation and free. Turkish speakers first.</p>
+    <p class="iletisim kapanis__eylem"><a class="dugme" href="mailto:ondersamet1997@gmail.com?subject=t%C3%B6re%20trial&amp;body=Your%20name%20or%20nickname%3A%20%0D%0AWhich%20social%20media%20you%20use%3A%20%0D%0AA%20link%20to%20an%20example%3A%20%0D%0AWhich%20AI%20app%20you%20use%3A%20%0D%0A">Join by email<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><a class="dugme dugme--ikincil" href="https://www.linkedin.com/company/tore-app/">Write on LinkedIn<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></p>
+    <a class="ileri kapanis__ileri" href="katil.html">What the trial asks, and how to share it<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
   </section>
 
   </div>
