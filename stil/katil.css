@@ -73,7 +73,7 @@
 }
 /* Rakam ve durum satırı burada tam tanımlı: stil.css'teki eski neden kuralları silinse de değişmez. */
 .neden__no {
-  font-size: var(--baslik);
+  font-size: var(--sahne-baslik);
   font-weight: var(--dev-agirlik, 750);
   font-variant-numeric: lining-nums;
   line-height: .78;
