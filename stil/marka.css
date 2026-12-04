@@ -706,3 +706,90 @@ main section .sahne--bolunmus,
    artan boşluğu motiflerin arasına eşit dağıtır. */
 .ayirici { background: var(--serit) 0 50% / auto 26px space no-repeat !important; }
 .sayfa--ana .adimlar .yalin { background: var(--akis-su) 0 0 / auto 14px space no-repeat !important; }
+.makale-kart__not { font-size: 14px; color: var(--soluk); margin-top: 4px; }
+
+/* ---------- Tur 6 · Sorun: sağda somut örnek, uydurulmuş bir kaynak ---------- */
+.soA { display: none; }
+@media (min-width: 1001px) {
+  .sayfa--ana .sahne--sorun > .buyuk-motif--goz { display: none; }
+  .sayfa--ana .sahne--sorun > .sorun__govde { grid-column: 1 / span 6; }
+  .sayfa--ana .sahne--sorun > .sahne__baslik { grid-column: 1 / span 7; }
+  .soA { display: block; grid-row: 2 / span 3; grid-column: 8 / -1; align-self: center; position: relative; z-index: 1; }
+  .so-kim { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--soluk); margin: 0 0 10px; }
+  .soA__kart { position: relative; background: var(--murekkep); border-top: 3px solid var(--turkuaz-yazi); padding: clamp(64px, 5vw, 88px) clamp(22px, 2.2vw, 40px) clamp(22px, 2.2vw, 40px); }
+  .soA__soz { font-size: clamp(17px, 1.3vw, 24px); line-height: 1.5; margin: 0 0 18px; }
+  .soA__kaynak { font-size: clamp(15px, 1.1vw, 19px); line-height: 1.5; color: var(--soluk); border-left: 2px solid var(--cizgi); padding-left: 14px; margin: 0; }
+  .soA__kaynak i { color: var(--kirik-beyaz); }
+  .soA__damga { position: absolute; right: 18px; top: 18px; rotate: 8deg; border: 2.5px solid var(--mercan); color: var(--mercan); font-weight: 700; font-size: clamp(15px, 1.2vw, 21px); padding: 8px 16px; border-radius: 6px; background: var(--gece); letter-spacing: .02em; }
+  .soA__not { margin: 18px 0 0; font-size: clamp(14px, 1vw, 17px); color: var(--soluk); }
+}
+@media (min-width: 1800px) {
+  .soA__soz { font-size: 30px; } .soA__kaynak { font-size: 22px; } .soA__damga { font-size: 24px; } .soA__not { font-size: 19px; } .so-kim { font-size: 15px; }
+}
+
+/* =====================================================================
+   Tur 6 · Katıl sayfası
+   ===================================================================== */
+/* Açılış: sağda denemenin üç adımı (uzak, soluk motif yerine). */
+.katil__adimlar { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; }
+.katil__adimlar li { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; color: var(--soluk); font-size: clamp(15px, 1.1vw, 19px); line-height: 1.45; }
+.katil__adimlar b { display: block; color: var(--kirik-beyaz); font-size: clamp(19px, 1.5vw, 28px); font-weight: 700; line-height: 1.25; }
+.katil__adim-no {
+  display: grid; place-items: center; width: clamp(40px, 3vw, 56px); aspect-ratio: 1; border-radius: 50%;
+  border: 1.5px solid var(--tore); color: var(--tore-yazi); font-weight: 700; font-size: clamp(17px, 1.3vw, 24px);
+}
+.katil__adimlar li:last-child .katil__adim-no { background: var(--tore); color: #0D1B2A; border-color: var(--tore); }
+@media (min-width: 1001px) {
+  .sayfa--katil .perde--tek { position: relative; }
+  .sayfa--katil .perde--tek > .kose-motif { display: none; }
+  .katil__adimlar {
+    position: absolute; margin: 0;
+    right: var(--kenar); top: calc(var(--ust) + (100% - var(--ust)) / 2); translate: 0 -50%;
+    width: min(32vw, 520px);
+    padding: clamp(24px, 2.4vw, 44px) clamp(24px, 2.4vw, 44px) clamp(24px, 2.4vw, 44px) clamp(28px, 2.6vw, 48px);
+    gap: clamp(20px, calc(var(--vh) * 3.4), 40px);
+    border-left: 2px solid color-mix(in srgb, var(--tore) 55%, transparent);
+  }
+  .sayfa--katil .katil__baslik, .sayfa--katil .katil__giris { max-width: 58vw; }
+}
+@media (max-width: 1000px) { .sayfa--katil .perde--tek > .katil__adimlar { grid-row: 6; grid-column: 1 / -1; align-self: start; margin: 32px var(--kenar) 8px; padding-left: 18px; border-left: 2px solid color-mix(in srgb, var(--tore) 55%, transparent); } }
+
+/* Nasıl katılınır: kendi başına tam bir ekran; ortada tek çağrı, altında yazılacak üç şey. */
+.sayfa--katil .sahne--yol#nasil-katilinir {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  min-height: calc(var(--vh, 1vh) * 100 - var(--ust));
+  position: relative; overflow: hidden;
+  background: var(--iz-agac) center / auto 86% no-repeat, var(--gece);
+}
+#nasil-katilinir .yol2__baslik { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--soluk); font-weight: 700; margin: 0; }
+#nasil-katilinir .yol2__durum { font-size: clamp(48px, 6vw, 112px); line-height: 1.05; font-weight: 700; color: var(--tore-yazi); margin: 10px 0 clamp(18px, calc(var(--vh) * 3), 32px); }
+#nasil-katilinir .yol2__govde { max-width: 44em; color: var(--soluk); font-size: clamp(16px, 1.2vw, 21px); }
+#nasil-katilinir .yol2__govde > p { margin: 0 0 14px; }
+.yol2__liste { list-style: none; padding: 0; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.yol2__liste li { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border: 1px solid color-mix(in srgb, var(--turkuaz-yazi) 45%, transparent); border-radius: 999px; color: var(--kirik-beyaz); font-size: clamp(15px, 1.05vw, 19px); }
+.yol2__liste li::before { content: ""; width: 12px; aspect-ratio: 1; background: url("../ortak/desen/buyuk-goz.svg") center / contain no-repeat; flex: none; }
+#nasil-katilinir .yol2__yan { display: grid; justify-items: center; margin-top: clamp(28px, calc(var(--vh) * 5), 56px); }
+#nasil-katilinir .yol2__yan .iletisim { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+#nasil-katilinir .yol2__yan .dugme:not(.dugme--ikincil) { background: var(--dugme); color: var(--dugme-yazi); }
+#nasil-katilinir .not { color: var(--soluk); font-size: 14px; margin-top: 14px; }
+
+/* Bugün yapabilecekleriniz: her sütunda tek odak. Solda paylaşım metni ve kopyala düğmesi,
+   sağda takip bağlantıları; başlık ve açıklamalar ince ve soluk. */
+.sahne--bugun2 .yalin__ad { font-weight: 400 !important; color: var(--kirik-beyaz); font-size: clamp(20px, 1.5vw, 28px); }
+.sahne--bugun2 .yalin__ad .bugun__no { color: var(--tore-yazi); font-weight: 700; }
+.sahne--bugun2 .yalin > p { color: var(--soluk); }
+.sahne--bugun2 .paylasim {
+  margin-top: 14px; padding: clamp(18px, 1.8vw, 28px); gap: 14px;
+  background: var(--murekkep); border-left: 3px solid var(--tore); border-radius: 0 6px 6px 0;
+}
+.sahne--bugun2 .paylasim__metin { font-size: clamp(16px, 1.15vw, 20px); color: var(--kirik-beyaz); font-style: italic; font-weight: 400; }
+.sahne--bugun2 .takip { margin-top: 14px; padding: clamp(18px, 1.8vw, 28px); gap: 14px; border: 1px solid var(--cizgi); border-radius: 6px; }
+.sahne--bugun2 .takip__soz { font-size: clamp(16px, 1.15vw, 20px); color: var(--soluk); font-weight: 400; }
+.sahne--bugun2 .takip .belgeler { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sahne--bugun2 .takip .belgeler a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; text-decoration: none;
+  border: 1.5px solid var(--turkuaz-yazi); color: var(--turkuaz-yazi); font-weight: 700; font-size: 16px;
+}
+.sahne--bugun2 .takip .belgeler li:first-child a { background: var(--turkuaz-yazi); color: #0D1B2A; }
+.acik .sahne--bugun2 .takip .belgeler li:first-child a { color: #FFFFFF; }
+.sahne--bugun2 .takip .belgeler a:hover { filter: brightness(1.08); }
