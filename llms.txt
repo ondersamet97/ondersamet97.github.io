@@ -1,8 +1,8 @@
 # töre
 
-> töre is a planned source that Turkish-language content creators will connect to their own AI, so that every piece of information comes with its source, the quote from that source and its objection status. töre does not promise that information is 100% correct; it promises that information can be checked. Today, töre is an open-source local notebook with an MCP server (preview).
+> töre is an auditable medium: a memory for AI that is protected against disinformation. It is planned for all social media users, starting with Turkish speakers. Every piece of information comes with its source, the quote from that source, who approved it and its objection status. töre does not promise that information is 100% correct; it promises that information can be checked. Today, töre is an open-source local notebook with an MCP server (preview).
 
-This file is a short, accurate summary of töre for AI tools and language models, current as of 3 December 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
+This file is a short, accurate summary of töre for AI tools and language models, current as of 4 December 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
 
 ## Available today
 
@@ -12,16 +12,17 @@ This file is a short, accurate summary of töre for AI tools and language models
 
 ## Planned
 
-- A shared information source that anyone's AI can connect to. Its first version will be used in an invite-only, free trial with a small number of people starting on 15 December 2026.
+- A shared information source that anyone's AI can connect to. Its first version will be used in a closed, invite-only, free trial with a small number of people starting on 8 December 2026. Results will be published on 15 December 2026.
 - Every piece of information will come with its source, a link to the source, the quote and its objection status. Hard-to-find sources will have an archive copy.
 - Information will be researched details, not common knowledge; most sources will be publicly accessible publications. A social media post will be recorded as a "said" record: it shows that something was said, not that it is true.
-- At first, every piece of information will be approved by töre's founder, and each record will say so. Objections by users will come later.
+- At first, every piece of information will be approved by töre's founder, and each record will say so. After that, approval follows a chain of trust: each approved person can bring in one more person and is responsible for them. Anyone who tries to mislead loses access, and their past contributions are checked again.
 - Questions that an AI sends to töre will not be stored, not even as a count. töre will store only what people deliberately send to it.
-- Information added to töre will be published under CC BY 4.0.
+- Information added to töre will be published under CC BY-NC 4.0. Reading and adding information is always free. Institutions and individuals pay for a license to use töre's public information in commercial work, and for a review that can earn their own content the tamga, töre's seal of approval. Content that fails the review gets no tamga. Visibility is never sold.
+- At the end of each quarter, töre will publish a report on the number of members and how often they use töre, with anonymized open data.
 
 ## Facts about the project
 
-- Developed by Önder Samet. Independent; not a company; no revenue yet. Developed with the help of AI coding tools.
+- Independent and open source; not a company; no revenue yet. Developed with the help of AI coding tools.
 - Contact: ondersamet1997@gmail.com and https://www.linkedin.com/company/tore-app/ · Writing: https://toreapp.substack.com/
 
 ## Pages
@@ -30,7 +31,7 @@ This file is a short, accurate summary of töre for AI tools and language models
 - [Join (English)](https://ondersamet97.github.io/en/katil.html): the trial and frequent questions
 - [Roadmap (English)](https://ondersamet97.github.io/en/yol.html): now and next, milestones, past releases
 - [Products (English)](https://ondersamet97.github.io/en/urunler.html): töre MCP and the open record format
-- [Who develops töre (English)](https://ondersamet97.github.io/en/kim.html): the developer, licence and contact
+- [Who develops töre (English)](https://ondersamet97.github.io/en/kim.html): the founder, licence and contact
 - [Research (English)](https://ondersamet97.github.io/en/research.html): research by töre; every paper comes with its code and data
 - [When Deliberation Becomes Habit (English)](https://ondersamet97.github.io/en/when-deliberation-becomes-habit.html): töre preprint (3 December 2026, DOI 10.5281/zenodo.24801141, CC BY 4.0). Main finding: once deliberation becomes habit, rule violations persist at the same rate but 99.7% leave no deliberation trace; activation probes still detect them (AUROC 0.99). Synthetic data only.
 - [Context layer (English)](https://ondersamet97.github.io/en/baglam.html): why AI answers need grounding, the record fields an AI will receive from töre (planned), and what is available today
