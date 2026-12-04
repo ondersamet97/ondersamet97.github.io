@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="../stil/secim.css?s=1">
 <link rel="stylesheet" href="../stil/sakin.css?s=5">
 <link rel="stylesheet" href="../stil/tanitim.css?s=1">
+<link rel="stylesheet" href="../stil/marka.css?s=1">
 <script src="../betik.js?s=6" defer></script>
 <script src="../secim.js?s=1" defer></script>
 </head>
@@ -44,10 +45,12 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Main menu">
       <ul>
+        <li><a href="urunler.html">Products</a></li>
         <li><a href="yol.html">Roadmap</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="kim.html">About</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html">Who develops töre</a>
     <a class="ust__katil" href="#katil">Join</a>
     <a class="ust__dil" href="../index.html?dil=tr" hreflang="tr" lang="tr">TR<span class="gizli"> (Türkçe)</span></a>
     <details class="ust__cekmece">
@@ -58,7 +61,7 @@
           <li><a href="urunler.html">Products</a></li>
           <li><a href="yol.html">Roadmap</a></li>
           <li><a href="research.html">Research</a></li>
-          <li><a href="kim.html">Who develops töre</a></li>
+          <li><a href="kim.html">About</a></li>
         </ul>
       </nav>
     </details>
@@ -71,6 +74,7 @@
        gelir); sol altta Join, sağ altta Learn more. Bir kez, satır satır girer (data-giris; yalnız CSS).
        Türkçe ana sayfanın (index.html) İngilizcesi; aynı stil/secim.css ve secim.js. -->
   <section class="perde perde--a" aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <div class="perde__ust">
       <p class="perde__durum" data-giris="0"><span class="secenek__rozet secenek__rozet--plan">Planned · The closed trial starts on 8&nbsp;December</span></p>
       <h1 class="perde__baslik" id="baslik"><span data-giris="1">An auditable</span><br> <span data-giris="2">medium.</span></h1>
@@ -115,6 +119,7 @@
     </div>
   </section>
 
+  <div class="ayirici" aria-hidden="true"></div>
   <div class="bilgi-alani">
 
     <!-- 01 · The problem: başlık (imleç altında dalgalanır); metin solda; altında "aynı soru iki kez"
@@ -145,7 +150,8 @@
     </section>
 
     <!-- 02 · How it works: durum ve başlık; altında yan yana üç numaralı adım; en altta kısa not. -->
-    <section class="sahne sahne--yuzey sahne--nasil" id="nasil" aria-labelledby="nasil-baslik" data-slayt="How it works">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section class="sahne sahne--yuzey sahne--nasil" id="nasil" aria-labelledby="nasil-baslik" data-slayt="How it works">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>How it works</p>
       <figure class="motif motif--blok motif--goz" aria-hidden="true"><span class="motif__sekil"></span></figure>
       <p class="durum-satiri"><span class="durum durum--okru">Planned</span></p>
@@ -169,7 +175,8 @@
 
     <!-- 03 · The promise: başlık; açıklama solda, akış çizimi sağda; altında iki yalın liste; en altta
          bölümün soruları, açık. Geniş ekranda iki slayt. -->
-    <section class="sahne sahne--guven" id="soz" aria-labelledby="soz-baslik" data-slayt="The promise">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section class="sahne sahne--guven" id="soz" aria-labelledby="soz-baslik" data-slayt="The promise">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>The promise</p>
       <h2 class="sahne__baslik" id="soz-baslik"><span class="agir">Not “100% correct”,</span><br> <span class="hafif">but checkable</span></h2>
       <p class="guven__govde">töre does not promise accuracy. It shows the source of every piece of information; checking it is up to you.</p>
@@ -208,7 +215,8 @@
 
     <!-- 04 · Today and next: bölünmüş sahne ekranı doldurur; bugün olan solda kalın (üstte düz çizgi),
          planlanan sağda ince (kesik çizgi); her yarının altında kendi soruları, açık. -->
-    <section id="bugun" aria-labelledby="bugun-baslik" data-slayt="Today and next">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section id="bugun" aria-labelledby="bugun-baslik" data-slayt="Today and next">
       <h2 class="gizli" id="bugun-baslik">Today and next</h2>
       <div class="sahne sahne--bolunmus sahne--ekran">
         <div class="bolum bolum--bugun">
@@ -230,6 +238,7 @@
   <!-- 05 · Join: perde yeniden açılır ve sayfanın tek katılma bloğu olur: dev başlık; solda mesajda olacak
        dört satır, sağda e-posta (birincil, konu ve dört satır hazır) ve LinkedIn (ikincil), adres ve not;
        en altta deneme sorusu ve paylaşma metni. Zeminde saten doku (secim.js; duraklatma düğmesi). -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--kapanis kapanis--sade" id="katil" aria-labelledby="son-baslik" data-slayt="Join">
     <p class="etiket kapanis__etiket"><span class="etiket__no" aria-hidden="true">05</span>Join</p>
     <figure class="motif motif--blok motif--perde motif--bukagi" aria-hidden="true"><span class="motif__sekil"></span></figure>
@@ -245,7 +254,7 @@
 
 <footer class="alt">
   <p>töre · Source code 0.20.0</p>
-  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
+  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">About</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
   <p>Typeface: Literata (SIL Open Font License)</p>

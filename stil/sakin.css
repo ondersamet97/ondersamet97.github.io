@@ -36,16 +36,3 @@
   html:has(.sayfa--ana) { scroll-snap-type: y proximity; }
   .sayfa--ana :is(.perde--a, [data-slayt]) { scroll-snap-align: start; }
 }
-
-/* ---------- 1 · İlk ekranda üst menü koyu sütuna sığar (Önder'in eleştirisi, 4 Ara) ----------
-   Ana sayfa ve Geliştiriciler sayfasında ilk ekranın sağ sütunu dardır. 1181–1659 px'te Yol haritası
-   ve Kim geliştiriyor mavi perdeye taşıyordu; bu aralıkta ikisi Menü çekmecesine geçer. Sağ grup her
-   genişlikte örnek pencerenin sol çizgisinden içeride başlar. */
-@media (min-width: 1181px) and (max-width: 1659px) {
-  .sayfa--ana .ust__sag > .ust__menu,
-  .sayfa--ana .ust__sag > .ust__kim { display: none; }
-  .sayfa--ana .ust__cekmece { display: block; }
-}
-@media (min-width: 761px) {
-  .sayfa--ana .ust__sag { padding-left: clamp(24px, 2.8vw, 48px); }
-}
