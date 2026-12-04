@@ -270,8 +270,8 @@ main > :first-child { position: relative; overflow: hidden; }
    renk yalnız vurguda, üst çizgi sade.
    ===================================================================== */
 
-/* ---------- Zemin dokusu: her bölümde rehberin bir motifi, çini gibi tekrar eder ----------
-   Motifler SVG'nin içinde soluk (koyu %11, açık %13); yazının okunmasını bozmaz. */
+/* ---------- Zemin: düz. Duvar kâğıdı gibi tekrar eden doku yalnız açılışın sol yarısında;
+   öteki bölümlerde motif içeriğin işini görür (damga, akış, odak). ---------- */
 :root { --doku: url("../ortak/desen/doku-goz-k.svg"); --doku-boy: 104px; }
 .acik { --doku: url("../ortak/desen/doku-goz-a.svg"); }
 .sayfa--urunler { --doku: url("../ortak/desen/doku-koc-k.svg"); }
@@ -305,7 +305,7 @@ main .perde--tek,
 .ur-acilis,
 .yh-acilis,
 .sayfa--ana #bugun {
-  background: var(--doku) 0 0 / var(--doku-boy) var(--doku-boy) repeat, var(--gece) !important;
+  background: var(--gece) !important;
 }
 /* Bölümün içindeki iç içe sahneler zemini bir kez taşır. */
 main .sahne .sahne,
@@ -355,7 +355,7 @@ main section .sahne--bolunmus,
   }
   .acik .buyuk-motif { opacity: .4; }
   .buyuk-motif--goz { --kose: url("../ortak/desen/buyuk-goz.svg"); }
-  .buyuk-motif--bukagi { --kose: url("../ortak/desen/buyuk-bukagi.svg"); }
+  .buyuk-motif--bukagi { --kose: url("../ortak/desen/buyuk-bukagi-yalin.svg"); }
   .sahne--sorun > :not(.buyuk-motif) { position: relative; z-index: 1; }
 }
 
@@ -411,4 +411,41 @@ main section .sahne--bolunmus,
   }
   .sahne--kapanis .buyuk-motif--sol { left: calc(var(--kenar) + 40px); right: auto; }
   .sahne--kapanis .buyuk-motif--sag { right: calc(var(--kenar) + 40px); }
+}
+
+/* ---------- Motif içerikte: anlamıyla ----------
+   Descartes: töre'nin cevabına onay mührü (tamga) basılı; yapay zekânın cevabında mühür yok.
+   Nasıl: üç adımı su yolu birbirine bağlar (bilgi akar).
+   Söz: töre beyaz; "söz verir" sarı ve tamgalı, "söz vermez" kırmızı. */
+:root { --tamga: url("../ortak/desen/tamga-k.svg"); --akis-su: url("../ortak/desen/akis-su-k.svg"); }
+.acik { --tamga: url("../ortak/desen/tamga-a.svg"); --akis-su: url("../ortak/desen/akis-su-a.svg"); }
+.cevap--tore { position: relative; }
+.cevap--tore::after {
+  content: "";
+  position: absolute;
+  top: clamp(14px, 1.6vw, 26px);
+  right: clamp(14px, 1.6vw, 26px);
+  width: clamp(44px, 4.6vw, 72px);
+  aspect-ratio: 1;
+  background: var(--tamga) center / contain no-repeat;
+  transform: rotate(-12deg);
+  opacity: .9;
+  pointer-events: none;
+}
+.sayfa--ana .adimlar .yalin {
+  border-top: 0 !important;
+  padding-top: 30px;
+  background: var(--akis-su) 0 0 / auto 14px repeat-x;
+}
+.guven__listeler .yalin:first-child .yalin__ad .agir,
+.guven__listeler .yalin:last-child .yalin__ad .agir { color: var(--kirik-beyaz) !important; }
+.guven__listeler .yalin:first-child .yalin__ad .hafif { color: var(--tore-yazi) !important; }
+.guven__listeler .yalin:first-child .yalin__ad { display: flex; align-items: center; gap: .3em; flex-wrap: wrap; }
+.guven__listeler .yalin:first-child .yalin__ad::after {
+  content: "";
+  width: 1.5em;
+  aspect-ratio: 1;
+  margin-left: .25em;
+  background: var(--tamga) center / contain no-repeat;
+  transform: rotate(-12deg);
 }
