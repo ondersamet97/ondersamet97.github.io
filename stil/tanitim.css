@@ -26,13 +26,13 @@
   border-radius: 0 0 6px 6px;
   background: var(--murekkep);
 }
-.cevap--tore { border-top-color: var(--vurgu); }
+.cevap--tore { border-top-color: var(--tore); }
 .cevap__kim { font-size: var(--kucuk); font-weight: 700; color: var(--turkuaz); }
-.cevap--tore .cevap__kim { color: var(--vurgu); }
+.cevap--tore .cevap__kim { color: var(--tore-yazi); }
 .cevap__soz { font-size: clamp(20px, 1.7vw, 27px); line-height: 1.35; text-wrap: balance; }
 .cevap--yz .cevap__soz { color: var(--turkuaz); }
 .cevap__durum { font-size: var(--kucuk); line-height: 1.45; color: var(--soluk); }
-.cevap__durum a { color: var(--vurgu); text-underline-offset: .2em; }
+.cevap__durum a { color: var(--tore-yazi); text-underline-offset: .2em; }
 .sorun__govde sup a { color: var(--soluk); }
 
 /* ---------- 9 · "Her bilgi kaynağıyla gelir" notu ekranın ortasında kırılmaz ---------- */
@@ -47,11 +47,11 @@
 
 /* ---------- 8 · Sarı dikkat noktalarında (Söz) ---------- */
 .akis__dugum--tore {
-  border-color: var(--vurgu);
-  background: var(--vurgu);
-  color: var(--gece);
+  border-color: var(--tore);
+  background: var(--tore);
+  color: #0D1B2A;
 }
-.guven__listeler .yalin:first-child .yalin__ad .agir { color: var(--vurgu); }
+.guven__listeler .yalin:first-child .yalin__ad .agir { color: var(--tore-yazi); }
 .guven__listeler .yalin:first-child ul > li::before { color: var(--vurgu); }
 
 /* ---------- 7 · Sorular ana sayfadan çıktı; yerinde tek bağlantı ---------- */
@@ -91,8 +91,8 @@
   margin-top: clamp(24px, calc(var(--vh) * 4), 40px);
 }
 .kapanis--sade > .kapanis__ileri { grid-row: 7; margin-top: clamp(18px, calc(var(--vh) * 3), 28px); }
-.kapanis--sade .iletisim .dugme:not(.dugme--ikincil) { background: var(--vurgu); color: var(--gece); }
-.kapanis--sade .iletisim .dugme:not(.dugme--ikincil):hover { background: color-mix(in srgb, var(--vurgu) 88%, var(--kirik-beyaz)); }
+.kapanis--sade .iletisim .dugme:not(.dugme--ikincil) { background: var(--dugme); color: var(--dugme-yazi); }
+.kapanis--sade .iletisim .dugme:not(.dugme--ikincil):hover { background: color-mix(in srgb, var(--dugme) 88%, var(--kirik-beyaz)); }
 @media (min-width: 1181px) {
   .sayfa--ana .sahne--kapanis.kapanis--sade::before { grid-row: 1 / -1; }
 }

@@ -1,25 +1,33 @@
-/* töre · marka katmanı (4 Aralık 2026, kesin marka kimliği: Çini).
-   Rehber: https://claude.ai/artifact/SjYU6t4i7VLMrXVePBohc7 · renkler /mnt/project-files/marka/tokenlar.css.
-   Her sayfada en son yüklenir. Eski değişken adları korunur, değerleri Çini paletine döner:
-     --gece zemin · --murekkep yüzey · --cizgi · --kirik-beyaz yazı · --soluk
-     --turkuaz ana renk (yapay zekâ sesi, desenler; açık temada yazı rengi olmaz)
-     --vurgu dikkat (koyuda güneş sarısı, açıkta Türk kırmızısı; ekranda en çok iki kez)
-     --mercan itiraz (çok nadir)
-   Bölümler arasında zemin hiç değişmez: mavi perde kalkar, bölümleri sayfanın desen şeridi ayırır. */
+/* töre · marka katmanı (4 Aralık 2026, kesin marka kimliği: Çini; Önder onayı 04.31).
+   Rehber: https://claude.ai/artifact/SjYU6t4i7VLMrXVePBohc7 · esas: /mnt/project-files/marka/tokenlar.css.
+   Her sayfada en son yüklenir. Eski değişken adları korunur, değerleri tokenlara bağlanır:
+     KOYU  zemin #0D1B2B · yazı #F5F1E8 · primary güneş sarısı · secondary Türk kırmızısı · accent turkuaz
+     AÇIK  zemin #F5F1E8 · yazı #0D1B2A · primary turkuaz · secondary güneş sarısı · accent Türk kırmızısı
+   --vurgu  primary'nin yazıda okunan tonu (bağlantı, numara, etiket)
+   --dugme  primary'nin alan rengi (düğme, Katıl, kenar suyu); üstündeki yazı --dugme-yazi
+   --tore / --tore-yazi  töre'nin sesi: iki temada da güneş sarısı (alan / yazı tonu)
+   --turkuaz / --turkuaz-yazi  yapay zekânın sesi ve desenler
+   --mercan  itiraz, "kaynak yok" (kırmızının yazı tonu)
+   Yazı: Literata yalnız 400 ve 700. Bölümler arasında zemin hiç değişmez. */
 
 :root {
-  --gece: #0D1B2A;
+  --gece: #0D1B2B;
   --murekkep: #142638;
   --cizgi: #22384D;
-  --kirik-beyaz: #ECE6D8;
-  --soluk: #9DB0C0;
-  --turkuaz: #1FC2B4;
-  --vurgu: #E8B53E;
-  --okru: #E8B53E;
-  --mercan: #D9573F;
-  --kobalt-koyu: #0D1B2A;
-  --turkuaz-yazi: var(--turkuaz);
+  --kirik-beyaz: #F5F1E8;
+  --soluk: #A3B3C2;
+  --turkuaz: #1FC1B4;
+  --turkuaz-yazi: #1FC1B4;
   --turkuaz-alan: transparent;
+  --vurgu: #E9B63F;
+  --dugme: #E9B63F;
+  --dugme-yazi: #0D1B2A;
+  --tore: #E9B63F;
+  --tore-yazi: #E9B63F;
+  --okru: #E9B63F;
+  --mercan: #FF5A5F;
+  --kirmizi: #E30A17;
+  --kobalt-koyu: #0D1B2B;
   --desen-opak: .45;
   --kose-opak: .1;
   --perde: var(--gece);
@@ -37,12 +45,17 @@
   --cizgi: #D9D0BE;
   --kirik-beyaz: #0D1B2A;
   --soluk: #4A5868;
-  --turkuaz: #1FC2B4;
-  --vurgu: #E30A17;
-  --okru: #E30A17;
-  --mercan: #E30A17;
-  --turkuaz-yazi: var(--kirik-beyaz);
-  --turkuaz-alan: color-mix(in srgb, #1FC2B4 16%, transparent);
+  --turkuaz: #1FC1B4;
+  --turkuaz-yazi: #0C7A71;
+  --turkuaz-alan: color-mix(in srgb, #1FC1B4 16%, transparent);
+  --vurgu: #0C7A71;
+  --dugme: #1FC1B4;
+  --dugme-yazi: #0D1B2A;
+  --tore: #E9B63F;
+  --tore-yazi: #8A6400;
+  --okru: #8A6400;
+  --mercan: #D40916;
+  --kirmizi: #E30A17;
   --desen-opak: .6;
   --kose-opak: .22;
   --perde: var(--gece);
@@ -124,7 +137,7 @@ main > :first-child { position: relative; overflow: hidden; }
 .ust__sag { gap: 2px; padding-left: 16px; }
 .ust__sag > .ust__menu { flex: 0 1 auto; margin-left: auto; }
 .ust__menu ul { gap: 0 clamp(2px, .6vw, 10px); flex-wrap: wrap; }
-.ust__menu a { font-weight: 500; letter-spacing: 0; padding: 0 9px; }
+.ust__menu a { font-weight: 400; letter-spacing: 0; padding: 0 9px; }
 .ust::after {
   content: "";
   position: absolute;
@@ -132,7 +145,7 @@ main > :first-child { position: relative; overflow: hidden; }
   right: 0;
   bottom: 0;
   height: 7px;
-  background: var(--vurgu);
+  background: var(--dugme);
   -webkit-mask: url("../ortak/desen/kenar-suyu.svg") 0 0 / 21px 7px repeat-x;
   mask: url("../ortak/desen/kenar-suyu.svg") 0 0 / 21px 7px repeat-x;
   opacity: .85;
@@ -159,13 +172,13 @@ main > :first-child { position: relative; overflow: hidden; }
   margin-left: 6px;
   background: transparent;
   color: var(--vurgu);
-  box-shadow: inset 0 0 0 1.5px var(--vurgu);
+  box-shadow: inset 0 0 0 1.5px var(--dugme);
 }
 .ust__katil:hover,
 .kaydirildi .ust__katil:hover,
 .asagi .ust__katil:hover {
-  background: color-mix(in srgb, var(--vurgu) 12%, transparent);
-  box-shadow: inset 0 0 0 1.5px var(--vurgu);
+  background: color-mix(in srgb, var(--dugme) 14%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--dugme);
 }
 
 /* ---------- Turkuaz: yapay zekânın sesi ----------
@@ -176,7 +189,7 @@ main > :first-child { position: relative; overflow: hidden; }
 .cevap--yz .cevap__soz { color: var(--turkuaz-yazi); }
 .cevap--yz { background: color-mix(in srgb, var(--murekkep) 100%, transparent); }
 .acik .cevap--yz { background: var(--turkuaz-alan); }
-.acik .cevap--tore .cevap__kim { color: var(--vurgu); }
+.acik .cevap--tore .cevap__kim { color: var(--tore-yazi); }
 
 /* Eski açılış ve bölüm motifleri kalkar: açılışta yalnız köşedeki tek büyük motif var. */
 .sayfa--katil .perde--tek::after,
@@ -188,14 +201,13 @@ main > :first-child { position: relative; overflow: hidden; }
 /* Birincil düğme dikkat renginde (sayfa başına bir asıl çağrı). */
 .iletisim .dugme:not(.dugme--ikincil),
 :is(.zemin-perde, .sahne--kapanis, .perde--tek) .iletisim .dugme:not(.dugme--ikincil) {
-  background: var(--vurgu);
-  color: var(--gece);
+  background: var(--dugme);
+  color: var(--dugme-yazi);
 }
 .iletisim .dugme:not(.dugme--ikincil):hover,
 :is(.zemin-perde, .sahne--kapanis, .perde--tek) .iletisim .dugme:not(.dugme--ikincil):hover {
-  background: color-mix(in srgb, var(--vurgu) 86%, var(--kirik-beyaz));
+  background: color-mix(in srgb, var(--dugme) 86%, var(--kirik-beyaz));
 }
-.acik .iletisim .dugme:not(.dugme--ikincil) { color: #F5F1E8; }
 
 /* Üçgen kenar suyu eski ilerleme çizgisinin yerini alır (aynı sözde öğe). */
 .sayfa--ana .ust::after,
@@ -217,3 +229,38 @@ main > :first-child { position: relative; overflow: hidden; }
 .perde--a .secenek--bilgi { background: transparent !important; }
 .alt a { color: var(--soluk); text-decoration-color: color-mix(in srgb, var(--soluk) 50%, transparent); }
 .alt a:hover { color: var(--kirik-beyaz); }
+
+/* Birincil düğmeler alan renginde; töre kaydının işareti ve bağlantısı töre'nin sesinde (sarı). */
+.dugme:not(.dugme--ikincil) { background: var(--dugme); color: var(--dugme-yazi); }
+.dugme:not(.dugme--ikincil):hover { background: color-mix(in srgb, var(--dugme) 86%, var(--kirik-beyaz)); }
+.kayit__etiket::before,
+.ornek-kayit__etiket::before { background: var(--tore); }
+.kayit__alanlar a { color: var(--tore-yazi); }
+::selection { background: var(--dugme); color: var(--dugme-yazi); }
+
+/* ---------- Yazı ölçeği: telefonda 1.25, geniş ekranda 1.414 oranı ----------
+   Açılışların dev başlıkları olduğu gibi kalır (değişmeyenler). Bölüm başlığı h2, kart başlığı
+   h3, küçük blok adı h5 basamağında. Yalnız Literata 400 ve 700. */
+:root {
+  --baslik: 2.441rem;
+  --o-h3: 1.953rem;
+  --o-h4: 1.563rem;
+  --o-h5: 1.25rem;
+  --o-kucuk: .8125rem;
+}
+@media (min-width: 900px) {
+  :root {
+    --baslik: 3.997rem;
+    --o-h3: 2.827rem;
+    --o-h4: 1.999rem;
+    --o-h5: 1.414rem;
+  }
+}
+.sahne__baslik { font-size: var(--baslik); line-height: 1.1; }
+.kapanis__baslik,
+.kapanis--sade .kapanis__baslik { font-size: var(--baslik); line-height: 1.1; }
+.bolum__ad { font-size: var(--o-h3); line-height: 1.12; }
+.yalin__ad { font-size: var(--o-h5); line-height: 1.25; }
+.sayfa--ana :is(.adimlar, .guven__listeler) .yalin__ad { font-size: var(--o-h5); }
+.hafif { font-weight: 400; }
+.agir { font-weight: 700; }
