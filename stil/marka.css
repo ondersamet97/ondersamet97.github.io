@@ -1,8 +1,8 @@
-/* töre · marka katmanı (4 Aralık 2026, kesin marka kimliği: Çini; Önder onayı 04.31).
+/* töre · marka katmanı (4 Aralık 2026, kesin marka kimliği: Çini; Önder onayı 04.31; tonlar renk adlarına göre 11.10).
    Rehber: https://claude.ai/artifact/SjYU6t4i7VLMrXVePBohc7 · esas: /mnt/project-files/marka/tokenlar.css.
    Her sayfada en son yüklenir. Eski değişken adları korunur, değerleri tokenlara bağlanır:
-     KOYU  zemin #0D1B2B · yazı #F5F1E8 · primary güneş sarısı · secondary Türk kırmızısı · accent turkuaz
-     AÇIK  zemin #F5F1E8 · yazı #0D1B2A · primary turkuaz · secondary güneş sarısı · accent Türk kırmızısı
+     KOYU  zemin İznik çinisi #0E1D38 · yazı Çini beyazı · primary Altun sarısı · secondary Uşak halıları · accent Karatay gökkubbesi
+     AÇIK  zemin Çini beyazı · yazı İznik çinisi #0E1D38 · primary Karatay gökkubbesi · secondary Altun sarısı · accent Uşak halıları
    --vurgu  primary'nin yazıda okunan tonu (bağlantı, numara, etiket)
    --dugme  primary'nin alan rengi (düğme, Katıl, kenar suyu); üstündeki yazı --dugme-yazi
    --tore / --tore-yazi  töre'nin sesi: iki temada da güneş sarısı (alan / yazı tonu)
@@ -11,23 +11,23 @@
    Yazı: Literata yalnız 400 ve 700. Bölümler arasında zemin hiç değişmez. */
 
 :root {
-  --gece: #0D1B2B;
-  --murekkep: #142638;
-  --cizgi: #22384D;
+  --gece: #0E1D38;
+  --murekkep: #13254A;
+  --cizgi: #253656;
   --kirik-beyaz: #F5F1E8;
   --soluk: #A3B3C2;
-  --turkuaz: #1FC1B4;
-  --turkuaz-yazi: #1FC1B4;
+  --turkuaz: #2AB0B5;
+  --turkuaz-yazi: #2AB0B5;
   --turkuaz-alan: transparent;
-  --vurgu: #E9B63F;
-  --dugme: #E9B63F;
-  --dugme-yazi: #0D1B2A;
-  --tore: #E9B63F;
-  --tore-yazi: #E9B63F;
-  --okru: #E9B63F;
-  --mercan: #FF5A5F;
-  --kirmizi: #E30A17;
-  --kobalt-koyu: #0D1B2B;
+  --vurgu: #E3AC3C;
+  --dugme: #E3AC3C;
+  --dugme-yazi: #0E1D38;
+  --tore: #E3AC3C;
+  --tore-yazi: #E3AC3C;
+  --okru: #E3AC3C;
+  --mercan: #F0605A;
+  --kirmizi: #CC2A33;
+  --kobalt-koyu: #0E1D38;
   --desen-opak: .45;
   --kose-opak: .1;
   --perde: var(--gece);
@@ -43,19 +43,19 @@
   --gece: #F5F1E8;
   --murekkep: #EBE4D6;
   --cizgi: #D9D0BE;
-  --kirik-beyaz: #0D1B2A;
+  --kirik-beyaz: #0E1D38;
   --soluk: #4A5868;
-  --turkuaz: #1FC1B4;
-  --turkuaz-yazi: #0C7A71;
-  --turkuaz-alan: color-mix(in srgb, #1FC1B4 16%, transparent);
-  --vurgu: #0C7A71;
-  --dugme: #1FC1B4;
-  --dugme-yazi: #0D1B2A;
-  --tore: #E9B63F;
-  --tore-yazi: #8A6400;
-  --okru: #8A6400;
-  --mercan: #D40916;
-  --kirmizi: #E30A17;
+  --turkuaz: #2AB0B5;
+  --turkuaz-yazi: #0A6E74;
+  --turkuaz-alan: color-mix(in srgb, #2AB0B5 16%, transparent);
+  --vurgu: #0A6E74;
+  --dugme: #2AB0B5;
+  --dugme-yazi: #0E1D38;
+  --tore: #E3AC3C;
+  --tore-yazi: #93590A;
+  --okru: #93590A;
+  --mercan: #A81C27;
+  --kirmizi: #CC2A33;
   --desen-opak: .6;
   --kose-opak: .22;
   --perde: var(--gece);
@@ -316,12 +316,12 @@ main section .sahne--bolunmus,
    Sol: turkuazla derinleşmiş lacivert, üstünde göz/muska dokusu daha belirgin.
    Sağ: yüzey rengi, örnek pencere. Açık temada sol turkuaz alan, sağ kâğıdın bir ton koyusu. */
 .perde--a {
-  --perde-sol: color-mix(in srgb, #1FC1B4 13%, #0D1B2B);
+  --perde-sol: color-mix(in srgb, #2AB0B5 13%, #0E1D38);
   --perde-sol-doku: url("../ortak/desen/doku-goz-kg.svg");
-  --perde-sag: #142638;
+  --perde-sag: #13254A;
 }
 .acik .perde--a {
-  --perde-sol: color-mix(in srgb, #1FC1B4 20%, #F5F1E8);
+  --perde-sol: color-mix(in srgb, #2AB0B5 20%, #F5F1E8);
   --perde-sol-doku: url("../ortak/desen/doku-goz-ag.svg");
   --perde-sag: #EBE4D6;
 }
@@ -692,8 +692,8 @@ main section .sahne--bolunmus,
 }
 /* Katıl sarı (birincil), Bilgi al turkuaz. Açık temada okunur tonlar. */
 .perde--a .secenek--katil .secenek__ad { color: var(--tore-yazi); }
-.perde--a .secenek--katil .secenek__ok { background: var(--tore); color: #0D1B2A; box-shadow: none; }
-.perde--a .secenek--katil:hover .secenek__ok { background: color-mix(in srgb, var(--tore) 85%, #FFFFFF); color: #0D1B2A; }
+.perde--a .secenek--katil .secenek__ok { background: var(--tore); color: #0E1D38; box-shadow: none; }
+.perde--a .secenek--katil:hover .secenek__ok { background: color-mix(in srgb, var(--tore) 85%, #FFFFFF); color: #0E1D38; }
 .perde--a .secenek--bilgi .secenek__ad { color: var(--turkuaz-yazi); }
 .perde--a .secenek--bilgi .secenek__ok { color: var(--turkuaz-yazi); }
 .perde--a .secenek--bilgi .secenek__konular > span { color: var(--turkuaz-yazi); }
@@ -738,7 +738,7 @@ main section .sahne--bolunmus,
   display: grid; place-items: center; width: clamp(40px, 3vw, 56px); aspect-ratio: 1; border-radius: 50%;
   border: 1.5px solid var(--tore); color: var(--tore-yazi); font-weight: 700; font-size: clamp(17px, 1.3vw, 24px);
 }
-.katil__adimlar li:last-child .katil__adim-no { background: var(--tore); color: #0D1B2A; border-color: var(--tore); }
+.katil__adimlar li:last-child .katil__adim-no { background: var(--tore); color: #0E1D38; border-color: var(--tore); }
 @media (min-width: 1001px) {
   .sayfa--katil .perde--tek { position: relative; }
   .sayfa--katil .perde--tek > .kose-motif { display: none; }
@@ -790,6 +790,6 @@ main section .sahne--bolunmus,
   display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; text-decoration: none;
   border: 1.5px solid var(--turkuaz-yazi); color: var(--turkuaz-yazi); font-weight: 700; font-size: 16px;
 }
-.sahne--bugun2 .takip .belgeler li:first-child a { background: var(--turkuaz-yazi); color: #0D1B2A; }
+.sahne--bugun2 .takip .belgeler li:first-child a { background: var(--turkuaz-yazi); color: #0E1D38; }
 .acik .sahne--bugun2 .takip .belgeler li:first-child a { color: #FFFFFF; }
 .sahne--bugun2 .takip .belgeler a:hover { filter: brightness(1.08); }
