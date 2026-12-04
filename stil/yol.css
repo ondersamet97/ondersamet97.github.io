@@ -164,11 +164,11 @@
 .yh-sirada__baslik {
   grid-row: 2;
   grid-column: 1 / span 8;
-  margin-left: -.04em;
   padding-bottom: .04em;
-  font-size: clamp(60px, 8.4vw, 164px);
-  font-weight: 200;
-  line-height: .95;
+  /* Dev boy yalnız açılış başlığında (ilke 4, 4 Aralık 2026): bölüm başlıkları ortak ölçekte. */
+  font-size: var(--sahne-baslik);
+  font-weight: 300;
+  line-height: 1.08;
   letter-spacing: -.015em;
   color: var(--okru);
 }
@@ -246,7 +246,7 @@
    eylem, sağda ayrıntı; iki sütun yaklaşık aynı yerde biter. Telefonda sıra: hedef, destek, düğme. */
 
 .yh-gelecek { min-height: 0; }
-.yh-gelecek__baslik { font-size: var(--baslik); line-height: 1; }
+.yh-gelecek__baslik { font-size: var(--sahne-baslik); line-height: 1.08; }
 .yh-gelecek__baslik span { display: block; }
 .yh-gelecek__ince { font-weight: 200; }
 .yh-gelecek__yollar { margin-top: clamp(36px, calc(var(--vh) * 6), 72px); }
@@ -287,10 +287,9 @@
 .yh-gecmis .etiket { grid-row: 1; }
 .yh-gecmis__baslik {
   grid-row: 2;
-  margin-left: -.03em;
   padding-bottom: .04em;
-  font-size: clamp(44px, 5.7vw, 112px);
-  line-height: var(--yh-satir);
+  font-size: var(--sahne-baslik);
+  line-height: 1.08;
 }
 .yh-gecmis__ince {
   font-weight: 200;
@@ -368,10 +367,9 @@
 .yh-kanitlar .etiket { grid-row: 1; }
 .yh-kanitlar__baslik {
   grid-row: 2;
-  margin-left: -.03em;
   padding-bottom: .04em;
-  font-size: clamp(56px, 8.2vw, 160px);
-  line-height: .95;
+  font-size: var(--sahne-baslik);
+  line-height: 1.08;
 }
 .yh-kanitlar__ince {
   font-weight: 200;
@@ -469,7 +467,6 @@
   .yh-durak__ad { font-size: clamp(28px, 8.4vw, 40px); }
   .yh-durak--simdi .yh-durak__ad { font-size: clamp(36px, 11vw, 52px); }
 
-  .yh-sirada__baslik { font-size: clamp(56px, 17vw, 100px); line-height: var(--yh-satir); }
   .yh-sirada__ana { margin-top: 18px; padding-bottom: 0; gap: 12px; }
   .yh-sirada__hedef { max-width: 32em; }
   .yh-sonra { margin-top: 44px; }
@@ -488,11 +485,9 @@
   .yh-mini::before { top: 4px; left: -8px; }
   .yh-mini__ad { font-size: 22px; }
 
-  .yh-gelecek__baslik { font-size: clamp(44px, 13vw, 72px); }
   .yh-gelecek__yollar { margin-top: 30px; }
   .yh-nihai__metin { max-width: none; }
 
-  .yh-gecmis__baslik { font-size: clamp(44px, 13vw, 72px); }
   .yh-gecmis__yan { margin-top: 18px; }
   .yh-surumler {
     grid-template-columns: minmax(0, 1fr);
@@ -511,7 +506,6 @@
   .yh-surum--acik .yh-surum__no { font-size: clamp(28px, 8vw, 38px); }
   .yh-surum__ad { margin-top: 2px; font-size: clamp(17px, 5.6vw, 19px); }
 
-  .yh-kanitlar__baslik { font-size: clamp(56px, 17vw, 100px); line-height: var(--yh-satir); }
   .yh-kanitlar__govde { margin-top: 14px; }
   .yh-kanitlar__izgara { margin-top: 26px; }
 }
