@@ -68,7 +68,7 @@
 .sayfa--yol { --serit: url("../ortak/desen/serit-yol.svg"); --kose: url("../ortak/desen/buyuk-su.svg"); }
 .sayfa--kim { --serit: url("../ortak/desen/serit-hakkinda.svg"); --kose: url("../ortak/desen/buyuk-agac.svg"); }
 .sayfa--arastirma { --serit: url("../ortak/desen/serit-arastirma.svg"); --kose: url("../ortak/desen/buyuk-yildiz.svg"); }
-.sayfa--katil { --serit: url("../ortak/desen/serit-katil.svg"); --kose: url("../ortak/desen/buyuk-bukagi.svg"); }
+.sayfa--katil { --serit: url("../ortak/desen/serit-katil.svg"); --kose: url("../ortak/desen/buyuk-bukagi-yalin.svg"); }
 .sayfa--baglam { --serit: url("../ortak/desen/serit-gelistirici.svg"); --kose: url("../ortak/desen/buyuk-cengel.svg"); }
 
 /* ---------- Zemin tek renk ---------- */
@@ -550,3 +550,74 @@ main section .sahne--bolunmus,
   .sayfa--ana .sahne--guven > .soz-kart { grid-row: 5; margin-top: clamp(28px, calc(var(--vh) * 5), 48px); }
   .sayfa--ana .sahne--guven > .sss { grid-row: 6; }
 }
+
+/* =====================================================================
+   4 Ara 05.17 geri bildirimi
+   ===================================================================== */
+/* Açılıştan Sorun'a geçiş: ayırıcı şerit yok; iki renk ve doku dipte sayfa zeminine erir. */
+.perde--a {
+  background:
+    linear-gradient(to bottom, transparent 62%, var(--gece) 100%),
+    var(--perde-sol-doku) 0 0 / 104px 104px repeat,
+    var(--perde-sol) !important;
+}
+@media (min-width: 761px) {
+  .perde--a::after,
+  .perde--a .perde__sag { background: linear-gradient(to bottom, var(--perde-sag) 62%, var(--gece) 100%) !important; }
+}
+
+/* Bilgi al, Katıl kadar dolu: başlık, ok ve dört konu. */
+.secenek__konular { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; grid-column: 1 / -1; }
+.secenek__konular > span {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px 5px 10px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--turkuaz-yazi) 45%, transparent);
+  font-size: 14px; line-height: 1.2; color: var(--kirik-beyaz); white-space: nowrap;
+}
+.secenek__konular > span::before {
+  content: ""; width: 11px; height: 11px; flex: none;
+  background: url("../ortak/desen/buyuk-goz.svg") center / contain no-repeat;
+}
+.secenek--bilgi:hover .secenek__konular > span { border-color: var(--turkuaz-yazi); }
+
+/* Araştırma: makale kartı alt alta (3 satırlık hizalı ızgara 5 öğeyi üst üste bindiriyordu). */
+.makaleler > .makale-kart,
+.yalin-liste--hizali > .makale-kart { display: flex !important; flex-direction: column; grid-row: auto !important; }
+
+/* Söz bir ekrana sığar: başlık ve açıklama solda, akış sağda; kartlar sıkı. */
+@media (min-width: 1001px) {
+  .sayfa--ana .sahne--guven { row-gap: 0; }
+  .sayfa--ana .sahne--guven > .sahne__baslik { grid-row: 3; }
+  .sayfa--ana .sahne--guven > .guven__govde { grid-row: 4; align-self: start; }
+  .sayfa--ana .sahne--guven > .sahne__baslik { font-size: clamp(34px, min(3.4vw, calc(var(--vh) * 6.2)), 64px); grid-column: 1 / span 7; }
+  .sayfa--ana .sahne--guven > .guven__govde { grid-column: 1 / span 7; margin-top: clamp(10px, calc(var(--vh) * 1.8), 18px); }
+  .sayfa--ana .sahne--guven > .akis { grid-row: 3 / span 2; align-self: center; margin-top: 0; }
+  .sayfa--ana .sahne--guven > .soz-kart { grid-row: 5; margin-top: clamp(16px, calc(var(--vh) * 3.2), 36px); }
+  .sayfa--ana .sahne--guven > .sss { grid-row: 6; align-self: start; margin-top: clamp(12px, calc(var(--vh) * 2.2), 24px); }
+  .sayfa--ana .soz-kart__ver, .sayfa--ana .soz-kart__verme { padding: clamp(16px, calc(var(--vh) * 2.6), 32px) clamp(20px, 2.4vw, 36px); }
+  .sayfa--ana .soz-kart ul { gap: clamp(6px, calc(var(--vh) * 1.2), 12px); }
+  .sayfa--ana .soz-kart li { font-size: clamp(15px, min(1.15vw, calc(var(--vh) * 2.3)), 19px); line-height: 1.45; }
+  .sayfa--ana .soz-kart__ad { margin-bottom: clamp(8px, calc(var(--vh) * 1.6), 16px); }
+  .sayfa--ana .soz-kart__ver::after { width: clamp(52px, min(5vw, calc(var(--vh) * 9)), 92px); }
+}
+
+/* Kesilen dev motifler gerilim yaratıyordu: her motif bölümünün içinde, bütün hâliyle ve boş alanda durur. */
+@media (min-width: 761px) {
+  .sayfa--ana main .sahne--guven {
+    background: var(--iz-yildiz) right calc(var(--kenar) + 4vw) bottom calc(var(--vh) * 8) / min(16vw, 28vh) no-repeat, var(--gece) !important;
+  }
+  .sayfa--ana main #bugun {
+    background: var(--iz-koc) right calc(var(--kenar) + 1vw) top clamp(24px, calc(var(--vh) * 5), 56px) / min(10vw, 17vh) no-repeat, var(--gece) !important;
+  }
+}
+@media (min-width: 1001px) {
+  .sahne--sorun > .buyuk-motif--goz {
+    width: min(30vw, 50vh);
+    right: calc(var(--kenar) + 4vw);
+    top: calc(var(--ust) + (var(--vh) * 100 - var(--ust) - min(30vw, 50vh)) / 2);
+    opacity: .2;
+  }
+  .acik .sahne--sorun > .buyuk-motif--goz { opacity: .26; }
+}
+/* Sayfa açılışlarındaki büyük motif de ekran kenarından kesilmez. */
+.kose-motif { right: var(--kenar); top: calc(var(--ust) + 6vh); width: min(24vw, 38vh); }
