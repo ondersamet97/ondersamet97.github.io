@@ -264,3 +264,151 @@ main > :first-child { position: relative; overflow: hidden; }
 .sayfa--ana :is(.adimlar, .guven__listeler) .yalin__ad { font-size: var(--o-h5); }
 .hafif { font-weight: 400; }
 .agir { font-weight: 700; }
+
+/* =====================================================================
+   4 Ara geri bildirimi: Türk motifleri zeminde görünür, açılışta iki renk,
+   renk yalnız vurguda, üst çizgi sade.
+   ===================================================================== */
+
+/* ---------- Zemin dokusu: her bölümde rehberin bir motifi, çini gibi tekrar eder ----------
+   Motifler SVG'nin içinde soluk (koyu %11, açık %13); yazının okunmasını bozmaz. */
+:root { --doku: url("../ortak/desen/doku-goz-k.svg"); --doku-boy: 104px; }
+.acik { --doku: url("../ortak/desen/doku-goz-a.svg"); }
+.sayfa--urunler { --doku: url("../ortak/desen/doku-koc-k.svg"); }
+.acik .sayfa--urunler { --doku: url("../ortak/desen/doku-koc-a.svg"); }
+.sayfa--yol { --doku: url("../ortak/desen/doku-su-k.svg"); }
+.acik .sayfa--yol { --doku: url("../ortak/desen/doku-su-a.svg"); }
+.sayfa--kim { --doku: url("../ortak/desen/doku-agac-k.svg"); }
+.acik .sayfa--kim { --doku: url("../ortak/desen/doku-agac-a.svg"); }
+.sayfa--arastirma { --doku: url("../ortak/desen/doku-yildiz-k.svg"); }
+.acik .sayfa--arastirma { --doku: url("../ortak/desen/doku-yildiz-a.svg"); }
+.sayfa--katil { --doku: url("../ortak/desen/doku-bukagi-k.svg"); }
+.acik .sayfa--katil { --doku: url("../ortak/desen/doku-bukagi-a.svg"); }
+.sayfa--baglam { --doku: url("../ortak/desen/doku-cengel-k.svg"); }
+.acik .sayfa--baglam { --doku: url("../ortak/desen/doku-cengel-a.svg"); }
+.sayfa--ana .sahne--sorun { --doku: url("../ortak/desen/doku-goz-k.svg"); }
+.acik .sayfa--ana .sahne--sorun { --doku: url("../ortak/desen/doku-goz-a.svg"); }
+.sayfa--ana .sahne--nasil { --doku: url("../ortak/desen/doku-su-k.svg"); }
+.acik .sayfa--ana .sahne--nasil { --doku: url("../ortak/desen/doku-su-a.svg"); }
+.sayfa--ana .sahne--guven { --doku: url("../ortak/desen/doku-yildiz-k.svg"); }
+.acik .sayfa--ana .sahne--guven { --doku: url("../ortak/desen/doku-yildiz-a.svg"); }
+.sayfa--ana #bugun { --doku: url("../ortak/desen/doku-koc-k.svg"); }
+.acik .sayfa--ana #bugun { --doku: url("../ortak/desen/doku-koc-a.svg"); }
+.sayfa--ana .sahne--kapanis { --doku: url("../ortak/desen/doku-bukagi-k.svg"); }
+.acik .sayfa--ana .sahne--kapanis { --doku: url("../ortak/desen/doku-bukagi-a.svg"); }
+main .sahne,
+main .sahne--yuzey,
+main .sahne--kapanis,
+main section[data-perde],
+main .perde--tek,
+.kim-perde,
+.ur-acilis,
+.yh-acilis,
+.sayfa--ana #bugun {
+  background: var(--doku) 0 0 / var(--doku-boy) var(--doku-boy) repeat, var(--gece) !important;
+}
+/* Bölümün içindeki iç içe sahneler zemini bir kez taşır. */
+main .sahne .sahne,
+main section .sahne--bolunmus,
+.sahne--ekran .bolum { background: transparent !important; }
+
+/* ---------- Açılış: iki renkli perde geri geldi (palet içinde) ----------
+   Sol: turkuazla derinleşmiş lacivert, üstünde göz/muska dokusu daha belirgin.
+   Sağ: yüzey rengi, örnek pencere. Açık temada sol turkuaz alan, sağ kâğıdın bir ton koyusu. */
+.perde--a {
+  --perde-sol: color-mix(in srgb, #1FC1B4 13%, #0D1B2B);
+  --perde-sol-doku: url("../ortak/desen/doku-goz-kg.svg");
+  --perde-sag: #142638;
+}
+.acik .perde--a {
+  --perde-sol: color-mix(in srgb, #1FC1B4 20%, #F5F1E8);
+  --perde-sol-doku: url("../ortak/desen/doku-goz-ag.svg");
+  --perde-sag: #EBE4D6;
+}
+.perde--a { background: var(--perde-sol-doku) 0 0 / 104px 104px repeat, var(--perde-sol) !important; }
+@media (min-width: 761px) {
+  .perde--a::after { background: var(--perde-sag) !important; }
+  .perde--a .perde__sag { background: var(--perde-sag) !important; }
+}
+@media (max-width: 760px) {
+  .perde--a .perde__sag { background: var(--perde-sag) !important; }
+}
+/* Köşe motifi iki rengin sınırında durur, sola taşan dokuyla çakışmasın diye kaldırıldı. */
+.sayfa--ana .kose-motif { display: none; }
+
+/* ---------- Boş kalan sağ taraf: bölümün büyük motifi ----------
+   Geniş ekranda yazı sola yaslı bölümlerin sağında tek büyük motif; dar ekranda gizli. */
+.buyuk-motif { display: none; }
+@media (min-width: 1001px) {
+  .sahne--sorun { position: relative; }
+  .buyuk-motif {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    right: calc(var(--kenar) + 2vw);
+    top: calc(var(--ust) + (var(--vh) * 100 - var(--ust) - min(30vw, 54vh)) / 2);
+    width: min(30vw, 54vh);
+    aspect-ratio: 1;
+    background: var(--kose) center / contain no-repeat;
+    opacity: .34;
+    pointer-events: none;
+  }
+  .acik .buyuk-motif { opacity: .4; }
+  .buyuk-motif--goz { --kose: url("../ortak/desen/buyuk-goz.svg"); }
+  .buyuk-motif--bukagi { --kose: url("../ortak/desen/buyuk-bukagi.svg"); }
+  .sahne--sorun > :not(.buyuk-motif) { position: relative; z-index: 1; }
+}
+
+/* ---------- Aynı soru iki kez: yazı kırık beyaz, renk yalnız etikette ve üst çizgide ---------- */
+.iki__soru { color: var(--kirik-beyaz) !important; }
+.cevap--yz .cevap__soz,
+.cevap__soz { color: var(--kirik-beyaz) !important; }
+.cevap__durum { color: var(--soluk); }
+.cevap__durum a { color: var(--kirik-beyaz) !important; text-decoration-color: var(--tore); }
+.cevap { background: color-mix(in srgb, var(--murekkep) 92%, transparent) !important; }
+.acik .cevap { background: color-mix(in srgb, #FFFFFF 55%, transparent) !important; }
+
+/* ---------- Söz: verir sarı, vermez kırmızı ---------- */
+.guven__listeler .yalin:first-child .yalin__ad,
+.guven__listeler .yalin:first-child .yalin__ad * { color: var(--tore-yazi) !important; }
+.guven__listeler .yalin:last-child .yalin__ad,
+.guven__listeler .yalin:last-child .yalin__ad * { color: var(--mercan) !important; }
+
+/* ---------- Bugün ve sırada: bölümün başlığı görünür ---------- */
+.sayfa--ana #bugun > .bugun__baslik {
+  margin: 0;
+  padding: clamp(36px, calc(var(--vh) * 7), 80px) var(--kenar) 0;
+  font-size: var(--baslik);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--kirik-beyaz);
+}
+.sayfa--ana #bugun > .bugun__baslik .hafif { font-weight: 400; }
+@media (min-width: 761px) {
+  .sayfa--ana #bugun { display: flex; flex-direction: column; min-height: calc(var(--vh) * 100 - var(--ust)); }
+  .sayfa--ana #bugun > .sahne--ekran { flex: 1; min-height: 0 !important; }
+}
+
+/* ---------- Üst çizgi: üçgen şerit yerine ince düz çizgi ---------- */
+.ust::after,
+.sayfa--ana .ust::after,
+.asagi .sayfa--ana .ust::after {
+  height: 1px !important;
+  background: var(--cizgi) !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  opacity: 1 !important;
+}
+.sayfa--ana #bugun .bolum--bugun > .etiket { display: none; }
+
+/* Katıl: ortadaki çağrının iki yanında simetrik bukağı (birlik) motifi. */
+@media (min-width: 1001px) {
+  .sayfa--ana .sahne--kapanis { position: relative; }
+  .sayfa--ana .sahne--kapanis > :not(.buyuk-motif) { position: relative; z-index: 1; }
+  .sahne--kapanis .buyuk-motif {
+    top: calc(var(--ust) + (var(--vh) * 100 - var(--ust) - min(15vw, 30vh)) / 2 - var(--vh) * 9);
+    width: min(15vw, 30vh);
+  }
+  .sahne--kapanis .buyuk-motif--sol { left: calc(var(--kenar) + 40px); right: auto; }
+  .sahne--kapanis .buyuk-motif--sag { right: calc(var(--kenar) + 40px); }
+}
