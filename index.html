@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="stil/secim.css?s=1">
 <link rel="stylesheet" href="stil/sakin.css?s=5">
 <link rel="stylesheet" href="stil/tanitim.css?s=1">
+<link rel="stylesheet" href="stil/marka.css?s=1">
 <script src="betik.js?s=6" defer></script>
 <script src="secim.js?s=1" defer></script>
 </head>
@@ -47,10 +48,12 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Ana menü">
       <ul>
+        <li><a href="urunler.html">Ürünler</a></li>
         <li><a href="yol.html">Yol haritası</a></li>
+        <li><a href="en/research.html" hreflang="en">Araştırma</a></li>
+        <li><a href="kim.html">Hakkında</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html">Kim geliştiriyor</a>
     <a class="ust__katil" href="#katil">Katıl</a>
     <a class="ust__dil" href="en/index.html" hreflang="en" lang="en">EN<span class="gizli"> (English)</span></a>
     <details class="ust__cekmece">
@@ -60,8 +63,8 @@
           <li><a href="#sorun">Bilgi al</a></li>
           <li><a href="urunler.html">Ürünler</a></li>
           <li><a href="yol.html">Yol haritası</a></li>
-          <li><a href="en/research.html" lang="en">Research</a></li>
-          <li><a href="kim.html">Kim geliştiriyor</a></li>
+          <li><a href="en/research.html" hreflang="en">Araştırma</a></li>
+          <li><a href="kim.html">Hakkında</a></li>
         </ul>
       </nav>
     </details>
@@ -73,6 +76,7 @@
   <!-- İlk ekran (Z): solda slogan bloğu, sağda ürün penceresi (sentetik örnek: soru sorulur, töre kaydı
        gelir); sol altta Katıl, sağ altta Bilgi al. Bir kez, satır satır girer (data-giris; yalnız CSS). -->
   <section class="perde perde--a" aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <div class="perde__ust">
       <p class="perde__durum" data-giris="0"><span class="secenek__rozet secenek__rozet--plan">Planlanıyor · Kapalı deneme 8&nbsp;Aralık’ta başlıyor</span></p>
       <h1 class="perde__baslik" id="baslik"><span data-giris="1">Denetlenebilir</span><br> <span data-giris="2">bir&nbsp;ortam.</span></h1>
@@ -117,6 +121,7 @@
     </div>
   </section>
 
+  <div class="ayirici" aria-hidden="true"></div>
   <div class="bilgi-alani">
 
     <!-- 01 · Sorun: başlık (imleç altında dalgalanır); metin solda; altında "aynı soru iki kez" sahnesi
@@ -149,7 +154,8 @@
 
     <!-- 02 · Nasıl çalışır: durum ve başlık; altında yan yana üç numaralı adım; en altta kısa not. Bu bölümdeki
          örnek kayıt 01'deki sahneye taşındı (kayıt sayfada ilk ekrandaki pencereden başka bir kez geçer). -->
-    <section class="sahne sahne--yuzey sahne--nasil" id="nasil" aria-labelledby="nasil-baslik" data-slayt="Nasıl çalışır">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section class="sahne sahne--yuzey sahne--nasil" id="nasil" aria-labelledby="nasil-baslik" data-slayt="Nasıl çalışır">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>Nasıl çalışır</p>
       <figure class="motif motif--blok motif--goz" aria-hidden="true"><span class="motif__sekil"></span></figure>
       <p class="durum-satiri"><span class="durum durum--okru">Planlanıyor</span></p>
@@ -173,7 +179,8 @@
 
     <!-- 03 · Söz: başlık; açıklama solda, akış çizimi sağda; altında iki yalın liste; en altta bölümün
          soruları, açık (soru başlık, cevap metin). -->
-    <section class="sahne sahne--guven" id="soz" aria-labelledby="soz-baslik" data-slayt="Söz">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section class="sahne sahne--guven" id="soz" aria-labelledby="soz-baslik" data-slayt="Söz">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>Söz</p>
       <h2 class="sahne__baslik" id="soz-baslik"><span class="agir">“Yüzde yüz doğru” değil,</span><br> <span class="hafif">denetlenebilir</span></h2>
       <p class="guven__govde">töre doğruluk sözü vermez. Her bilginin kaynağını gösterir; kontrol etmek size kalır.</p>
@@ -212,7 +219,8 @@
 
     <!-- 04 · Bugün ve sırada: bölünmüş sahne ekranı doldurur; bugün olan solda kalın (üstte düz kobalt çizgi),
          planlanan sağda ince (kesik okru çizgi); her yarının altında kendi soruları, açık. -->
-    <section id="bugun" aria-labelledby="bugun-baslik" data-slayt="Bugün ve sırada">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section id="bugun" aria-labelledby="bugun-baslik" data-slayt="Bugün ve sırada">
       <h2 class="gizli" id="bugun-baslik">Bugün ve sırada</h2>
       <div class="sahne sahne--bolunmus sahne--ekran">
         <div class="bolum bolum--bugun">
@@ -235,6 +243,7 @@
        solda mesajda olacak dört satır, sağda e-posta (birincil, konu ve dört satır hazır) ve LinkedIn
        (ikincil), adres ve not; en altta deneme sorusu ve paylaşma metni. Zeminde saten doku: secim.js
        akıtır, köşedeki düğme durdurur; betiksiz ve hareket azaltılınca durgun. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--kapanis kapanis--sade" id="katil" aria-labelledby="son-baslik" data-slayt="Katıl">
     <p class="etiket kapanis__etiket"><span class="etiket__no" aria-hidden="true">05</span>Katıl</p>
     <figure class="motif motif--blok motif--perde motif--bukagi" aria-hidden="true"><span class="motif__sekil"></span></figure>
@@ -250,7 +259,7 @@
 
 <footer class="alt">
   <p>töre · Kaynak kodu 0.20.0</p>
-  <p><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html">Yol haritası</a><span aria-hidden="true">·</span><a href="en/research.html" lang="en">Research</a><span aria-hidden="true">·</span><a href="kim.html">Kim geliştiriyor</a><span aria-hidden="true">·</span><a href="baglam.html">Geliştiriciler için</a></p>
+  <p><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html">Yol haritası</a><span aria-hidden="true">·</span><a href="en/research.html" lang="en">Research</a><span aria-hidden="true">·</span><a href="kim.html">Hakkında</a><span aria-hidden="true">·</span><a href="baglam.html">Geliştiriciler için</a></p>
   <p><a href="kim.html#lisans">Açık kaynak: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Kaynak kodu (GitHub)</a></p>
   <p>Bu site çerez ve izleme kullanmaz; dışarıdan hiçbir şey yüklemez.</p>
   <p>Yazı tipi: Literata (SIL Open Font License)</p>

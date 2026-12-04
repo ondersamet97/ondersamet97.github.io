@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="stil.css?s=9">
 <link rel="stylesheet" href="stil/kim.css?s=9">
 <link rel="stylesheet" href="stil/sakin.css?s=5">
+<link rel="stylesheet" href="stil/marka.css?s=1">
 <script src="betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--kim">
@@ -42,10 +43,12 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Ana menü">
       <ul>
+        <li><a href="urunler.html">Ürünler</a></li>
         <li><a href="yol.html">Yol haritası</a></li>
+        <li><a href="en/research.html" hreflang="en">Araştırma</a></li>
+        <li><a href="kim.html" aria-current="page">Hakkında</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html" aria-current="page">Kim geliştiriyor</a>
     <a class="ust__katil" href="katil.html">Katıl</a>
     <a class="ust__dil" href="en/kim.html" hreflang="en" lang="en">EN<span class="gizli"> (English)</span></a>
     <details class="ust__cekmece">
@@ -55,8 +58,8 @@
           <li><a href="index.html#sorun">Bilgi al</a></li>
           <li><a href="urunler.html">Ürünler</a></li>
           <li><a href="yol.html">Yol haritası</a></li>
-          <li><a href="en/research.html" lang="en">Research</a></li>
-          <li><a href="kim.html" aria-current="page">Kim geliştiriyor</a></li>
+          <li><a href="en/research.html" hreflang="en">Araştırma</a></li>
+          <li><a href="kim.html" aria-current="page">Hakkında</a></li>
         </ul>
       </nav>
     </details>
@@ -66,6 +69,7 @@
 <main id="icerik">
 <!-- Açılış: etiket, tek cümlelik başlık, kısa paragraf ve iki iletişim düğmesi; hepsi aynı sol çizgide. -->
   <section class="kim-perde" data-perde aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <div class="kim-perde__ic">
       <p class="kim-perde__etiket">Kim geliştiriyor</p>
       <h1 class="kim-perde__baslik" id="baslik"><span>Bağımsız ve açık</span> <span>bir girişim.</span></h1>
@@ -79,6 +83,7 @@
 
   <!-- Denetlenebilir bilgiler: üç yalın blok. Her blokta başlık ve metin bir arada; altındaki
        bağlantılar (Sayım dahil) yan yana bloklarda aynı çizgiden başlar. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne dogrula" id="dogrula" aria-labelledby="dogrula-baslik">
     <div class="dogrula__bas">
       <h2 class="dogrula__baslik" id="dogrula-baslik"><span class="agir">Denetlenebilir</span> <span class="hafif">bilgiler</span></h2>
@@ -126,7 +131,7 @@
 
 <footer class="alt">
   <p>töre · Kaynak kodu 0.20.0</p>
-  <p><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html">Yol haritası</a><span aria-hidden="true">·</span><a href="en/research.html" lang="en">Research</a><span aria-hidden="true">·</span><a href="kim.html" aria-current="page">Kim geliştiriyor</a><span aria-hidden="true">·</span><a href="baglam.html">Geliştiriciler için</a></p>
+  <p><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html">Yol haritası</a><span aria-hidden="true">·</span><a href="en/research.html" lang="en">Research</a><span aria-hidden="true">·</span><a href="kim.html" aria-current="page">Hakkında</a><span aria-hidden="true">·</span><a href="baglam.html">Geliştiriciler için</a></p>
   <p><a href="kim.html#lisans">Açık kaynak: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Kaynak kodu (GitHub)</a></p>
   <p>Bu site çerez ve izleme kullanmaz; dışarıdan hiçbir şey yüklemez.</p>
   <p>Yazı tipi: Literata (SIL Open Font License)</p>

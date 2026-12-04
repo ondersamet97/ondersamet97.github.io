@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="../stil.css?s=9">
 <link rel="stylesheet" href="../stil/yol.css?s=10">
 <link rel="stylesheet" href="../stil/sakin.css?s=5">
+<link rel="stylesheet" href="../stil/marka.css?s=1">
 <script src="../betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--yol">
@@ -41,10 +42,12 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Main menu">
       <ul>
+        <li><a href="urunler.html">Products</a></li>
         <li><a href="yol.html" aria-current="page">Roadmap</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="kim.html">About</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html">Who develops töre</a>
     <a class="ust__katil" href="katil.html">Join</a>
     <a class="ust__dil" href="../yol.html?dil=tr" hreflang="tr" lang="tr">TR<span class="gizli"> (Türkçe)</span></a>
     <details class="ust__cekmece">
@@ -55,7 +58,7 @@
           <li><a href="urunler.html">Products</a></li>
           <li><a href="yol.html" aria-current="page">Roadmap</a></li>
           <li><a href="research.html">Research</a></li>
-          <li><a href="kim.html">Who develops töre</a></li>
+          <li><a href="kim.html">About</a></li>
         </ul>
       </nav>
     </details>
@@ -65,6 +68,7 @@
 <main id="icerik">
 <!-- Açılış: başlık ve üç duraklı yol; soldan sağa bugün, şimdi, sırada. -->
   <section class="yh-acilis" data-perde aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <h1 class="yh-acilis__baslik" id="baslik">Roadmap</h1>
     <p class="yh-acilis__govde">What has been done and what comes next, each item with its status.</p>
     <ol class="yh-yol" aria-label="In short">
@@ -93,6 +97,7 @@
   </section>
 
   <!-- 01 · Şimdi ve kilometre taşları -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne yh-sirada" id="simdi" aria-labelledby="simdi-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">01</span>Now</p>
     <h2 class="yh-sirada__baslik" id="simdi-baslik">Trial preparation</h2>
@@ -132,6 +137,7 @@
 
   <!-- 02 · Hedef ve destek: solda hedef ve altında düğme, sağda destek; telefonda alt alta
        (hedef, destek, düğme). -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--yuzey yh-gelecek" id="hedef" aria-labelledby="hedef-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>Goal and support</p>
     <h2 class="yh-gelecek__baslik" id="hedef-baslik"><span class="yh-dev">Goal</span> <span class="yh-gelecek__ince">and support</span></h2>
@@ -170,6 +176,7 @@
   </section>
 
   <!-- 03 · Geçmiş sürümler -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne yh-gecmis" id="gecmis" aria-labelledby="gecmis-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>Past versions</p>
     <h2 class="yh-gecmis__baslik" id="gecmis-baslik"><span class="yh-dev">From a notebook</span> <span class="yh-gecmis__ince">to a shared&nbsp;source</span></h2>
@@ -214,6 +221,7 @@
   </section>
 
   <!-- 04 · Belgeler -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--yuzey yh-kanitlar" id="belgeler" aria-labelledby="belgeler-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Documents</p>
     <h2 class="yh-kanitlar__baslik" id="belgeler-baslik"><span class="yh-dev">See</span> <span class="yh-kanitlar__ince">for yourself</span></h2>
@@ -249,7 +257,7 @@
 
 <footer class="alt">
   <p>töre · Source code 0.20.0</p>
-  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html" aria-current="page">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
+  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html" aria-current="page">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">About</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
   <p>Typeface: Literata (SIL Open Font License)</p>

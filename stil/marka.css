@@ -1,0 +1,219 @@
+/* töre · marka katmanı (4 Aralık 2026, kesin marka kimliği: Çini).
+   Rehber: https://claude.ai/artifact/SjYU6t4i7VLMrXVePBohc7 · renkler /mnt/project-files/marka/tokenlar.css.
+   Her sayfada en son yüklenir. Eski değişken adları korunur, değerleri Çini paletine döner:
+     --gece zemin · --murekkep yüzey · --cizgi · --kirik-beyaz yazı · --soluk
+     --turkuaz ana renk (yapay zekâ sesi, desenler; açık temada yazı rengi olmaz)
+     --vurgu dikkat (koyuda güneş sarısı, açıkta Türk kırmızısı; ekranda en çok iki kez)
+     --mercan itiraz (çok nadir)
+   Bölümler arasında zemin hiç değişmez: mavi perde kalkar, bölümleri sayfanın desen şeridi ayırır. */
+
+:root {
+  --gece: #0D1B2A;
+  --murekkep: #142638;
+  --cizgi: #22384D;
+  --kirik-beyaz: #ECE6D8;
+  --soluk: #9DB0C0;
+  --turkuaz: #1FC2B4;
+  --vurgu: #E8B53E;
+  --okru: #E8B53E;
+  --mercan: #D9573F;
+  --kobalt-koyu: #0D1B2A;
+  --turkuaz-yazi: var(--turkuaz);
+  --turkuaz-alan: transparent;
+  --desen-opak: .45;
+  --kose-opak: .1;
+  --perde: var(--gece);
+  --perde-derin: var(--gece);
+  --perde-yazi: var(--kirik-beyaz);
+  --perde-soluk: var(--soluk);
+  --perde-cizgi: color-mix(in srgb, var(--kirik-beyaz) 22%, transparent);
+  --perde-okru: var(--vurgu);
+  --serit: url("../ortak/desen/serit-ana.svg");
+  --kose: url("../ortak/desen/buyuk-goz.svg");
+}
+.acik {
+  --gece: #F5F1E8;
+  --murekkep: #EBE4D6;
+  --cizgi: #D9D0BE;
+  --kirik-beyaz: #0D1B2A;
+  --soluk: #4A5868;
+  --turkuaz: #1FC2B4;
+  --vurgu: #E30A17;
+  --okru: #E30A17;
+  --mercan: #E30A17;
+  --turkuaz-yazi: var(--kirik-beyaz);
+  --turkuaz-alan: color-mix(in srgb, #1FC2B4 16%, transparent);
+  --desen-opak: .6;
+  --kose-opak: .22;
+  --perde: var(--gece);
+  --perde-derin: var(--gece);
+  --perde-yazi: var(--kirik-beyaz);
+}
+
+/* Sayfanın motifleri (rehber: her sayfa kendi işini söyler). */
+.sayfa--urunler { --serit: url("../ortak/desen/serit-urunler.svg"); --kose: url("../ortak/desen/buyuk-koc.svg"); }
+.sayfa--yol { --serit: url("../ortak/desen/serit-yol.svg"); --kose: url("../ortak/desen/buyuk-su.svg"); }
+.sayfa--kim { --serit: url("../ortak/desen/serit-hakkinda.svg"); --kose: url("../ortak/desen/buyuk-agac.svg"); }
+.sayfa--arastirma { --serit: url("../ortak/desen/serit-arastirma.svg"); --kose: url("../ortak/desen/buyuk-yildiz.svg"); }
+.sayfa--katil { --serit: url("../ortak/desen/serit-katil.svg"); --kose: url("../ortak/desen/buyuk-bukagi.svg"); }
+.sayfa--baglam { --serit: url("../ortak/desen/serit-gelistirici.svg"); --kose: url("../ortak/desen/buyuk-cengel.svg"); }
+
+/* ---------- Zemin tek renk ---------- */
+body,
+.sahne,
+.sahne--yuzey,
+.sahne--bolunmus,
+.sahne--ekran .bolum,
+.sahne--kapanis,
+.perde,
+section[data-perde] { background: var(--gece); }
+.perde--a::after { background: transparent !important; }
+.kim-perde,
+.ur-acilis,
+.yh-acilis { background: var(--gece) !important; }
+/* İlk ekrandaki büyük Katıl eskiden mavi perdenin kendisiydi: zemini, tonu ve kenar deseni kalkar. */
+.secenek--katil { background: transparent !important; }
+.secenek--katil::before,
+.secenek--katil::after { content: none !important; }
+.saten,
+.saten-dugme { display: none !important; }
+.sayfa--ana .sahne--kapanis::after { content: none !important; }
+/* Desen ya da mühür, ikisi birden değil: bölümdeki ayrı motif mühürleri kalkar. */
+.motif--blok { display: none !important; }
+
+/* ---------- Bölüm ayırıcı: sayfanın desen şeridi ---------- */
+.ayirici {
+  position: relative;
+  height: 26px;
+  margin: 0;
+  background: var(--serit) center / auto 26px repeat-x;
+  opacity: var(--desen-opak);
+  pointer-events: none;
+}
+
+/* ---------- Açılışta köşeden taşan tek büyük motif ----------
+   Çok soluk, yazının altına girmez, menüye taşmaz (bölümün içinde kırpılır). */
+main > :first-child { position: relative; overflow: hidden; }
+.kose-motif {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--ust) + 2vh);
+  right: -7vw;
+  width: min(34vw, 46vh);
+  aspect-ratio: 1;
+  background: var(--kose) center / contain no-repeat;
+  opacity: var(--kose-opak);
+  pointer-events: none;
+}
+/* Ana sayfa ve Geliştiriciler: sağ sütunda örnek pencere durur; motif slogan bloğu ile pencere
+   arasındaki boşlukta, alttan taşar. */
+.sayfa--ana .kose-motif {
+  top: auto;
+  right: calc(29.9% + 2vw);
+  bottom: -18vh;
+  width: min(26vw, 52vh);
+}
+@media (max-width: 760px) {
+  .kose-motif { display: none; }
+}
+
+/* ---------- Üst şerit: tek satır, tam kelime ----------
+   Ürünler · Yol haritası · Araştırma · Hakkında · Katıl. Altında dikkat renginde ince üçgen kenar
+   suyu; sayfa desenleri oraya girmez. Sığmazsa (betik .ust--dar) ya da dar ekranda menü çekmeceye geçer. */
+.ust { grid-template-columns: auto minmax(0, 1fr); }
+.ust__sag { gap: 2px; padding-left: 16px; }
+.ust__sag > .ust__menu { flex: 0 1 auto; margin-left: auto; }
+.ust__menu ul { gap: 0 clamp(2px, .6vw, 10px); flex-wrap: wrap; }
+.ust__menu a { font-weight: 500; letter-spacing: 0; padding: 0 9px; }
+.ust::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7px;
+  background: var(--vurgu);
+  -webkit-mask: url("../ortak/desen/kenar-suyu.svg") 0 0 / 21px 7px repeat-x;
+  mask: url("../ortak/desen/kenar-suyu.svg") 0 0 / 21px 7px repeat-x;
+  opacity: .85;
+  pointer-events: none;
+}
+@media (min-width: 1001px) {
+  .ust__menu { display: block; }
+  .ust__cekmece { display: none; }
+}
+@media (max-width: 1000px) {
+  .ust__menu { display: none; }
+  .ust__cekmece { display: block; }
+}
+.ust--dar .ust__menu { display: none; }
+.ust--dar .ust__cekmece { display: block; }
+
+/* Katıl her ekranda görünür: dikkat renginde çerçeveli hap. */
+.sayfa--ana .ust__katil,
+.ust__katil,
+.kaydirildi .ust__katil,
+.asagi .ust__katil {
+  visibility: visible;
+  opacity: 1;
+  margin-left: 6px;
+  background: transparent;
+  color: var(--vurgu);
+  box-shadow: inset 0 0 0 1.5px var(--vurgu);
+}
+.ust__katil:hover,
+.kaydirildi .ust__katil:hover,
+.asagi .ust__katil:hover {
+  background: color-mix(in srgb, var(--vurgu) 12%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--vurgu);
+}
+
+/* ---------- Turkuaz: yapay zekânın sesi ----------
+   Açık temada turkuaz yazı olmaz (2:1): yazı lacivert kalır, turkuaz kenar ve alan olur. */
+.pencere__arac,
+.replik__cumle,
+.cevap__kim,
+.cevap--yz .cevap__soz { color: var(--turkuaz-yazi); }
+.cevap--yz { background: color-mix(in srgb, var(--murekkep) 100%, transparent); }
+.acik .cevap--yz { background: var(--turkuaz-alan); }
+.acik .cevap--tore .cevap__kim { color: var(--vurgu); }
+
+/* Eski açılış ve bölüm motifleri kalkar: açılışta yalnız köşedeki tek büyük motif var. */
+.sayfa--katil .perde--tek::after,
+.kim-perde::after,
+.sayfa--ana .sahne--sorun::after,
+.ur-acilis::after,
+.yh-acilis::after { content: none !important; }
+
+/* Birincil düğme dikkat renginde (sayfa başına bir asıl çağrı). */
+.iletisim .dugme:not(.dugme--ikincil),
+:is(.zemin-perde, .sahne--kapanis, .perde--tek) .iletisim .dugme:not(.dugme--ikincil) {
+  background: var(--vurgu);
+  color: var(--gece);
+}
+.iletisim .dugme:not(.dugme--ikincil):hover,
+:is(.zemin-perde, .sahne--kapanis, .perde--tek) .iletisim .dugme:not(.dugme--ikincil):hover {
+  background: color-mix(in srgb, var(--vurgu) 86%, var(--kirik-beyaz));
+}
+.acik .iletisim .dugme:not(.dugme--ikincil) { color: #F5F1E8; }
+
+/* Üçgen kenar suyu eski ilerleme çizgisinin yerini alır (aynı sözde öğe). */
+.sayfa--ana .ust::after,
+.asagi .sayfa--ana .ust::after {
+  height: 7px;
+  transform: none !important;
+  animation: none !important;
+  opacity: .85 !important;
+}
+
+/* Dikkat rengi ekranda en çok iki kez: devam bağlantıları ve liste çizgileri yazı renginde kalır. */
+.ileri { color: var(--kirik-beyaz); }
+.ileri .ok { color: var(--soluk); }
+.ileri:hover .ok { color: var(--kirik-beyaz); }
+.guven__listeler .yalin:first-child ul > li::before { color: var(--soluk); }
+.sahne--ekran .bolum--bugun > .durum-satiri { border-top-color: color-mix(in srgb, var(--kirik-beyaz) 40%, transparent); }
+.sahne--ekran .bolum--deneme > .durum-satiri { border-top-color: color-mix(in srgb, var(--kirik-beyaz) 30%, transparent); }
+.perde--a .perde__sag,
+.perde--a .secenek--bilgi { background: transparent !important; }
+.alt a { color: var(--soluk); text-decoration-color: color-mix(in srgb, var(--soluk) 50%, transparent); }
+.alt a:hover { color: var(--kirik-beyaz); }

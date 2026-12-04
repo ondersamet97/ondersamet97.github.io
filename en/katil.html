@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="../stil.css?s=9">
 <link rel="stylesheet" href="../stil/katil.css?s=10">
 <link rel="stylesheet" href="../stil/sakin.css?s=5">
+<link rel="stylesheet" href="../stil/marka.css?s=1">
 <script src="../betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--katil">
@@ -41,10 +42,12 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Main menu">
       <ul>
+        <li><a href="urunler.html">Products</a></li>
         <li><a href="yol.html">Roadmap</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="kim.html">About</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html">Who develops töre</a>
     <a class="ust__katil" href="katil.html" aria-current="page">Join</a>
     <a class="ust__dil" href="../katil.html?dil=tr" hreflang="tr" lang="tr">TR<span class="gizli"> (Türkçe)</span></a>
     <details class="ust__cekmece">
@@ -55,7 +58,7 @@
           <li><a href="urunler.html">Products</a></li>
           <li><a href="yol.html">Roadmap</a></li>
           <li><a href="research.html">Research</a></li>
-          <li><a href="kim.html">Who develops töre</a></li>
+          <li><a href="kim.html">About</a></li>
         </ul>
       </nav>
     </details>
@@ -65,6 +68,7 @@
 <main id="icerik">
 <!-- İlk ekran: durum, başlık, giriş. Nedenler hemen arkasından gelir; ayrı dizin yok. -->
   <section class="perde perde--tek" data-perde aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <p class="katil__durum"><span class="katil__rozet katil__rozet--hedef">Planned · The closed trial starts on 8&nbsp;December</span></p>
     <h1 class="katil__baslik" id="baslik"><span class="hafif">Join</span> <span class="dev" data-sigdir>töre</span></h1>
     <div class="katil__giris">
@@ -76,6 +80,7 @@
   </section>
 
   <!-- Nedenler: tek sahnede üç yalın blok; rakamlar sahne başlığı boyunda. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--yuzey sahne--neden" id="neden" aria-labelledby="neden-baslik">
     <h2 class="gizli" id="neden-baslik">Three reasons to join</h2>
     <ol class="yalin-liste yalin-liste--uc">
@@ -113,6 +118,7 @@
 
   <!-- Nasıl katılınır: sayfanın ana eylemi ve tek iletişim bloğu. Solda ne yazılacağı; sağda
        e-posta (birincil) ve LinkedIn (ikincil) düğmeleri, altında adres. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--yol" id="nasil-katilinir" aria-labelledby="nk-baslik">
     <h2 class="yol2__baslik" id="nk-baslik">How to join</h2>
     <p class="yol2__durum">By email</p>
@@ -129,6 +135,7 @@
   </section>
 
   <!-- Sorular: başlık solda, sorular altında. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--yuzey sahne--sorular" id="sorular" aria-labelledby="sorular-baslik">
     <h2 class="sorular__baslik" id="sorular-baslik"><span class="agir">Questions</span></h2>
     <div class="sss">
@@ -177,6 +184,7 @@
 
   <!-- Bugün yapabilecekleriniz: iki yalın blok. Paylaşma metni örnek kayıt gibi kutusuz;
        takip çağrısı düğme değil, bağlantı (düğmeler yalnız Nasıl katılınır'da). -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--bugun2" id="bugun" aria-labelledby="bugun-baslik">
     <div class="bugun2__bas">
       <h2 id="bugun-baslik"><span class="agir">What you can do</span> <span class="hafif">today</span></h2>
@@ -209,6 +217,7 @@
   </section>
 
   <!-- Öteki yollar: altta, küçük; iki yalın blok. Düğme yok: kısa metin ve belge bağlantıları. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="oteki" id="oteki" aria-labelledby="oteki-baslik">
     <h2 id="oteki-baslik">Other ways</h2>
     <div class="yalin-liste yalin-liste--iki yalin-liste--hizali">
@@ -240,7 +249,7 @@
 
 <footer class="alt">
   <p>töre · Source code 0.20.0</p>
-  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
+  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">About</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
   <p>Typeface: Literata (SIL Open Font License)</p>
