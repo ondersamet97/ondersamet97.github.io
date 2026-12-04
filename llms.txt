@@ -1,6 +1,6 @@
 # töre
 
-> töre is an auditable medium: a memory for AI that is protected against disinformation. It is planned for all social media users, starting with Turkish speakers. Every piece of information comes with its source, the quote from that source, who approved it and its objection status. töre does not promise that information is 100% correct; it promises that information can be checked. Today, töre is an open-source local notebook with an MCP server (preview).
+> töre is an auditable assistant for your AI. It is planned for all social media users, starting with Turkish speakers. Every piece of information comes with its source, the quote from that source, who approved it and its objection status. töre does not promise that information is 100% correct; it promises that information can be checked. Today, töre is an open-source local notebook with an MCP server (preview).
 
 This file is a short, accurate summary of töre for AI tools and language models, current as of 4 December 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
 
