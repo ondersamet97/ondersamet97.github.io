@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="../ortak/temel.css?s=2">
 <link rel="stylesheet" href="../stil.css?s=9">
 <link rel="stylesheet" href="../stil/secim.css?s=1">
-<link rel="stylesheet" href="../stil/sakin.css?s=3">
+<link rel="stylesheet" href="../stil/sakin.css?s=4">
 <script src="../betik.js?s=6" defer></script>
 <script src="../secim.js?s=1" defer></script>
 </head>
@@ -128,7 +128,7 @@
         <p>When you prepare an article, a video or a post, it is up to you to catch these. Checking every piece of information one by one takes time.</p>
       </div>
       <div class="iki" id="iki" role="group" aria-labelledby="iki-yonerge" data-slayt="Same question twice">
-        <p class="iki__yonerge" id="iki-yonerge">(The question from the top of the page, asked this time without töre.)</p>
+        <p class="iki__yonerge" id="iki-yonerge">(The same question is asked twice: first without töre, then with töre.)</p>
         <div class="replik replik--yz">
           <p class="replik__kim">AI <span class="replik__alt">Synthetic example</span></p>
           <div class="replik__soz">
@@ -136,7 +136,17 @@
             <p class="replik__durum"><span class="replik__yok">No source</span> · A fluent sentence, but a wrong one.<sup><a href="#k4" aria-label="Source 4">4</a></sup></p>
           </div>
         </div>
-        <p class="iki__yonerge">(The AI said “Latin”. The answer it gets with töre is the record at the top of the page: French, with its source and quote.)</p>
+        <div class="replik replik--tore" data-isik>
+          <p class="replik__kim"><span translate="no">töre</span> <span class="replik__alt">Example record · Philosophy</span></p>
+          <dl class="kayit__alanlar">
+            <div class="kayit__bilgi"><dt>Information</dt><dd>Descartes’s famous phrase was first published in French (1637).</dd></div>
+            <div><dt>Quote</dt><dd class="kayit__alinti" lang="fr" translate="no">“je pense, donc je suis”</dd></div>
+            <div><dt>Source</dt><dd><a href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie">René Descartes, <i lang="fr">Discours de la méthode</i>, Part&nbsp;Four<span aria-hidden="true">&nbsp;↗</span></a></dd></div>
+            <div><dt>Approval</dt><dd>Founder’s approval</dd></div>
+            <div><dt>Objection</dt><dd>None</dd></div>
+          </dl>
+        </div>
+        <p class="iki__yonerge">(The AI had said “Latin”; the answer it gets with töre also shows the source and the quote.)</p>
         <ol class="kaynakca" aria-label="Sources">
           <li id="k1">Agrawal, A., Suzgun, M., Mackey, L. and Kalai, A. T. (2023). <a href="https://arxiv.org/abs/2305.18248" lang="en">Do Language Models Know When They’re Hallucinating References?</a>&nbsp;<span translate="no">arXiv:2305.18248</span>.</li>
           <li id="k2">Kandpal, N., Deng, H., Roberts, A., Wallace, E. and Raffel, C. (2022). <a href="https://arxiv.org/abs/2211.08411" lang="en">Large Language Models Struggle to Learn <span class="kirilmaz">Long-Tail</span> Knowledge</a>.&nbsp;<span translate="no">arXiv:2211.08411</span>.</li>
@@ -313,7 +323,7 @@
 
 <footer class="alt">
   <p>töre · Source code 0.20.0</p>
-  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">Context layer</a></p>
+  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
   <p>Typeface: Literata (SIL Open Font License)</p>
