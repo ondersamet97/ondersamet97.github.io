@@ -1,63 +1,9 @@
 /* töre · sakin katman (4 Aralık 2026, tasarım eleştirisi: /mnt/project-files/stres-test/elestiri.md).
-   Her sayfada en son yüklenir. İlke: göz yormayan, dikkat çeken ama çalmayan, gözün sürekliliği.
-
-   1. Vurgu (güneş sarısı) yalnız üç işte: birincil düğme, yol haritasındaki "Şimdi", odak halkası.
-      Bağlantılar yazının kendi renginde kalır; yalnız alt çizgisi vurgu tonundadır.
-      Numaralar, noktalar, dipnotlar ve kart kenarları soluk ya da ana renkte.
+   Her sayfada en son yüklenir. Kurucunun eski/yeni karşılaştırmasında seçtiği dört değişiklik:
    2. Üst şeritteki Katıl kaydırınca dolmaz: çerçeveli kalır. Dolu sarı yalnız asıl çağrıda.
-   3. Dev boy yalnız açılışta: kapanıştaki "töre'ye katılın" sahne başlığı boyunda.
-   4. Kaynakça ve makale gövdesi okunur satır uzunluğunda; hiçbir yazı 13 px'ten küçük değil.
-   5. Desenler metinden geri planda. */
-
-/* ---------- 1 · Vurgu disiplini ---------- */
-a {
-  color: inherit;
-  text-decoration-color: color-mix(in srgb, var(--vurgu) 75%, transparent);
-}
-a:hover { text-decoration-color: var(--vurgu); }
-.alt a { color: var(--soluk); }
-.alt a:hover { color: var(--kirik-beyaz); }
-
-.etiket__no,
-.adimlar__no { color: var(--kirik-beyaz); }
-.neden__no { color: var(--soluk); }
-:is(.sorun__govde, .iki) sup a { color: var(--soluk); }
-
-.durum { box-shadow: inset 0 0 0 1px var(--cizgi); }
-.durum::before { background: var(--kirik-beyaz); }
-.durum--okru { box-shadow: inset 0 0 0 1px var(--cizgi); }
-.durum--okru::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--soluk); }
-
-.ornek-kayit__etiket::before,
-.kayit__etiket::before,
-.kim-perde__etiket::before,
-.neden__durum { background: var(--soluk); }
-.ornek-kayit__kaynak,
-.kayit__alanlar a,
-.sayfa--baglam .baglam-kaydi__alan a,
-.soru a,
-.atif a { color: inherit; }
-
-.replik--tore { border-top-color: var(--cizgi); }
-.replik--tore .replik__kim { color: var(--kirik-beyaz); }
-.sahne--ekran .bolum > .durum-satiri { border-top-color: var(--cizgi); }
-.sahne--ekran .bolum--deneme > .durum-satiri { border-top-color: var(--cizgi); }
-
-.devam .ok { color: var(--soluk); }
-.devam a:hover .ok { color: var(--vurgu); }
-.motif__sekil { background-color: color-mix(in srgb, var(--kirik-beyaz) 38%, transparent); }
-
-.yol2__durum,
-.yh-sirada__baslik { color: var(--kirik-beyaz); }
-.yh-surum--acik { border-top-color: var(--cizgi); }
-.yh-surum--acik::before { background: var(--soluk); }
-.yh-surum--acik .yh-surum__no { color: var(--kirik-beyaz); }
-@media (max-width: 760px) {
-  .yh-surum--acik { border-left-color: var(--cizgi); }
-}
-
-.bulgu__sayi { color: var(--kirik-beyaz); }
-.atif { border-left-color: var(--cizgi); }
+   3. Dev boy yalnız açılışta: kapanıştaki "töre'ye katılın" bölüm başlığından bir basamak büyük.
+   7. Kaynakça ve makale gövdesi okunur satır uzunluğunda; kayıt alan adları 13 px'ten küçük değil.
+   8. Geniş ekranda ana sayfa slaytlara oturur. */
 
 /* ---------- 2 · Üst şeritteki Katıl: çerçeveli kalır ---------- */
 .kaydirildi .ust__katil,
@@ -71,52 +17,22 @@ a:hover { text-decoration-color: var(--vurgu); }
 
 /* ---------- 3 · Dev boy yalnız açılışta ---------- */
 .kapanis__baslik {
-  font-size: var(--sahne-baslik);
+  font-size: clamp(36px, 4.4vw, 76px);
   font-weight: 700;
   line-height: 1.08;
 }
 .kapanis__govde { font-size: var(--govde); line-height: 1.5; }
 
-/* ---------- 4 · Satır uzunluğu ve en küçük yazı ---------- */
+/* ---------- 7 · Satır uzunluğu ve en küçük yazı ---------- */
 .kaynakca { max-width: 72ch; }
 .makale__sinir { max-width: 40em; }
 .sayfa--baglam .baglam-kaydi__alan dt,
 .kayit__alanlar dt { font-size: 13.5px; }
 
-/* ---------- 5 · Desenler geri planda ---------- */
-@media (min-width: 1181px) {
-  .sayfa--ana .sahne--sorun::after {
-    background-color: color-mix(in srgb, var(--kirik-beyaz) 2.5%, transparent);
-  }
-}
-
-/* Ürünler açılışı: sayfa adı bir etiket, fikir değil; dev boy yarıya iner, alt metin öne çıkar. */
-.ur-acilis__baslik { font-size: clamp(56px, min(8vw, calc(var(--vh) * 15)), 150px); }
-@media (max-width: 760px) {
-  .ur-acilis__baslik,
-  .ur-acilis__baslik:lang(en) { font-size: clamp(48px, 14vw, 72px); }
-}
-
-/* Açık temada mavi perde: koyu kobalt yerine kobaltın çok açık tonu, yazı koyu.
-   Kırık beyazdan perdeye geçişte sert ışık sıçraması olmaz; perde yine ayrı bir yüzey olarak okunur. */
-.acik {
-  --perde: color-mix(in srgb, var(--kobalt-koyu) 11%, var(--gece));
-  --perde-derin: color-mix(in srgb, var(--kobalt-koyu) 17%, var(--gece));
-  --perde-yazi: var(--kirik-beyaz);
-}
-
-/* Geniş ekranda ana sayfa slaytlara oturur: tekerlekle kaydırma bir slaytın başına yakın bırakılırsa
-   oraya yaslanır (proximity: zorlamaz, uzun okumada serbest kalır). Göz yarım başlığa düşmez. */
+/* ---------- 8 · Slaytlara oturma ----------
+   Tekerlekle kaydırma bir slaytın başına yakın bırakılırsa oraya yaslanır (proximity: zorlamaz,
+   uzun okumada serbest kalır). Göz yarım başlığa düşmez. */
 @media (min-width: 1181px) {
   html:has(.sayfa--ana) { scroll-snap-type: y proximity; }
   .sayfa--ana :is(.perde--a, [data-slayt]) { scroll-snap-align: start; }
 }
-
-/* Ürünler: açılıştaki yol çizgisi ve künye noktaları soluk. */
-.ur-durak { border-top-color: var(--cizgi); }
-.ur-durak::before { background: var(--soluk); }
-.ur-kunye dt::before { background: var(--soluk); }
-@media (max-width: 760px) { .ur-durak { border-left-color: var(--cizgi); } }
-
-/* Kapanış başlığı: dev değil ama sahnenin başlığı; bölüm başlığından bir basamak büyük. */
-.kapanis__baslik { font-size: clamp(36px, 4.4vw, 76px); }
