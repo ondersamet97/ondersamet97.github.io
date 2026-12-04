@@ -1,0 +1,98 @@
+/* töre · ana sayfa tanıtım katmanı (4 Aralık 2026, Önder'in 11 ekran eleştirisi).
+   Yalnız index.html ve en/index.html yükler, sakin.css'ten sonra. Ana sayfa kısa bir tanıtım:
+   ayrıntı alt sayfalarda. Sarı dikkat noktalarında (töre'nin cevabı, söz verdikleri, akıştaki töre,
+   katılma düğmesi); turkuaz yapay zekânın kendi sesi. */
+
+/* ---------- 2 · Pencere başlığı tek satır ---------- */
+.pencere__ad { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- 10 · Aynı soru iki kez: iki kısa kart ---------- */
+.iki--kisa { display: grid; gap: clamp(16px, calc(var(--vh) * 2.6), 28px); }
+.iki__soru {
+  max-width: 40em;
+  font-size: var(--govde-b);
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--soluk);
+}
+.iki__kartlar { display: grid; gap: var(--aralik); }
+@media (min-width: 761px) { .iki__kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cevap {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: clamp(18px, 2vw, 28px);
+  border-top: 3px solid var(--turkuaz);
+  border-radius: 0 0 6px 6px;
+  background: var(--murekkep);
+}
+.cevap--tore { border-top-color: var(--vurgu); }
+.cevap__kim { font-size: var(--kucuk); font-weight: 700; color: var(--turkuaz); }
+.cevap--tore .cevap__kim { color: var(--vurgu); }
+.cevap__soz { font-size: clamp(20px, 1.7vw, 27px); line-height: 1.35; text-wrap: balance; }
+.cevap--yz .cevap__soz { color: var(--turkuaz); }
+.cevap__durum { font-size: var(--kucuk); line-height: 1.45; color: var(--soluk); }
+.cevap__durum a { color: var(--vurgu); text-underline-offset: .2em; }
+.sorun__govde sup a { color: var(--soluk); }
+
+/* ---------- 9 · "Her bilgi kaynağıyla gelir" notu ekranın ortasında kırılmaz ---------- */
+.sayfa--ana .sahne--nasil > .nasil__govde {
+  grid-column: 1 / -1;
+  max-width: 52em;
+  text-wrap: balance;
+}
+@media (min-width: 761px) {
+  .sayfa--ana .sahne--nasil > .nasil__govde { margin-top: clamp(28px, calc(var(--vh) * 5), 48px); }
+}
+
+/* ---------- 8 · Sarı dikkat noktalarında (Söz) ---------- */
+.akis__dugum--tore {
+  border-color: var(--vurgu);
+  background: var(--vurgu);
+  color: var(--gece);
+}
+.guven__listeler .yalin:first-child .yalin__ad .agir { color: var(--vurgu); }
+.guven__listeler .yalin:first-child ul > li::before { color: var(--vurgu); }
+
+/* ---------- 7 · Sorular ana sayfadan çıktı; yerinde tek bağlantı ---------- */
+.sss { grid-column: 1 / -1; justify-self: start; margin-top: clamp(28px, calc(var(--vh) * 5), 48px); }
+@media (min-width: 761px) and (max-width: 1180px) { .sayfa--ana .sahne--guven > .sss { grid-row: 5; } }
+/* Geniş ekran: Söz tek slayt (Sorular slaytı yok); bağlantı listelerin altında, slaytın içinde. */
+@media (min-width: 1181px) {
+  .sayfa--ana .sahne--guven { grid-template-rows: minmax(var(--slayt-bosluk), 1fr) auto auto auto auto auto minmax(var(--slayt-bosluk), 1fr); }
+  .sayfa--ana .sahne--guven::before { grid-row: 1 / -1; }
+  .sayfa--ana .sahne--guven > .sss { grid-row: 6; }
+}
+
+/* ---------- 6 · Bugün ve sırada: kısa kartlar ---------- */
+.sahne--ekran .bolum__govde { max-width: 30em; }
+
+/* ---------- 4 · 5 · Kapanış: zemin değişmez, az yazı ----------
+   Perde renkleri bu bölümde sayfanın kendi renklerine döner: mavi blok yok, saten yok. Kenarlarda
+   soluk bukağı kilim şeridi kalır. Birincil düğme sarı. */
+.sayfa--ana .sahne--kapanis.kapanis--sade {
+  --perde: var(--gece);
+  --perde-derin: var(--gece);
+  --perde-yazi: var(--kirik-beyaz);
+  --perde-soluk: var(--soluk);
+  --perde-cizgi: var(--cizgi);
+  background: var(--gece);
+  border-top: 1px solid var(--ince-cizgi, var(--cizgi));
+  grid-template-rows: minmax(var(--slayt-bosluk, 48px), 1fr) repeat(6, auto) minmax(var(--slayt-bosluk, 48px), 1fr);
+  padding-block: 0;
+}
+.kapanis--sade > .motif { grid-row: 2; }
+.kapanis--sade > .kapanis__etiket { grid-row: 3; }
+.kapanis--sade > .kapanis__baslik { grid-row: 4; }
+.kapanis--sade > .kapanis__govde { grid-row: 5; max-width: 30em; }
+.kapanis--sade > .kapanis__eylem {
+  grid-row: 6;
+  justify-content: center;
+  margin-top: clamp(24px, calc(var(--vh) * 4), 40px);
+}
+.kapanis--sade > .kapanis__ileri { grid-row: 7; margin-top: clamp(18px, calc(var(--vh) * 3), 28px); }
+.kapanis--sade .iletisim .dugme:not(.dugme--ikincil) { background: var(--vurgu); color: var(--gece); }
+.kapanis--sade .iletisim .dugme:not(.dugme--ikincil):hover { background: color-mix(in srgb, var(--vurgu) 88%, var(--kirik-beyaz)); }
+@media (min-width: 1181px) {
+  .sayfa--ana .sahne--kapanis.kapanis--sade::before { grid-row: 1 / -1; }
+}
