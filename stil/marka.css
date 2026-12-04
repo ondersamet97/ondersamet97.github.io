@@ -674,3 +674,35 @@ main section .sahne--bolunmus,
   .iki--terazi .cevap--tore .cevap__soz { font-size: clamp(44px, 2.4vw, 58px); }
   .iki--terazi .cevap__kim, .iki--terazi .cevap__durum { font-size: 18px !important; }
 }
+
+/* ---------- Tur 6 · Açılış ----------
+   Doku yalnız sol sütunda ve "space" ile döşenir: yalnız bütün desenler, kenarda yarım kalan
+   (üçgen gibi görünen) parça yok. */
+.perde--a {
+  background: linear-gradient(to bottom, transparent 62%, var(--gece) 100%), var(--perde-sol) !important;
+}
+.perde--a::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 1 / -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, transparent 62%, var(--gece) 100%),
+    var(--perde-sol-doku) 0 0 / 104px 104px space;
+}
+/* Katıl sarı (birincil), Bilgi al turkuaz. Açık temada okunur tonlar. */
+.perde--a .secenek--katil .secenek__ad { color: var(--tore-yazi); }
+.perde--a .secenek--katil .secenek__ok { background: var(--tore); color: #0D1B2A; box-shadow: none; }
+.perde--a .secenek--katil:hover .secenek__ok { background: color-mix(in srgb, var(--tore) 85%, #FFFFFF); color: #0D1B2A; }
+.perde--a .secenek--bilgi .secenek__ad { color: var(--turkuaz-yazi); }
+.perde--a .secenek--bilgi .secenek__ok { color: var(--turkuaz-yazi); }
+.perde--a .secenek--bilgi .secenek__konular > span { color: var(--turkuaz-yazi); }
+/* Söz: sık sorulan sorular bağlantısı kartlardan biraz uzak */
+@media (min-width: 1001px) {
+  .sayfa--ana .sahne--guven > .sss { margin-top: clamp(28px, calc(var(--vh) * 6.5), 88px) !important; }
+}
+
+/* Tur 6 · Şeritler ekran kenarında yarım motifle bitmez: "space" yalnız bütün motif döşer,
+   artan boşluğu motiflerin arasına eşit dağıtır. */
+.ayirici { background: var(--serit) 0 50% / auto 26px space no-repeat !important; }
+.sayfa--ana .adimlar .yalin { background: var(--akis-su) 0 0 / auto 14px space no-repeat !important; }
