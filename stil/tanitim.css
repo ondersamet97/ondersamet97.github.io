@@ -49,7 +49,7 @@
 .akis__dugum--tore {
   border-color: var(--tore);
   background: var(--tore);
-  color: #0D1B2A;
+  color: #0E1D38;
 }
 .guven__listeler .yalin:first-child .yalin__ad .agir { color: var(--tore-yazi); }
 .guven__listeler .yalin:first-child ul > li::before { color: var(--vurgu); }
