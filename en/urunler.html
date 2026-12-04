@@ -24,11 +24,12 @@
 <meta property="og:image:alt" content="töre: an auditable medium.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
-<script src="../tema.js?s=1"></script>
+<script src="../tema.js?s=2"></script>
 <link rel="stylesheet" href="../ortak/temel.css?s=2">
 <link rel="stylesheet" href="../stil.css?s=9">
 <link rel="stylesheet" href="../stil/urunler.css?s=9">
-<link rel="stylesheet" href="../stil/sakin.css?s=4">
+<link rel="stylesheet" href="../stil/sakin.css?s=5">
+<link rel="stylesheet" href="../stil/marka.css?s=9">
 <script src="../betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--urunler">
@@ -41,10 +42,12 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Main menu">
       <ul>
+        <li><a href="urunler.html" aria-current="page">Products</a></li>
         <li><a href="yol.html">Roadmap</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="kim.html">About</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html">Who develops töre</a>
     <a class="ust__katil" href="katil.html">Join</a>
     <a class="ust__dil" href="../urunler.html?dil=tr" hreflang="tr" lang="tr">TR<span class="gizli"> (Türkçe)</span></a>
     <details class="ust__cekmece">
@@ -55,7 +58,7 @@
           <li><a href="urunler.html" aria-current="page">Products</a></li>
           <li><a href="yol.html">Roadmap</a></li>
           <li><a href="research.html">Research</a></li>
-          <li><a href="kim.html">Who develops töre</a></li>
+          <li><a href="kim.html">About</a></li>
         </ul>
       </nav>
     </details>
@@ -65,6 +68,7 @@
 <main id="icerik">
 <!-- Açılış: Yol haritası açılışının kalıbı. Dev ad, kısa cümle, altta iki duraklı çizgi; iki ürün de bugün var. -->
   <section class="ur-acilis" data-perde aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <h1 class="ur-acilis__baslik" id="baslik">Products</h1>
     <p class="ur-acilis__govde">Two things are available today: töre&nbsp;MCP, which connects your AI app to töre, and töre’s open record format.</p>
     <ol class="ur-yol" aria-label="In short">
@@ -85,6 +89,7 @@
     </ol>
   </section>
 
+  <div class="ayirici" aria-hidden="true"></div>
   <div class="bilgi-alani">
 
   <!-- 01 · töre MCP: ana sayfanın bölüm kalıbı. Etiket, durum, başlık; altında metin solda (üçte iki), yapay zekânın aldığı kayıt sağda (üçte bir); altlarında künye satırı, en altta eylem. -->
@@ -94,7 +99,7 @@
     <h2 class="sahne__baslik" id="mcp-baslik"><span class="agir">töre MCP</span> <span class="hafif">preview</span></h2>
     <div class="ur-sahne__metin">
       <p>The AI tool you connect reads the topics you have opened to it in your own töre notebook. It cannot change the notebook; its proposals wait for you in a separate inbox.</p>
-      <p>When it proposes a decision or an objection, it must show a quote and a source. If it does not, the proposal is rejected.</p>
+      <p>When it proposes a decision or a dispute, it must show a quote and a source. If it does not, the proposal is rejected.</p>
       <p class="not">If the source is a record in the same topic, töre shows whether the quote appears there word for word. Otherwise, it says “not checked”.</p>
     </div>
     <figure class="ornek-kayit ornek-kayit--sahne" aria-labelledby="mcp-ornek">
@@ -127,6 +132,7 @@
   </section>
 
   <!-- 02 · Kayıt biçimi: aynı kalıp; sağda aynı kaydın alanları. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--yuzey ur-sahne" id="kayit-bicimi" aria-labelledby="kb-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>Format</p>
     <p class="durum-satiri"><span class="durum">Available today</span></p>
@@ -152,7 +158,7 @@
       </div>
       <div class="ur-kunye__plan">
         <dt>Planned</dt>
-        <dd>A new version for information records (information, source, quote, link, approval, objection).</dd>
+        <dd>A new version for information records (information, source, quote, link, approval, dispute).</dd>
       </div>
     </dl>
     <div class="ur-sahne__eylem">
@@ -175,10 +181,10 @@
 
 <footer class="alt">
   <p>töre · Source code 0.20.0</p>
-  <p><a href="urunler.html" aria-current="page">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
+  <p><a href="urunler.html" aria-current="page">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">About</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
-  <p>Typeface: Literata (SIL Open Font License)</p>
+
 </footer>
 
 </body>

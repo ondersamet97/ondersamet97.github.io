@@ -16,12 +16,12 @@
 /* ---------- 1. Büyük başlıklar: ağırlık ve aralık değişkenden ---------- */
 
 .sayfa--katil {
-  --dev-agirlik: 750;
+  --dev-agirlik: 700;
   --dev-aralik: -.005em;
 }
 .katil__baslik .dev,
 .bugun2__bas .agir {
-  font-weight: var(--dev-agirlik, 750);
+  font-weight: var(--dev-agirlik, 700);
   letter-spacing: var(--dev-aralik, -.015em);
 }
 
@@ -74,7 +74,7 @@
 /* Rakam ve durum satırı burada tam tanımlı: stil.css'teki eski neden kuralları silinse de değişmez. */
 .neden__no {
   font-size: var(--sahne-baslik);
-  font-weight: var(--dev-agirlik, 750);
+  font-weight: var(--dev-agirlik, 700);
   font-variant-numeric: lining-nums;
   line-height: .78;
   letter-spacing: -.04em;
@@ -119,7 +119,7 @@
 /* Rakamla başlık arasında gerçek bir boşluk var (metin olarak okununca bitişmesin); burada açılır. */
 .bugun__no {
   margin-right: .15em;
-  font-weight: 200;
+  font-weight: 400;
 }
 
 /* Paylaşma metni: kutusuz örnek; noktalı küçük etiket, altında metin ve kopyala düğmesi. */

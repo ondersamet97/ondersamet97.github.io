@@ -25,11 +25,12 @@
 <meta property="og:image:alt" content="töre: denetlenebilir bir ortam.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
-<script src="tema.js?s=1"></script>
+<script src="tema.js?s=2"></script>
 <link rel="stylesheet" href="ortak/temel.css?s=2">
 <link rel="stylesheet" href="stil.css?s=9">
 <link rel="stylesheet" href="stil/katil.css?s=10">
-<link rel="stylesheet" href="stil/sakin.css?s=4">
+<link rel="stylesheet" href="stil/sakin.css?s=5">
+<link rel="stylesheet" href="stil/marka.css?s=9">
 <script src="betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--katil">
@@ -42,10 +43,12 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Ana menü">
       <ul>
+        <li><a href="urunler.html">Ürünler</a></li>
         <li><a href="yol.html">Yol haritası</a></li>
+        <li><a href="research.html">Araştırma</a></li>
+        <li><a href="kim.html">Hakkında</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html">Kim geliştiriyor</a>
     <a class="ust__katil" href="katil.html" aria-current="page">Katıl</a>
     <a class="ust__dil" href="en/katil.html" hreflang="en" lang="en">EN<span class="gizli"> (English)</span></a>
     <details class="ust__cekmece">
@@ -55,8 +58,8 @@
           <li><a href="index.html#sorun">Bilgi al</a></li>
           <li><a href="urunler.html">Ürünler</a></li>
           <li><a href="yol.html">Yol haritası</a></li>
-          <li><a href="en/research.html" lang="en">Research</a></li>
-          <li><a href="kim.html">Kim geliştiriyor</a></li>
+          <li><a href="research.html">Araştırma</a></li>
+          <li><a href="kim.html">Hakkında</a></li>
         </ul>
       </nav>
     </details>
@@ -66,8 +69,14 @@
 <main id="icerik">
 <!-- İlk ekran: durum, başlık, giriş. Nedenler hemen arkasından gelir; ayrı dizin yok. -->
   <section class="perde perde--tek" data-perde aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <p class="katil__durum"><span class="katil__rozet katil__rozet--hedef">Planlanıyor · Kapalı deneme 8&nbsp;Aralık’ta başlıyor</span></p>
     <h1 class="katil__baslik" id="baslik"><span class="hafif">töre’ye</span> <span class="dev" data-sigdir>katılın</span></h1>
+    <ol class="katil__adimlar" aria-label="Deneme üç adımda">
+      <li><span class="katil__adim-no" aria-hidden="true">1</span><span><b>Yazın</b>E-postayla ya da LinkedIn’den.</span></li>
+      <li><span class="katil__adim-no" aria-hidden="true">2</span><span><b>Davet bağlantısı gelir</b>Kişiye özel, kurulum yok.</span></li>
+      <li><span class="katil__adim-no" aria-hidden="true">3</span><span><b>Telefonunuzdan katılın</b>8&nbsp;Aralık’ta, ücretsiz.</span></li>
+    </ol>
     <div class="katil__giris">
       <p>Deneme ücretsiz; davetle ve az sayıda kişiyle başlıyor. İçerik üretirken güvenilir bir kaynağa ihtiyacınız varsa yazın.</p>
       <ul class="katil__atla">
@@ -77,6 +86,7 @@
   </section>
 
   <!-- Nedenler: tek sahnede üç yalın blok; rakamlar sahne başlığı boyunda. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--yuzey sahne--neden" id="neden" aria-labelledby="neden-baslik">
     <h2 class="gizli" id="neden-baslik">Katılmak için üç neden</h2>
     <ol class="yalin-liste yalin-liste--uc">
@@ -114,22 +124,28 @@
 
   <!-- Nasıl katılınır: sayfanın ana eylemi ve tek iletişim bloğu. Solda ne yazılacağı; sağda
        e-posta (birincil) ve LinkedIn (ikincil) düğmeleri, altında adres. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--yol" id="nasil-katilinir" aria-labelledby="nk-baslik">
     <h2 class="yol2__baslik" id="nk-baslik">Nasıl katılınır</h2>
     <p class="yol2__durum">E-postayla</p>
     <div class="yol2__govde">
-      <p>Mesajınızda adınız ya da takma adınız, hangi sosyal medyayı kullandığınız ve varsa hangi yapay zekâ uygulamasını kullandığınız olsun.</p>
+      <p>Mesajınızda şu üçü olsun, yeter:</p>
+      <ul class="yol2__liste">
+        <li>Adınız ya da takma adınız</li>
+        <li>Hangi sosyal medyayı kullandığınız</li>
+        <li>Varsa hangi yapay zekâ uygulamasını kullandığınız</li>
+      </ul>
     </div>
     <div class="yol2__yan">
       <div>
         <p class="iletisim"><a class="dugme" href="mailto:ondersamet1997@gmail.com">E-postayla yazın<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><a class="dugme dugme--ikincil" href="https://www.linkedin.com/company/tore-app/">LinkedIn’den yazın<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></p>
-        <p class="iletisim__adres">ondersamet1997@gmail.com</p>
       </div>
       <p class="not">Bağlantı kendi e-posta uygulamanızı açar; bu site sizden bilgi toplamaz.</p>
     </div>
   </section>
 
   <!-- Sorular: başlık solda, sorular altında. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--yuzey sahne--sorular" id="sorular" aria-labelledby="sorular-baslik">
     <h2 class="sorular__baslik" id="sorular-baslik"><span class="agir">Sorular</span></h2>
     <div class="sss">
@@ -178,6 +194,7 @@
 
   <!-- Bugün yapabilecekleriniz: iki yalın blok. Paylaşma metni örnek kayıt gibi kutusuz;
        takip çağrısı düğme değil, bağlantı (düğmeler yalnız Nasıl katılınır'da). -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--bugun2" id="bugun" aria-labelledby="bugun-baslik">
     <div class="bugun2__bas">
       <h2 id="bugun-baslik"><span class="agir">Bugün</span> <span class="hafif">yapabilecekleriniz</span></h2>
@@ -210,6 +227,7 @@
   </section>
 
   <!-- Öteki yollar: altta, küçük; iki yalın blok. Düğme yok: kısa metin ve belge bağlantıları. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="oteki" id="oteki" aria-labelledby="oteki-baslik">
     <h2 id="oteki-baslik">Öteki yollar</h2>
     <div class="yalin-liste yalin-liste--iki yalin-liste--hizali">
@@ -241,10 +259,10 @@
 
 <footer class="alt">
   <p>töre · Kaynak kodu 0.20.0</p>
-  <p><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html">Yol haritası</a><span aria-hidden="true">·</span><a href="en/research.html" lang="en">Research</a><span aria-hidden="true">·</span><a href="kim.html">Kim geliştiriyor</a><span aria-hidden="true">·</span><a href="baglam.html">Geliştiriciler için</a></p>
+  <p><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html">Yol haritası</a><span aria-hidden="true">·</span><a href="research.html">Araştırma</a><span aria-hidden="true">·</span><a href="kim.html">Hakkında</a><span aria-hidden="true">·</span><a href="baglam.html">Geliştiriciler için</a></p>
   <p><a href="kim.html#lisans">Açık kaynak: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Kaynak kodu (GitHub)</a></p>
   <p>Bu site çerez ve izleme kullanmaz; dışarıdan hiçbir şey yüklemez.</p>
-  <p>Yazı tipi: Literata (SIL Open Font License)</p>
+
 </footer>
 
 </body>

@@ -148,13 +148,13 @@ a:hover { text-decoration-thickness: .12em; }
 /* Yazı ağırlığı: bugün olan kalın, olmakta olan ince. */
 .dev {
   display: block;
-  font-weight: 750;
+  font-weight: 700;
   line-height: .86;
   letter-spacing: -.015em;
   overflow-wrap: anywhere;
 }
-.agir { font-weight: 750; letter-spacing: -.015em; }
-.hafif { font-weight: 200; letter-spacing: -.015em; }
+.agir { font-weight: 700; letter-spacing: -.015em; }
+.hafif { font-weight: 400; letter-spacing: -.015em; }
 
 /* ---------- 3. Üst şerit ---------- */
 
@@ -205,7 +205,7 @@ a:hover { text-decoration-thickness: .12em; }
   align-items: center;
   min-height: 44px;
   font-size: 27px;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: -.025em;
   color: inherit;
   text-decoration: none;
@@ -236,7 +236,7 @@ a:hover { text-decoration-thickness: .12em; }
 }
 .ust__menu a {
   padding: 0 10px;
-  font-weight: 450;
+  font-weight: 400;
   border-radius: 999px;
 }
 .ust__menu a:hover,
@@ -348,7 +348,7 @@ a:hover { text-decoration-thickness: .12em; }
   padding: 0 16px;
   border-radius: 14px;
   font-size: 19px;
-  font-weight: 500;
+  font-weight: 400;
   color: inherit;
   text-decoration: none;
 }
@@ -486,7 +486,7 @@ a:hover { text-decoration-thickness: .12em; }
   margin-left: -.045em;
   padding-bottom: .05em;
   font-size: calc(clamp(72px, min(20vw, calc(var(--vh) * 30)), 440px) * var(--sig, 1));
-  font-weight: 750;
+  font-weight: 700;
   line-height: .8;
   letter-spacing: -.015em;
   overflow-wrap: anywhere;
@@ -552,7 +552,7 @@ a:hover { text-decoration-thickness: .12em; }
   grid-area: ad;
   align-self: center;
   font-size: clamp(24px, 2.5vw, 38px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.1;
   letter-spacing: -.015em;
 }
@@ -590,7 +590,7 @@ a:hover { text-decoration-thickness: .12em; }
   max-width: calc(19.5em + 2 * var(--kenar));
   padding: clamp(10px, calc(var(--vh) * 4.2), 46px) var(--kenar) 0;
   font-size: clamp(25px, min(4.1vw, calc(var(--vh) * 6.9)), 84px);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.14;
   letter-spacing: -.014em;
   color: var(--perde-yazi);
@@ -643,19 +643,19 @@ a:hover { text-decoration-thickness: .12em; }
   gap: 12px;
   margin-bottom: clamp(14px, calc(var(--vh) * 2.8), 30px);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
   letter-spacing: .01em;
   color: var(--soluk);
 }
 .etiket__no {
-  font-weight: 750;
+  font-weight: 700;
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--vurgu);
 }
 .etiket__no::after {
   content: " / 08";
-  font-weight: 500;
+  font-weight: 400;
   color: var(--soluk);
 }
 
@@ -667,7 +667,7 @@ a:hover { text-decoration-thickness: .12em; }
   padding: 4px 12px 4px 10px;
   border-radius: 999px;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.3;
   white-space: nowrap;
   color: var(--kirik-beyaz);
@@ -709,7 +709,7 @@ a:hover { text-decoration-thickness: .12em; }
   gap: 10px;
   min-height: 44px;
   font-size: var(--govde-b);
-  font-weight: 650;
+  font-weight: 700;
   text-decoration: none;
 }
 .ileri .ok { transition: transform .25s ease; }
@@ -729,7 +729,7 @@ a:hover { text-decoration-thickness: .12em; }
   color: var(--gece);
   font: inherit;
   font-size: 19px;
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
@@ -886,7 +886,7 @@ a:hover { text-decoration-thickness: .12em; }
   grid-row: 3;
   padding-bottom: .16em;
   font-size: clamp(56px, min(13vw, calc(var(--vh) * 25)), 260px);
-  font-weight: 750;
+  font-weight: 700;
   line-height: .98;
   letter-spacing: -.015em;
   overflow-wrap: anywhere;
@@ -895,7 +895,7 @@ a:hover { text-decoration-thickness: .12em; }
   grid-row: 4;
   max-width: 26em;
   font-size: clamp(19px, 2vw, 30px);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.3;
   color: var(--perde-soluk);
 }
@@ -1004,7 +1004,7 @@ a:hover { text-decoration-thickness: .12em; }
 .katil__giris p {
   max-width: 30em;
   font-size: clamp(18px, 1.8vw, 28px);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.32;
   color: var(--perde-soluk);
 }
@@ -1058,7 +1058,7 @@ a:hover { text-decoration-thickness: .12em; }
   margin-bottom: clamp(20px, calc(var(--vh) * 4.4), 48px);
   padding-bottom: .1em;
   font-size: var(--sahne-baslik);
-  font-weight: 200;
+  font-weight: 400;
   line-height: .94;
   letter-spacing: -.015em;
   color: var(--okru);
@@ -1130,7 +1130,7 @@ a:hover { text-decoration-thickness: .12em; }
 }
 .devam a:hover { border-top-color: var(--vurgu); }
 .devam a:hover b { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .2em; }
-.devam b { display: block; font-size: 21px; font-weight: 750; }
+.devam b { display: block; font-size: 21px; font-weight: 700; }
 .devam span span { display: block; font-size: 15px; color: var(--soluk); text-wrap: balance; }
 .devam .ok { width: 22px; height: 22px; color: var(--vurgu); transition: transform .25s ease; }
 .devam a:hover .ok { transform: translateX(4px); }
@@ -1361,7 +1361,7 @@ code { font-family: inherit; font-size: inherit; }
   margin-right: 0;
   margin-left: auto;
   color: inherit;
-  font-weight: 450;
+  font-weight: 400;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -1409,7 +1409,7 @@ code { font-family: inherit; font-size: inherit; }
   max-width: none;
   padding: 0;
   font-size: var(--slogan-b);
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.02;
   letter-spacing: -.022em;
 }
@@ -1435,7 +1435,7 @@ code { font-family: inherit; font-size: inherit; }
   margin-left: 0;
   padding-bottom: 0;
   font-size: calc(clamp(24px, 2.5vw, 38px) + clamp(15px, 1.15vw, 17px));
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.1;
   letter-spacing: -.015em;
 }
@@ -1577,7 +1577,7 @@ code { font-family: inherit; font-size: inherit; }
 .sayfa--ana :is(.sahne--sorun, .sahne--nasil) { --ornek-cumle: calc(1px + 18px + 14px * 1.45 + 14px); }
 .sahne__baslik {
   font-size: var(--sahne-baslik);
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -.015em;
 }
@@ -1605,7 +1605,7 @@ code { font-family: inherit; font-size: inherit; }
   display: block;
   margin-bottom: 6px;
   font-size: 15px;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: .01em;
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--vurgu);
@@ -1705,7 +1705,7 @@ code { font-family: inherit; font-size: inherit; }
 .sorular__baslik { grid-column: 1 / span 6; font-size: var(--sahne-baslik); line-height: 1.08; }
 .sss { grid-column: 1 / span 8; margin-top: clamp(24px, calc(var(--vh) * 4), 44px); border-top: 1px solid var(--cizgi); }
 .sss details { padding: clamp(14px, calc(var(--vh) * 2.2), 22px) 0; border-bottom: 1px solid var(--cizgi); }
-.sss summary { display: flex; justify-content: space-between; gap: 20px; font-size: var(--govde-b); font-weight: 650; cursor: pointer; list-style: none; }
+.sss summary { display: flex; justify-content: space-between; gap: 20px; font-size: var(--govde-b); font-weight: 700; cursor: pointer; list-style: none; }
 .sss summary::-webkit-details-marker { display: none; }
 .sss summary::after { content: "+"; flex: none; font-weight: 400; color: var(--soluk); }
 .sss details[open] > summary::after { content: "–"; }
@@ -1720,7 +1720,7 @@ code { font-family: inherit; font-size: inherit; }
 .yok__govde { max-width: 34em; margin-top: clamp(16px, calc(var(--vh) * 3), 28px); font-size: var(--govde-b); }
 .yok__baglar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(20px, calc(var(--vh) * 4), 36px); }
 .yok__en { margin-top: clamp(48px, calc(var(--vh) * 9), 96px); padding-top: clamp(28px, calc(var(--vh) * 5), 48px); border-top: 1px solid var(--cizgi); }
-.yok__en h2 { font-size: var(--buyuk); font-weight: 300; line-height: 1.1; }
+.yok__en h2 { font-size: var(--buyuk); font-weight: 400; line-height: 1.1; }
 .yok__en p:not(.yok__baglar) { max-width: 34em; margin-top: 14px; font-size: var(--govde); color: var(--soluk); }
 
 /* ==========================================================================
@@ -1769,11 +1769,11 @@ code { font-family: inherit; font-size: inherit; }
 .yalin:target { border-top-color: var(--vurgu); }
 .yalin__ad {
   font-size: clamp(22px, 1.95vw, 28px);
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -.015em;
 }
-.yalin__ad.hafif { font-weight: 200; }
+.yalin__ad.hafif { font-weight: 400; }
 /* İçteki sınıfsız liste: sade tire (.soz-liste de aynı görünür). */
 .yalin ul:not([class]) { display: grid; gap: 8px; }
 .yalin ul:not([class]) > li { position: relative; padding-left: 1.2em; }
@@ -1877,7 +1877,7 @@ code { font-family: inherit; font-size: inherit; }
   align-items: center;
   gap: 6px;
   min-height: 32px;
-  font-weight: 650;
+  font-weight: 700;
   text-underline-offset: .22em;
 }
 .belgeler .ok { width: .8em; height: .8em; transition: transform .2s ease; }
