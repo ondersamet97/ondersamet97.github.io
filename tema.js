@@ -29,7 +29,7 @@
     var acik = acikMi();
     kok.classList.toggle("acik", acik);
     var renk = document.querySelector('meta[name="theme-color"]');
-    if (renk) { renk.setAttribute("content", acik ? "#F7F6F2" : "#10161D"); }
+    if (renk) { renk.setAttribute("content", acik ? "#F5F1E8" : "#0E1D38"); }
     if (dugme) {
       var soz = acik ? SOZ.koyu : SOZ.acik;
       dugme.setAttribute("aria-label", soz);
