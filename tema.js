@@ -1,5 +1,5 @@
 /* töre · açık ve koyu tema (Önder, 4 Aralık 2026).
-   Türkçe sayfaların varsayılanı koyu, İngilizce sayfalarınki açık.
+   Bütün sayfaların varsayılanı koyu (Önder, 4 Aralık 2026 07.00); isteyen açığa geçer.
    Ziyaretçi üst şeritteki düğmeyle seçerse seçimi yalnız bu tarayıcıda saklanır
    (localStorage "tore-tema"); çerez yok, dışarıya istek yok.
    Bu dosya <head> içinde, stillerden önce yüklenir: sayfa yanlış temada parlayıp dönmez.
@@ -17,7 +17,7 @@
 
   var acikMi = function () {
     if (okunan) { return okunan === "acik"; }
-    return ingilizce;
+    return false;
   };
 
   var dugme = null;
