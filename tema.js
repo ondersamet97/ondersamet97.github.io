@@ -1,5 +1,5 @@
 /* töre · açık ve koyu tema (Önder, 4 Aralık 2026).
-   Türkçe sayfaların varsayılanı koyu, İngilizce sayfalarınki sistemin teması (otomatik).
+   Türkçe sayfaların varsayılanı koyu, İngilizce sayfalarınki açık.
    Ziyaretçi üst şeritteki düğmeyle seçerse seçimi yalnız bu tarayıcıda saklanır
    (localStorage "tore-tema"); çerez yok, dışarıya istek yok.
    Bu dosya <head> içinde, stillerden önce yüklenir: sayfa yanlış temada parlayıp dönmez.
@@ -10,7 +10,6 @@
   var kok = document.documentElement;
   var ANAHTAR = "tore-tema";
   var ingilizce = /^en/i.test(kok.lang || "");
-  var sistem = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
 
   var okunan = null;
   try { okunan = window.localStorage.getItem(ANAHTAR); } catch (e) { /* depolama kapalı */ }
@@ -18,7 +17,7 @@
 
   var acikMi = function () {
     if (okunan) { return okunan === "acik"; }
-    return ingilizce && !!(sistem && sistem.matches);
+    return ingilizce;
   };
 
   var dugme = null;
@@ -38,13 +37,6 @@
     }
   };
   uygula();
-
-  /* Seçim yapılmadıysa İngilizce sayfa sistemin temasını izler. */
-  if (sistem && ingilizce) {
-    var izle = function () { if (!okunan) { uygula(); } };
-    if (sistem.addEventListener) { sistem.addEventListener("change", izle); }
-    else if (sistem.addListener) { sistem.addListener(izle); }
-  }
 
   /* Düğme, sayfa çözümlenir çözümlenmez (ertelenmiş betikler ve şerit ölçümünden önce)
      dil düğmesinin soluna yerleşir. Güneş: açığa geç; ay: koyuya geç. */
