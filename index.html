@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="stil/secim.css?s=1">
 <link rel="stylesheet" href="stil/sakin.css?s=5">
 <link rel="stylesheet" href="stil/tanitim.css?s=1">
-<link rel="stylesheet" href="stil/marka.css?s=3">
+<link rel="stylesheet" href="stil/marka.css?s=4">
 <script src="betik.js?s=6" defer></script>
 <script src="secim.js?s=1" defer></script>
 </head>
@@ -196,24 +196,9 @@
           <p class="akis__dugum akis__dugum--alt">Sorularınız saklanmaz</p>
         </div>
       </figure>
-      <div class="yalin-liste yalin-liste--iki guven__listeler">
-        <article class="yalin">
-          <h3 class="yalin__ad"><span class="agir">töre</span> <span class="hafif">söz verir</span></h3>
-          <ul>
-            <li>Her bilgi kaynağıyla ve alıntısıyla gelir.</li>
-            <li>Kaynağa giden bağlantı gösterilir; zor bulunan kaynakların arşiv kopyası tutulur.</li>
-            <li>Kimin onayladığı ve itiraz olup olmadığı yazar.</li>
-            <li>Yapay zekânızın töre’ye sorduğu sorular saklanmaz.</li>
-          </ul>
-        </article>
-        <article class="yalin">
-          <h3 class="yalin__ad"><span class="agir">töre</span> <span class="hafif">söz vermez</span></h3>
-          <ul>
-            <li>Bir bilginin yüzde yüz doğru olduğuna.</li>
-            <li>Her konuda bilgi olacağına.</li>
-            <li>Yorum ve görüş sunmaya.</li>
-          </ul>
-        </article>
+      <div class="soz-kart">
+        <article class="soz-kart__ver"><h3 class="soz-kart__ad"><span class="agir">töre</span> <span class="hafif">söz verir</span></h3><ul><li>Her bilgi kaynağıyla ve alıntısıyla gelir.</li><li>Kaynağa giden bağlantı gösterilir; zor bulunan kaynakların arşiv kopyası tutulur.</li><li>Kimin onayladığı ve itiraz olup olmadığı yazar.</li><li>Yapay zekânızın töre’ye sorduğu sorular saklanmaz.</li></ul></article>
+        <article class="soz-kart__verme"><h3 class="soz-kart__ad"><span class="agir">töre</span> <span class="hafif">söz vermez</span></h3><ul><li>Bir bilginin yüzde yüz doğru olduğuna.</li><li>Her konuda bilgi olacağına.</li><li>Yorum ve görüş sunmaya.</li></ul></article>
       </div>
       <p class="sss"><a class="ileri" href="katil.html#sorular">Bilgi nasıl girer, sorular saklanır mı? Sık sorulan sorular<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></p>
     </section>
@@ -221,23 +206,14 @@
     <!-- 04 · Bugün ve sırada: bölünmüş sahne ekranı doldurur; bugün olan solda kalın (üstte düz kobalt çizgi),
          planlanan sağda ince (kesik okru çizgi); her yarının altında kendi soruları, açık. -->
     <div class="ayirici" aria-hidden="true"></div>
-  <section id="bugun" aria-labelledby="bugun-baslik" data-slayt="Bugün ve sırada">
+  <section id="bugun" class="yol-pano" aria-labelledby="bugun-baslik" data-slayt="Bugün ve sırada">
       <h2 class="bugun__baslik" id="bugun-baslik"><span class="agir">Bugün</span> <span class="hafif">ve sırada</span></h2>
-      <div class="sahne sahne--bolunmus sahne--ekran">
-        <div class="bolum bolum--bugun">
-          <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Bugün ve sırada</p>
-          <p class="durum-satiri"><span class="durum">Bugün var</span></p>
-          <h3 class="bolum__ad agir"><span translate="no">töre MCP</span> (önizleme)</h3>
-          <p class="bolum__govde">Yapay zekâ uygulamanızı töre defterinize bağlar: kararlarınız kaynaklarıyla birlikte kendi bilgisayarınızda kalır.</p>
-          <a class="ileri bolum__ileri" href="urunler.html">Ürünler<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
-        </div>
-        <div class="bolum bolum--deneme">
-          <p class="durum-satiri"><span class="durum durum--okru">Planlanıyor</span></p>
-          <h3 class="bolum__ad hafif">Ortak bilgi kaynağı</h3>
-          <p class="bolum__govde">Herkesin kendi yapay zekâsına ekleyebileceği ortak bilgi kaynağı. İlk adım 8&nbsp;Aralık’taki kapalı deneme.</p>
-          <a class="ileri bolum__ileri" href="yol.html">Yol haritası<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
-        </div>
+      <div class="yol-pano__sutunlar">
+<div class="yol-pano__sutun"><h3 class="yol-pano__ad">Şimdi</h3><div class="yol-pano__is"><h4><span translate="no">töre MCP</span> önizleme · 0.20</h4><p>Bugün kullanılabilir. <a href="urunler.html">Ürünler</a></p><div class="yol-pano__cubuk" role="img" aria-label="Hazır"><i data-p="100"></i></div></div><div class="yol-pano__is"><h4>Deneme hazırlığı</h4><p>Davetler, telefon akışı, ilk konular.</p><div class="yol-pano__cubuk" role="img" aria-label="%80"><i data-p="80"></i></div></div></div>
+<div class="yol-pano__sutun"><h3 class="yol-pano__ad">Sırada · Aralık</h3><div class="yol-pano__is"><h4>Kapalı deneme · 8&nbsp;Aralık</h4><p>Davetle, az sayıda kişiyle, ücretsiz.</p><div class="yol-pano__cubuk" role="img" aria-label="Başlamadı"><i data-p="10"></i></div></div><div class="yol-pano__is"><h4>Sonuçlar · 15&nbsp;Aralık</h4><p>Herkese açık rapor.</p><div class="yol-pano__cubuk" role="img" aria-label="Başlamadı"><i data-p="0"></i></div></div></div>
+<div class="yol-pano__sutun"><h3 class="yol-pano__ad">Sonra · 0.21 ve ötesi</h3><div class="yol-pano__is"><h4>Kaynak bağlantısı ve arşiv</h4><p>Zor bulunan kaynağın kopyası.</p><div class="yol-pano__cubuk" role="img" aria-label="Planlanıyor"><i data-p="0"></i></div></div><div class="yol-pano__is"><h4>Açık kayıt biçimi</h4><p>Başka araçlar da okuyabilir.</p><div class="yol-pano__cubuk" role="img" aria-label="Planlanıyor"><i data-p="0"></i></div></div><div class="yol-pano__is"><h4>Güven zinciri</h4><p>Onay tek kişide kalmaz.</p><div class="yol-pano__cubuk" role="img" aria-label="Sonra"><i data-p="0"></i></div></div></div>
       </div>
+      <a class="ileri yol-pano__ileri" href="yol.html">Bütün yol haritası<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
     </section>
 
   <!-- 05 · Katıl: perde yeniden açılır ve sayfanın tek katılma bloğu olur. Üstte ortada dev başlık; altında

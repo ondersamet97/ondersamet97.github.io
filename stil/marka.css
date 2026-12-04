@@ -449,3 +449,104 @@ main section .sahne--bolunmus,
   background: var(--tamga) center / contain no-repeat;
   transform: rotate(-12deg);
 }
+
+/* =====================================================================
+   Önder'in seçimleri (4 Ara 05.04): Söz A, Bugün 2; her bölümde farklı desen.
+   ===================================================================== */
+
+/* ---------- Bölüm zeminleri: her bölüm motifi başka biçimde kullanır ----------
+   Sorun: büyük göz sağ kenardan taşar. Descartes (Sorun'un ikinci ekranı): iki yanda dikey çengel şeridi.
+   Nasıl: altta su yolu bandı. Söz: sol alttan taşan büyük yıldız. Bugün: sağ üstten taşan koç boynuzu.
+   Katıl: iki yanda bukağı, arkada çok soluk hayat ağacı. Motifler yazının altına girmez; soluk. */
+:root {
+  --iz-goz: url("../ortak/desen/iz-goz-k.svg"); --iz-yildiz: url("../ortak/desen/iz-yildiz-k.svg");
+  --iz-koc: url("../ortak/desen/iz-koc-k.svg"); --iz-agac: url("../ortak/desen/iz-agac-k.svg");
+  --kenar-cengel: url("../ortak/desen/kenar-cengel-k.svg"); --bant-su: url("../ortak/desen/bant-su-k.svg");
+}
+.acik {
+  --iz-goz: url("../ortak/desen/iz-goz-a.svg"); --iz-yildiz: url("../ortak/desen/iz-yildiz-a.svg");
+  --iz-koc: url("../ortak/desen/iz-koc-a.svg"); --iz-agac: url("../ortak/desen/iz-agac-a.svg");
+  --kenar-cengel: url("../ortak/desen/kenar-cengel-a.svg"); --bant-su: url("../ortak/desen/bant-su-a.svg");
+}
+@media (min-width: 761px) {
+  .sayfa--ana #iki { position: relative; }
+  .sayfa--ana #iki::before,
+  .sayfa--ana #iki::after {
+    content: ""; position: absolute; top: 8%; bottom: 8%; width: 28px; pointer-events: none;
+    background: var(--kenar-cengel) center top / 28px 56px repeat-y;
+  }
+  .sayfa--ana #iki::before { left: calc(-1 * var(--kenar) + 14px); }
+  .sayfa--ana #iki::after { right: calc(-1 * var(--kenar) + 14px); transform: scaleX(-1); }
+  .sayfa--ana main .sahne--nasil {
+    background: var(--bant-su) 0 100% / 48px 30px repeat-x, var(--gece) !important;
+    padding-bottom: calc(var(--sahne-ara, 48px) + 40px);
+  }
+  .sayfa--ana main .sahne--guven {
+    background: var(--iz-yildiz) left -14vw bottom -18vh / min(48vw, 78vh) no-repeat, var(--gece) !important;
+  }
+  .sayfa--ana main #bugun {
+    background: var(--iz-koc) right -10vw top -6vh / min(40vw, 66vh) no-repeat, var(--gece) !important;
+  }
+  .sayfa--ana main .sahne--kapanis {
+    background: var(--iz-agac) center 58% / min(46vw, 78vh) no-repeat, var(--gece) !important;
+  }
+}
+@media (min-width: 1001px) {
+  /* Sorun'daki göz büyür ve sağ kenardan yarı taşar. */
+  .sahne--sorun { overflow: hidden; }
+  .sahne--sorun > .buyuk-motif--goz {
+    width: min(46vw, 80vh);
+    right: calc(-1 * min(46vw, 80vh) / 3);
+    top: calc(var(--ust) + (var(--vh) * 100 - var(--ust) - min(46vw, 80vh)) / 2);
+    opacity: .22;
+  }
+  .acik .sahne--sorun > .buyuk-motif--goz { opacity: .28; }
+}
+
+/* ---------- Söz A: mühürlü iki sütun ---------- */
+.guven__listeler { display: none; }
+.soz-kart { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); margin-top: var(--sahne-ara); position: relative; z-index: 1; }
+.soz-kart__ver { position: relative; background: var(--murekkep); border-top: 3px solid var(--tore); padding: clamp(24px, 3vw, 44px); }
+.soz-kart__ver::after { content: ""; position: absolute; right: clamp(18px, 2.4vw, 36px); top: clamp(18px, 2.4vw, 36px); width: clamp(64px, 7vw, 112px); aspect-ratio: 1; background: var(--tamga) center / contain no-repeat; transform: rotate(-14deg); opacity: .95; pointer-events: none; }
+.soz-kart__verme { padding: clamp(24px, 3vw, 44px); border-top: 3px solid var(--mercan); }
+.soz-kart__ad { font-size: var(--o-h5); font-weight: 400; margin: 0 0 18px; padding-right: 96px; }
+.soz-kart__ad .agir { color: var(--kirik-beyaz); font-weight: 700; }
+.soz-kart__ver .soz-kart__ad .hafif { color: var(--tore-yazi); }
+.soz-kart__verme .soz-kart__ad .hafif { color: var(--mercan); }
+.soz-kart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.soz-kart li { position: relative; max-width: 32em; }
+.soz-kart__ver li { padding-left: 34px; }
+.soz-kart__ver li::before { content: ""; position: absolute; left: 0; top: .2em; width: 20px; height: 20px; background: var(--tamga) center / contain no-repeat; }
+.soz-kart__verme li { padding-left: 30px; color: var(--soluk); }
+.soz-kart__verme li::before { content: "✕"; position: absolute; left: 0; color: var(--mercan); font-weight: 700; }
+.acik .soz-kart__ver { background: color-mix(in srgb, #FFFFFF 55%, transparent); }
+@media (max-width: 760px) {
+  .soz-kart { grid-template-columns: minmax(0, 1fr); }
+  .soz-kart__ad { padding-right: 70px; }
+}
+
+/* ---------- Bugün 2: Şimdi · Sırada · Sonra ---------- */
+.sayfa--ana #bugun.yol-pano { display: block; min-height: 0; padding: 0 var(--kenar) clamp(48px, 9vh, 96px); }
+.sayfa--ana #bugun.yol-pano > .bugun__baslik { padding-left: 0; padding-right: 0; margin-bottom: clamp(24px, 4.5vh, 48px); }
+.yol-pano__sutunlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); position: relative; z-index: 1; }
+.yol-pano__sutun { background: var(--murekkep); padding: clamp(20px, 2vw, 28px); }
+.acik .yol-pano__sutun { background: color-mix(in srgb, #FFFFFF 55%, transparent); }
+.yol-pano__ad { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--soluk); margin: 0 0 8px; }
+.yol-pano__sutun:first-child .yol-pano__ad { color: var(--tore-yazi); }
+.yol-pano__is { padding: 16px 0; border-top: 1px solid var(--cizgi); }
+.yol-pano__is h4 { font-size: clamp(18px, 1.35vw, 21px); font-weight: 700; margin: 0 0 4px; line-height: 1.25; }
+.yol-pano__is p { margin: 0 0 12px; color: var(--soluk); font-size: 16px; }
+.yol-pano__is p a { color: var(--kirik-beyaz); }
+.yol-pano__cubuk { height: 6px; background: var(--cizgi); border-radius: 3px; overflow: hidden; }
+.yol-pano__cubuk i { display: block; height: 100%; width: 0; background: var(--tore); }
+.yol-pano__cubuk i[data-p="10"] { width: 10%; }
+.yol-pano__cubuk i[data-p="80"] { width: 80%; }
+.yol-pano__cubuk i[data-p="100"] { width: 100%; }
+.yol-pano__ileri { display: inline-flex; margin-top: clamp(20px, 3.5vh, 36px); position: relative; z-index: 1; }
+@media (max-width: 900px) {
+  .yol-pano__sutunlar { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 761px) {
+  .sayfa--ana .sahne--guven > .soz-kart { grid-row: 5; margin-top: clamp(28px, calc(var(--vh) * 5), 48px); }
+  .sayfa--ana .sahne--guven > .sss { grid-row: 6; }
+}
