@@ -43,7 +43,7 @@
   margin-left: -.04em;
   padding-bottom: .06em;
   font-size: clamp(64px, min(13.2vw, calc(var(--vh) * 23)), 250px);
-  font-weight: var(--dev-agirlik, 750);
+  font-weight: var(--dev-agirlik, 700);
   letter-spacing: var(--dev-aralik, -.015em);
   line-height: .92;
   overflow-wrap: anywhere;
@@ -54,7 +54,7 @@
   max-width: 24em;
   margin-top: clamp(14px, calc(var(--vh) * 2.6), 28px);
   font-size: clamp(19px, 1.65vw, 28px);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.35;
   color: var(--soluk);
   text-wrap: balance;
@@ -102,7 +102,7 @@
 }
 .ur-durak__ad {
   font-size: clamp(30px, 3.3vw, 60px);
-  font-weight: var(--dev-agirlik, 750);
+  font-weight: var(--dev-agirlik, 700);
   letter-spacing: var(--dev-aralik, -.015em);
   line-height: 1.02;
   text-decoration-thickness: .06em;
@@ -230,7 +230,7 @@
   align-items: center;
   gap: 6px;
   min-height: 32px;
-  font-weight: 650;
+  font-weight: 700;
   text-underline-offset: .22em;
 }
 .ur-baglam .ok {

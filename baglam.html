@@ -25,11 +25,12 @@
 <meta property="og:image:alt" content="töre: Yapay zekânız için denetlenebilir bilgi.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
-<script src="tema.js?s=1"></script>
+<script src="tema.js?s=2"></script>
 <link rel="stylesheet" href="ortak/temel.css?s=2">
 <link rel="stylesheet" href="stil.css?s=9">
 <link rel="stylesheet" href="stil/baglam.css?s=8">
-<link rel="stylesheet" href="stil/sakin.css?s=4">
+<link rel="stylesheet" href="stil/sakin.css?s=5">
+<link rel="stylesheet" href="stil/marka.css?s=9">
 <script src="betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--ana sayfa--baglam">
@@ -42,10 +43,12 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Ana menü">
       <ul>
+        <li><a href="urunler.html">Ürünler</a></li>
         <li><a href="yol.html">Yol haritası</a></li>
+        <li><a href="research.html">Araştırma</a></li>
+        <li><a href="kim.html">Hakkında</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html">Kim geliştiriyor</a>
     <a class="ust__katil" href="katil.html">Katıl</a>
     <a class="ust__dil" href="en/baglam.html" hreflang="en" lang="en">EN<span class="gizli"> (English)</span></a>
     <details class="ust__cekmece">
@@ -55,8 +58,8 @@
           <li><a href="index.html#sorun">Bilgi al</a></li>
           <li><a href="urunler.html">Ürünler</a></li>
           <li><a href="yol.html">Yol haritası</a></li>
-          <li><a href="en/research.html" lang="en">Research</a></li>
-          <li><a href="kim.html">Kim geliştiriyor</a></li>
+          <li><a href="research.html">Araştırma</a></li>
+          <li><a href="kim.html">Hakkında</a></li>
         </ul>
       </nav>
     </details>
@@ -67,6 +70,7 @@
 
   <!-- İlk ekran: slogan, sağda yapay zekânın aldığı örnek bağlam; sol altta Katıl, sağ altta Bilgi al. -->
   <section class="perde perde--a" aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <div class="perde__ust">
       <p class="perde__durum"><span class="secenek__rozet secenek__rozet--plan">Planlanıyor · Kapalı deneme 8&nbsp;Aralık’ta başlıyor</span></p>
       <h1 class="perde__baslik" id="baslik">Yapay zekânız için<br> denetlenebilir bilgi.</h1>
@@ -98,6 +102,7 @@
     </div>
   </section>
 
+  <div class="ayirici" aria-hidden="true"></div>
   <div class="bilgi-alani">
 
     <!-- 01 · Sorun: başlık; altında metin solda, bağlamsız yapay zekânın cümlesi sağda (yalın örnek, ana sayfadaki gibi); dipte kaynaklar. -->
@@ -124,7 +129,8 @@
     </section>
 
     <!-- 02 · Katman: durum ve başlık; altında yan yana üç numaralı adım (ana sayfadaki gibi); en altta kısa not solda, yapay zekânın töre'den aldığı kayıt sağda, alan alan (03'ün altında). -->
-    <section class="sahne sahne--yuzey sahne--nasil" id="katman" aria-labelledby="katman-baslik">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section class="sahne sahne--yuzey sahne--nasil" id="katman" aria-labelledby="katman-baslik">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>Katman</p>
       <figure class="motif motif--blok motif--goz" aria-hidden="true"><span class="motif__sekil"></span></figure>
       <p class="durum-satiri"><span class="durum durum--okru">Planlanıyor</span></p>
@@ -172,7 +178,8 @@
     </section>
 
     <!-- 03 · Fark: başlık, hemen altında açıklaması; altında yan yana iki yalın liste. -->
-    <section class="sahne sahne--guven" id="fark" aria-labelledby="fark-baslik">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section class="sahne sahne--guven" id="fark" aria-labelledby="fark-baslik">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>Fark</p>
       <h2 class="sahne__baslik" id="fark-baslik"><span class="agir">Daha uzun değil,</span><br> <span class="hafif">daha doğru bağlam</span></h2>
       <p class="guven__govde">töre doğruluk sözü vermez; yapay zekânın dayandığı bilgiyi açık eder. Kontrol etmek size kalır. <a href="katil.html#olcutler">Bilgi töre’ye nasıl girer?</a></p>
@@ -200,7 +207,8 @@
     </section>
 
     <!-- 04 · Bugün ve sırada: bölünmüş sahne (ana sayfadaki gibi); bugün olan solda kalın, planlanan sağda ince; her panelin dibinde ileri bağlantısı. -->
-    <section id="bugun" aria-labelledby="bugun-baslik">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section id="bugun" aria-labelledby="bugun-baslik">
       <h2 class="gizli" id="bugun-baslik">Bugün ve sırada</h2>
       <div class="sahne sahne--bolunmus sahne--ekran">
         <div class="bolum bolum--bugun">
@@ -220,6 +228,7 @@
     </section>
 
   <!-- 05 · Katıl: perde yeniden açılır. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--kapanis" id="katil-son" aria-labelledby="son-baslik">
     <p class="etiket kapanis__etiket"><span class="etiket__no" aria-hidden="true">05</span>Katıl</p>
     <figure class="motif motif--blok motif--perde motif--bukagi" aria-hidden="true"><span class="motif__sekil"></span></figure>
@@ -234,10 +243,10 @@
 
 <footer class="alt">
   <p>töre · Kaynak kodu 0.20.0</p>
-  <p><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html">Yol haritası</a><span aria-hidden="true">·</span><a href="en/research.html" lang="en">Research</a><span aria-hidden="true">·</span><a href="kim.html">Kim geliştiriyor</a><span aria-hidden="true">·</span><a href="baglam.html" aria-current="page">Geliştiriciler için</a></p>
+  <p><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html">Yol haritası</a><span aria-hidden="true">·</span><a href="research.html">Araştırma</a><span aria-hidden="true">·</span><a href="kim.html">Hakkında</a><span aria-hidden="true">·</span><a href="baglam.html" aria-current="page">Geliştiriciler için</a></p>
   <p><a href="kim.html#lisans">Açık kaynak: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Kaynak kodu (GitHub)</a></p>
   <p>Bu site çerez ve izleme kullanmaz; dışarıdan hiçbir şey yüklemez.</p>
-  <p>Yazı tipi: Literata (SIL Open Font License)</p>
+
 </footer>
 
 </body>

@@ -11,12 +11,12 @@
 <link rel="alternate" hreflang="x-default" href="https://ondersamet97.github.io/baglam.html">
 <link rel="icon" href="../marka/favicon.svg" type="image/svg+xml">
 <title>töre · Checkable information for your AI</title>
-<meta name="description" content="töre connects to your AI and gives it the right context: the information, its source, its quote and its objection status, together. The closed trial starts on 8 December 2026; results are published on 15 December.">
+<meta name="description" content="töre connects to your AI and gives it the right context: the information, its source, its quote and its dispute status, together. The closed trial starts on 8 December 2026; results are published on 15 December.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="töre">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="töre · Checkable information for your AI">
-<meta property="og:description" content="töre connects to your AI and gives it the right context: the information, its source, its quote and its objection status, together.">
+<meta property="og:description" content="töre connects to your AI and gives it the right context: the information, its source, its quote and its dispute status, together.">
 <meta property="og:url" content="https://ondersamet97.github.io/en/baglam.html">
 <meta property="og:image" content="https://ondersamet97.github.io/marka/paylasim-baglam-en.png">
 <meta property="og:image:width" content="1200">
@@ -24,11 +24,12 @@
 <meta property="og:image:alt" content="töre: Checkable information for your AI.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
-<script src="../tema.js?s=1"></script>
+<script src="../tema.js?s=2"></script>
 <link rel="stylesheet" href="../ortak/temel.css?s=2">
 <link rel="stylesheet" href="../stil.css?s=9">
 <link rel="stylesheet" href="../stil/baglam.css?s=8">
-<link rel="stylesheet" href="../stil/sakin.css?s=4">
+<link rel="stylesheet" href="../stil/sakin.css?s=5">
+<link rel="stylesheet" href="../stil/marka.css?s=9">
 <script src="../betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--ana sayfa--baglam">
@@ -41,10 +42,12 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Main menu">
       <ul>
+        <li><a href="urunler.html">Products</a></li>
         <li><a href="yol.html">Roadmap</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="kim.html">About</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html">Who develops töre</a>
     <a class="ust__katil" href="katil.html">Join</a>
     <a class="ust__dil" href="../baglam.html?dil=tr" hreflang="tr" lang="tr">TR<span class="gizli"> (Türkçe)</span></a>
     <details class="ust__cekmece">
@@ -55,7 +58,7 @@
           <li><a href="urunler.html">Products</a></li>
           <li><a href="yol.html">Roadmap</a></li>
           <li><a href="research.html">Research</a></li>
-          <li><a href="kim.html">Who develops töre</a></li>
+          <li><a href="kim.html">About</a></li>
         </ul>
       </nav>
     </details>
@@ -66,10 +69,11 @@
 
   <!-- İlk ekran: slogan, sağda yapay zekânın aldığı örnek bağlam; sol altta Join, sağ altta Learn more. -->
   <section class="perde perde--a" aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <div class="perde__ust">
       <p class="perde__durum"><span class="secenek__rozet secenek__rozet--plan">Planned · The closed trial starts on 8&nbsp;December</span></p>
       <h1 class="perde__baslik" id="baslik">Checkable information<br> for your AI.</h1>
-      <p class="perde__metin">töre connects to your AI and gives it the right context: the information, its source, its quote and its objection status, together.</p>
+      <p class="perde__metin">töre (Turkish for “customary law”) is a context layer for your AI app. It connects over MCP and returns each fact as a structured record: the claim, its quote, its source and its dispute status.</p>
     </div>
 
     <a class="secenek secenek--katil" href="katil.html" data-secenek="katil" data-perde>
@@ -85,7 +89,7 @@
         <p class="ornek-kayit__bilgi">Descartes’s famous phrase was first published in French (1637).</p>
         <p class="ornek-kayit__alinti" lang="fr">“je pense, donc je suis”</p>
         <a class="ornek-kayit__kaynak" href="https://fr.wikisource.org/wiki/Discours_de_la_m%C3%A9thode_(%C3%A9d._Cousin)/Quatri%C3%A8me_partie">René Descartes, <i lang="fr">Discours de la méthode</i>, Part&nbsp;Four&nbsp;↗</a>
-        <p class="ornek-kayit__durum">Founder’s approval · no objection</p>
+        <p class="ornek-kayit__durum">Founder’s approval · no dispute</p>
       </figure>
       <a class="secenek secenek--bilgi" href="#sorun" data-secenek="bilgi">
         <span class="secenek__ic">
@@ -97,6 +101,7 @@
     </div>
   </section>
 
+  <div class="ayirici" aria-hidden="true"></div>
   <div class="bilgi-alani">
 
     <!-- 01 · Sorun: başlık; altında metin solda, bağlamsız yapay zekânın cümlesi sağda (yalın örnek, ana sayfadaki gibi); dipte kaynaklar. -->
@@ -123,7 +128,8 @@
     </section>
 
     <!-- 02 · Katman: durum ve başlık; altında yan yana üç numaralı adım (ana sayfadaki gibi); en altta kısa not solda, yapay zekânın töre'den aldığı kayıt sağda, alan alan (03'ün altında). -->
-    <section class="sahne sahne--yuzey sahne--nasil" id="katman" aria-labelledby="katman-baslik">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section class="sahne sahne--yuzey sahne--nasil" id="katman" aria-labelledby="katman-baslik">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>The layer</p>
       <figure class="motif motif--blok motif--goz" aria-hidden="true"><span class="motif__sekil"></span></figure>
       <p class="durum-satiri"><span class="durum durum--okru">Planned</span></p>
@@ -139,7 +145,7 @@
         </li>
         <li class="yalin">
           <h3 class="yalin__ad"><span class="adimlar__no">03</span> Get the source</h3>
-          <p>töre gives the information in separate fields; your AI grounds its answer in that record and shows its source.</p>
+          <p>töre returns the record as separate fields. Your model grounds its answer in that record and cites the source.</p>
         </li>
       </ol>
       <p class="nasil__govde">töre does not produce interpretations; it puts a checkable basis in front of your AI. A post shows that something was said, not that it is true; töre keeps the two as separate record types.</p>
@@ -163,7 +169,7 @@
             <dd>Founder’s approval</dd>
           </div>
           <div class="baglam-kaydi__alan">
-            <dt>objection</dt>
+            <dt>dispute</dt>
             <dd>None</dd>
           </div>
         </dl>
@@ -171,7 +177,8 @@
     </section>
 
     <!-- 03 · Fark: başlık, hemen altında açıklaması; altında yan yana iki yalın liste. -->
-    <section class="sahne sahne--guven" id="fark" aria-labelledby="fark-baslik">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section class="sahne sahne--guven" id="fark" aria-labelledby="fark-baslik">
       <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>The difference</p>
       <h2 class="sahne__baslik" id="fark-baslik"><span class="agir">Not longer context,</span><br> <span class="hafif">better context</span></h2>
       <p class="guven__govde">töre does not promise accuracy; it makes the information your AI relies on visible. Checking it is up to you. <a href="katil.html#olcutler">How does information get into töre?</a></p>
@@ -181,7 +188,7 @@
           <ul>
             <li>Short: only the information asked for.</li>
             <li>Claim, quote and source sit in separate fields.</li>
-            <li>It shows who approved the information and whether there is an objection.</li>
+            <li>It shows who approved the information and whether it is disputed.</li>
             <li>A link to the source is shown; an archive copy is kept for sources that are hard to find.</li>
             <li>The questions your AI asks töre are not stored.</li>
           </ul>
@@ -199,7 +206,8 @@
     </section>
 
     <!-- 04 · Bugün ve sırada: bölünmüş sahne (ana sayfadaki gibi); bugün olan solda kalın, planlanan sağda ince; her panelin dibinde ileri bağlantısı. -->
-    <section id="bugun" aria-labelledby="bugun-baslik">
+    <div class="ayirici" aria-hidden="true"></div>
+  <section id="bugun" aria-labelledby="bugun-baslik">
       <h2 class="gizli" id="bugun-baslik">Today and next</h2>
       <div class="sahne sahne--bolunmus sahne--ekran">
         <div class="bolum bolum--bugun">
@@ -219,6 +227,7 @@
     </section>
 
   <!-- 05 · Katıl: perde yeniden açılır. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--kapanis" id="katil-son" aria-labelledby="son-baslik">
     <p class="etiket kapanis__etiket"><span class="etiket__no" aria-hidden="true">05</span>Join</p>
     <figure class="motif motif--blok motif--perde motif--bukagi" aria-hidden="true"><span class="motif__sekil"></span></figure>
@@ -233,10 +242,10 @@
 
 <footer class="alt">
   <p>töre · Source code 0.20.0</p>
-  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html" aria-current="page">For developers</a></p>
+  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html">About</a><span aria-hidden="true">·</span><a href="baglam.html" aria-current="page">For developers</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
-  <p>Typeface: Literata (SIL Open Font License)</p>
+
 </footer>
 
 </body>

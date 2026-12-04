@@ -25,11 +25,12 @@
 <meta property="og:image:alt" content="töre: denetlenebilir bir ortam.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
-<script src="tema.js?s=1"></script>
+<script src="tema.js?s=2"></script>
 <link rel="stylesheet" href="ortak/temel.css?s=2">
 <link rel="stylesheet" href="stil.css?s=9">
 <link rel="stylesheet" href="stil/yol.css?s=10">
-<link rel="stylesheet" href="stil/sakin.css?s=4">
+<link rel="stylesheet" href="stil/sakin.css?s=5">
+<link rel="stylesheet" href="stil/marka.css?s=9">
 <script src="betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--yol">
@@ -42,10 +43,12 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Ana menü">
       <ul>
+        <li><a href="urunler.html">Ürünler</a></li>
         <li><a href="yol.html" aria-current="page">Yol haritası</a></li>
+        <li><a href="research.html">Araştırma</a></li>
+        <li><a href="kim.html">Hakkında</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html">Kim geliştiriyor</a>
     <a class="ust__katil" href="katil.html">Katıl</a>
     <a class="ust__dil" href="en/yol.html" hreflang="en" lang="en">EN<span class="gizli"> (English)</span></a>
     <details class="ust__cekmece">
@@ -55,8 +58,8 @@
           <li><a href="index.html#sorun">Bilgi al</a></li>
           <li><a href="urunler.html">Ürünler</a></li>
           <li><a href="yol.html" aria-current="page">Yol haritası</a></li>
-          <li><a href="en/research.html" lang="en">Research</a></li>
-          <li><a href="kim.html">Kim geliştiriyor</a></li>
+          <li><a href="research.html">Araştırma</a></li>
+          <li><a href="kim.html">Hakkında</a></li>
         </ul>
       </nav>
     </details>
@@ -66,6 +69,7 @@
 <main id="icerik">
 <!-- Açılış: başlık ve üç duraklı yol; soldan sağa bugün, şimdi, sırada. -->
   <section class="yh-acilis" data-perde aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <h1 class="yh-acilis__baslik" id="baslik">Yol haritası</h1>
     <p class="yh-acilis__govde">Ne yapıldı, sırada ne var; her işin yanında durumu.</p>
     <ol class="yh-yol" aria-label="Kısaca">
@@ -94,6 +98,7 @@
   </section>
 
   <!-- 01 · Şimdi ve kilometre taşları -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne yh-sirada" id="simdi" aria-labelledby="simdi-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">01</span>Şimdi</p>
     <h2 class="yh-sirada__baslik" id="simdi-baslik">Deneme hazırlığı</h2>
@@ -133,6 +138,7 @@
 
   <!-- 02 · Hedef ve destek: solda hedef ve altında düğme, sağda destek; telefonda alt alta
        (hedef, destek, düğme). -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--yuzey yh-gelecek" id="hedef" aria-labelledby="hedef-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">02</span>Hedef ve destek</p>
     <h2 class="yh-gelecek__baslik" id="hedef-baslik"><span class="yh-dev">Hedef</span> <span class="yh-gelecek__ince">ve destek</span></h2>
@@ -165,12 +171,12 @@
       </div>
       <div class="yh-gelecek__eylem">
         <p class="iletisim"><a class="dugme" href="mailto:ondersamet1997@gmail.com">Destek olmak için yazın<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></p>
-        <p class="iletisim__adres">ondersamet1997@gmail.com</p>
       </div>
     </div>
   </section>
 
   <!-- 03 · Geçmiş sürümler -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne yh-gecmis" id="gecmis" aria-labelledby="gecmis-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">03</span>Geçmiş sürümler</p>
     <h2 class="yh-gecmis__baslik" id="gecmis-baslik"><span class="yh-dev">Defterden</span> <span class="yh-gecmis__ince">ortak kaynağa</span></h2>
@@ -215,6 +221,7 @@
   </section>
 
   <!-- 04 · Belgeler -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne sahne--yuzey yh-kanitlar" id="belgeler" aria-labelledby="belgeler-baslik">
     <p class="etiket"><span class="etiket__no" aria-hidden="true">04</span>Belgeler</p>
     <h2 class="yh-kanitlar__baslik" id="belgeler-baslik"><span class="yh-dev">Kendiniz</span> <span class="yh-kanitlar__ince">bakın</span></h2>
@@ -250,10 +257,10 @@
 
 <footer class="alt">
   <p>töre · Kaynak kodu 0.20.0</p>
-  <p><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html" aria-current="page">Yol haritası</a><span aria-hidden="true">·</span><a href="en/research.html" lang="en">Research</a><span aria-hidden="true">·</span><a href="kim.html">Kim geliştiriyor</a><span aria-hidden="true">·</span><a href="baglam.html">Geliştiriciler için</a></p>
+  <p><a href="urunler.html">Ürünler</a><span aria-hidden="true">·</span><a href="yol.html" aria-current="page">Yol haritası</a><span aria-hidden="true">·</span><a href="research.html">Araştırma</a><span aria-hidden="true">·</span><a href="kim.html">Hakkında</a><span aria-hidden="true">·</span><a href="baglam.html">Geliştiriciler için</a></p>
   <p><a href="kim.html#lisans">Açık kaynak: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Kaynak kodu (GitHub)</a></p>
   <p>Bu site çerez ve izleme kullanmaz; dışarıdan hiçbir şey yüklemez.</p>
-  <p>Yazı tipi: Literata (SIL Open Font License)</p>
+
 </footer>
 
 </body>

@@ -24,11 +24,12 @@
 <meta property="og:image:alt" content="töre: an auditable medium.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
-<script src="../tema.js?s=1"></script>
+<script src="../tema.js?s=2"></script>
 <link rel="stylesheet" href="../ortak/temel.css?s=2">
 <link rel="stylesheet" href="../stil.css?s=9">
 <link rel="stylesheet" href="../stil/kim.css?s=9">
-<link rel="stylesheet" href="../stil/sakin.css?s=4">
+<link rel="stylesheet" href="../stil/sakin.css?s=5">
+<link rel="stylesheet" href="../stil/marka.css?s=9">
 <script src="../betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--kim">
@@ -41,10 +42,12 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Main menu">
       <ul>
+        <li><a href="urunler.html">Products</a></li>
         <li><a href="yol.html">Roadmap</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="kim.html" aria-current="page">About</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html" aria-current="page">Who develops töre</a>
     <a class="ust__katil" href="katil.html">Join</a>
     <a class="ust__dil" href="../kim.html?dil=tr" hreflang="tr" lang="tr">TR<span class="gizli"> (Türkçe)</span></a>
     <details class="ust__cekmece">
@@ -55,7 +58,7 @@
           <li><a href="urunler.html">Products</a></li>
           <li><a href="yol.html">Roadmap</a></li>
           <li><a href="research.html">Research</a></li>
-          <li><a href="kim.html" aria-current="page">Who develops töre</a></li>
+          <li><a href="kim.html" aria-current="page">About</a></li>
         </ul>
       </nav>
     </details>
@@ -65,19 +68,20 @@
 <main id="icerik">
 <!-- Açılış: etiket, tek cümlelik başlık, kısa paragraf ve iki iletişim düğmesi; hepsi aynı sol çizgide. -->
   <section class="kim-perde" data-perde aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <div class="kim-perde__ic">
       <p class="kim-perde__etiket">Who develops töre</p>
       <h1 class="kim-perde__baslik" id="baslik"><span>An independent,</span> <span>open venture.</span></h1>
-      <p class="kim-perde__govde">töre’s founder has worked on human feedback (RLHF) data for large language models. At the start, the founder approves the information that goes into töre; every record says so. Later, approval passes along a chain of trust.</p>
+      <p class="kim-perde__govde">töre takes its name from the Turkish word for customary law. Its founder has worked on human feedback (RLHF) data for large language models. At the start, the founder approves the information that goes into töre; every record says so. Later, approval passes along a chain of trust.</p>
       <div class="kim-perde__eylem" id="iletisim">
         <p class="iletisim"><a class="dugme" href="mailto:ondersamet1997@gmail.com">Write by email<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><a class="dugme dugme--ikincil" href="https://www.linkedin.com/company/tore-app/">Write on LinkedIn<svg class="ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></p>
-        <p class="iletisim__adres">ondersamet1997@gmail.com</p>
       </div>
     </div>
   </section>
 
   <!-- Denetlenebilir bilgiler: üç yalın blok. Her blokta başlık ve metin bir arada; altındaki
        bağlantılar (Sayım dahil) yan yana bloklarda aynı çizgiden başlar. -->
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne dogrula" id="dogrula" aria-labelledby="dogrula-baslik">
     <div class="dogrula__bas">
       <h2 class="dogrula__baslik" id="dogrula-baslik"><span class="agir">Checkable</span> <span class="hafif">facts</span></h2>
@@ -125,10 +129,10 @@
 
 <footer class="alt">
   <p>töre · Source code 0.20.0</p>
-  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html" aria-current="page">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
+  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html">Research</a><span aria-hidden="true">·</span><a href="kim.html" aria-current="page">About</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
-  <p>Typeface: Literata (SIL Open Font License)</p>
+
 </footer>
 
 </body>

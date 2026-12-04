@@ -1,0 +1,795 @@
+/* töre · marka katmanı (4 Aralık 2026, kesin marka kimliği: Çini; Önder onayı 04.31).
+   Rehber: https://claude.ai/artifact/SjYU6t4i7VLMrXVePBohc7 · esas: /mnt/project-files/marka/tokenlar.css.
+   Her sayfada en son yüklenir. Eski değişken adları korunur, değerleri tokenlara bağlanır:
+     KOYU  zemin #0D1B2B · yazı #F5F1E8 · primary güneş sarısı · secondary Türk kırmızısı · accent turkuaz
+     AÇIK  zemin #F5F1E8 · yazı #0D1B2A · primary turkuaz · secondary güneş sarısı · accent Türk kırmızısı
+   --vurgu  primary'nin yazıda okunan tonu (bağlantı, numara, etiket)
+   --dugme  primary'nin alan rengi (düğme, Katıl, kenar suyu); üstündeki yazı --dugme-yazi
+   --tore / --tore-yazi  töre'nin sesi: iki temada da güneş sarısı (alan / yazı tonu)
+   --turkuaz / --turkuaz-yazi  yapay zekânın sesi ve desenler
+   --mercan  itiraz, "kaynak yok" (kırmızının yazı tonu)
+   Yazı: Literata yalnız 400 ve 700. Bölümler arasında zemin hiç değişmez. */
+
+:root {
+  --gece: #0D1B2B;
+  --murekkep: #142638;
+  --cizgi: #22384D;
+  --kirik-beyaz: #F5F1E8;
+  --soluk: #A3B3C2;
+  --turkuaz: #1FC1B4;
+  --turkuaz-yazi: #1FC1B4;
+  --turkuaz-alan: transparent;
+  --vurgu: #E9B63F;
+  --dugme: #E9B63F;
+  --dugme-yazi: #0D1B2A;
+  --tore: #E9B63F;
+  --tore-yazi: #E9B63F;
+  --okru: #E9B63F;
+  --mercan: #FF5A5F;
+  --kirmizi: #E30A17;
+  --kobalt-koyu: #0D1B2B;
+  --desen-opak: .45;
+  --kose-opak: .1;
+  --perde: var(--gece);
+  --perde-derin: var(--gece);
+  --perde-yazi: var(--kirik-beyaz);
+  --perde-soluk: var(--soluk);
+  --perde-cizgi: color-mix(in srgb, var(--kirik-beyaz) 22%, transparent);
+  --perde-okru: var(--vurgu);
+  --serit: url("../ortak/desen/serit-ana.svg");
+  --kose: url("../ortak/desen/buyuk-goz.svg");
+}
+.acik {
+  --gece: #F5F1E8;
+  --murekkep: #EBE4D6;
+  --cizgi: #D9D0BE;
+  --kirik-beyaz: #0D1B2A;
+  --soluk: #4A5868;
+  --turkuaz: #1FC1B4;
+  --turkuaz-yazi: #0C7A71;
+  --turkuaz-alan: color-mix(in srgb, #1FC1B4 16%, transparent);
+  --vurgu: #0C7A71;
+  --dugme: #1FC1B4;
+  --dugme-yazi: #0D1B2A;
+  --tore: #E9B63F;
+  --tore-yazi: #8A6400;
+  --okru: #8A6400;
+  --mercan: #D40916;
+  --kirmizi: #E30A17;
+  --desen-opak: .6;
+  --kose-opak: .22;
+  --perde: var(--gece);
+  --perde-derin: var(--gece);
+  --perde-yazi: var(--kirik-beyaz);
+}
+
+/* Sayfanın motifleri (rehber: her sayfa kendi işini söyler). */
+.sayfa--urunler { --serit: url("../ortak/desen/serit-urunler.svg"); --kose: url("../ortak/desen/buyuk-koc.svg"); }
+.sayfa--yol { --serit: url("../ortak/desen/serit-yol.svg"); --kose: url("../ortak/desen/buyuk-su.svg"); }
+.sayfa--kim { --serit: url("../ortak/desen/serit-hakkinda.svg"); --kose: url("../ortak/desen/buyuk-agac.svg"); }
+.sayfa--arastirma { --serit: url("../ortak/desen/serit-arastirma.svg"); --kose: url("../ortak/desen/buyuk-yildiz.svg"); }
+.sayfa--katil { --serit: url("../ortak/desen/serit-katil.svg"); --kose: url("../ortak/desen/buyuk-bukagi-yalin.svg"); }
+.sayfa--baglam { --serit: url("../ortak/desen/serit-gelistirici.svg"); --kose: url("../ortak/desen/buyuk-cengel.svg"); }
+
+/* ---------- Zemin tek renk ---------- */
+body,
+.sahne,
+.sahne--yuzey,
+.sahne--bolunmus,
+.sahne--ekran .bolum,
+.sahne--kapanis,
+.perde,
+section[data-perde] { background: var(--gece); }
+.perde--a::after { background: transparent !important; }
+.kim-perde,
+.ur-acilis,
+.yh-acilis { background: var(--gece) !important; }
+/* İlk ekrandaki büyük Katıl eskiden mavi perdenin kendisiydi: zemini, tonu ve kenar deseni kalkar. */
+.secenek--katil { background: transparent !important; }
+.secenek--katil::before,
+.secenek--katil::after { content: none !important; }
+.saten,
+.saten-dugme { display: none !important; }
+.sayfa--ana .sahne--kapanis::after { content: none !important; }
+/* Desen ya da mühür, ikisi birden değil: bölümdeki ayrı motif mühürleri kalkar. */
+.motif--blok { display: none !important; }
+
+/* ---------- Bölüm ayırıcı: sayfanın desen şeridi ---------- */
+.ayirici {
+  position: relative;
+  height: 26px;
+  margin: 0;
+  background: var(--serit) center / auto 26px repeat-x;
+  opacity: var(--desen-opak);
+  pointer-events: none;
+}
+
+/* ---------- Açılışta köşeden taşan tek büyük motif ----------
+   Çok soluk, yazının altına girmez, menüye taşmaz (bölümün içinde kırpılır). */
+main > :first-child { position: relative; overflow: hidden; }
+.kose-motif {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--ust) + 2vh);
+  right: -7vw;
+  width: min(34vw, 46vh);
+  aspect-ratio: 1;
+  background: var(--kose) center / contain no-repeat;
+  opacity: var(--kose-opak);
+  pointer-events: none;
+}
+/* Ana sayfa ve Geliştiriciler: sağ sütunda örnek pencere durur; motif slogan bloğu ile pencere
+   arasındaki boşlukta, alttan taşar. */
+.sayfa--ana .kose-motif {
+  top: auto;
+  right: calc(29.9% + 2vw);
+  bottom: -18vh;
+  width: min(26vw, 52vh);
+}
+@media (max-width: 760px) {
+  .kose-motif { display: none; }
+}
+
+/* ---------- Üst şerit: tek satır, tam kelime ----------
+   Ürünler · Yol haritası · Araştırma · Hakkında · Katıl. Altında dikkat renginde ince üçgen kenar
+   suyu; sayfa desenleri oraya girmez. Sığmazsa (betik .ust--dar) ya da dar ekranda menü çekmeceye geçer. */
+.ust { grid-template-columns: auto minmax(0, 1fr); }
+.ust__sag { gap: 2px; padding-left: 16px; }
+.ust__sag > .ust__menu { flex: 0 1 auto; margin-left: auto; }
+.ust__menu ul { gap: 0 clamp(2px, .6vw, 10px); flex-wrap: wrap; }
+.ust__menu a { font-weight: 400; letter-spacing: 0; padding: 0 9px; }
+.ust::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7px;
+  background: var(--dugme);
+  -webkit-mask: url("../ortak/desen/kenar-suyu.svg") 0 0 / 21px 7px repeat-x;
+  mask: url("../ortak/desen/kenar-suyu.svg") 0 0 / 21px 7px repeat-x;
+  opacity: .85;
+  pointer-events: none;
+}
+@media (min-width: 1001px) {
+  .ust__menu { display: block; }
+  .ust__cekmece { display: none; }
+}
+@media (max-width: 1000px) {
+  .ust__menu { display: none; }
+  .ust__cekmece { display: block; }
+}
+.ust--dar .ust__menu { display: none; }
+.ust--dar .ust__cekmece { display: block; }
+
+/* Katıl her ekranda görünür: dikkat renginde çerçeveli hap. */
+.sayfa--ana .ust__katil,
+.ust__katil,
+.kaydirildi .ust__katil,
+.asagi .ust__katil {
+  visibility: visible;
+  opacity: 1;
+  margin-left: 6px;
+  background: transparent;
+  color: var(--vurgu);
+  box-shadow: inset 0 0 0 1.5px var(--dugme);
+}
+.ust__katil:hover,
+.kaydirildi .ust__katil:hover,
+.asagi .ust__katil:hover {
+  background: color-mix(in srgb, var(--dugme) 14%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--dugme);
+}
+
+/* ---------- Turkuaz: yapay zekânın sesi ----------
+   Açık temada turkuaz yazı olmaz (2:1): yazı lacivert kalır, turkuaz kenar ve alan olur. */
+.pencere__arac,
+.replik__cumle,
+.cevap__kim,
+.cevap--yz .cevap__soz { color: var(--turkuaz-yazi); }
+.cevap--yz { background: color-mix(in srgb, var(--murekkep) 100%, transparent); }
+.acik .cevap--yz { background: var(--turkuaz-alan); }
+.acik .cevap--tore .cevap__kim { color: var(--tore-yazi); }
+
+/* Eski açılış ve bölüm motifleri kalkar: açılışta yalnız köşedeki tek büyük motif var. */
+.sayfa--katil .perde--tek::after,
+.kim-perde::after,
+.sayfa--ana .sahne--sorun::after,
+.ur-acilis::after,
+.yh-acilis::after { content: none !important; }
+
+/* Birincil düğme dikkat renginde (sayfa başına bir asıl çağrı). */
+.iletisim .dugme:not(.dugme--ikincil),
+:is(.zemin-perde, .sahne--kapanis, .perde--tek) .iletisim .dugme:not(.dugme--ikincil) {
+  background: var(--dugme);
+  color: var(--dugme-yazi);
+}
+.iletisim .dugme:not(.dugme--ikincil):hover,
+:is(.zemin-perde, .sahne--kapanis, .perde--tek) .iletisim .dugme:not(.dugme--ikincil):hover {
+  background: color-mix(in srgb, var(--dugme) 86%, var(--kirik-beyaz));
+}
+
+/* Üçgen kenar suyu eski ilerleme çizgisinin yerini alır (aynı sözde öğe). */
+.sayfa--ana .ust::after,
+.asagi .sayfa--ana .ust::after {
+  height: 7px;
+  transform: none !important;
+  animation: none !important;
+  opacity: .85 !important;
+}
+
+/* Dikkat rengi ekranda en çok iki kez: devam bağlantıları ve liste çizgileri yazı renginde kalır. */
+.ileri { color: var(--kirik-beyaz); }
+.ileri .ok { color: var(--soluk); }
+.ileri:hover .ok { color: var(--kirik-beyaz); }
+.guven__listeler .yalin:first-child ul > li::before { color: var(--soluk); }
+.sahne--ekran .bolum--bugun > .durum-satiri { border-top-color: color-mix(in srgb, var(--kirik-beyaz) 40%, transparent); }
+.sahne--ekran .bolum--deneme > .durum-satiri { border-top-color: color-mix(in srgb, var(--kirik-beyaz) 30%, transparent); }
+.perde--a .perde__sag,
+.perde--a .secenek--bilgi { background: transparent !important; }
+.alt a { color: var(--soluk); text-decoration-color: color-mix(in srgb, var(--soluk) 50%, transparent); }
+.alt a:hover { color: var(--kirik-beyaz); }
+
+/* Birincil düğmeler alan renginde; töre kaydının işareti ve bağlantısı töre'nin sesinde (sarı). */
+.dugme:not(.dugme--ikincil) { background: var(--dugme); color: var(--dugme-yazi); }
+.dugme:not(.dugme--ikincil):hover { background: color-mix(in srgb, var(--dugme) 86%, var(--kirik-beyaz)); }
+.kayit__etiket::before,
+.ornek-kayit__etiket::before { background: var(--tore); }
+.kayit__alanlar a { color: var(--tore-yazi); }
+::selection { background: var(--dugme); color: var(--dugme-yazi); }
+
+/* ---------- Yazı ölçeği: telefonda 1.25, geniş ekranda 1.414 oranı ----------
+   Açılışların dev başlıkları olduğu gibi kalır (değişmeyenler). Bölüm başlığı h2, kart başlığı
+   h3, küçük blok adı h5 basamağında. Yalnız Literata 400 ve 700. */
+:root {
+  --baslik: 2.441rem;
+  --o-h3: 1.953rem;
+  --o-h4: 1.563rem;
+  --o-h5: 1.25rem;
+  --o-kucuk: .8125rem;
+}
+@media (min-width: 900px) {
+  :root {
+    --baslik: 3.997rem;
+    --o-h3: 2.827rem;
+    --o-h4: 1.999rem;
+    --o-h5: 1.414rem;
+  }
+}
+.sahne__baslik { font-size: var(--baslik); line-height: 1.1; }
+.kapanis__baslik,
+.kapanis--sade .kapanis__baslik { font-size: var(--baslik); line-height: 1.1; }
+.bolum__ad { font-size: var(--o-h3); line-height: 1.12; }
+.yalin__ad { font-size: var(--o-h5); line-height: 1.25; }
+.sayfa--ana :is(.adimlar, .guven__listeler) .yalin__ad { font-size: var(--o-h5); }
+.hafif { font-weight: 400; }
+.agir { font-weight: 700; }
+
+/* =====================================================================
+   4 Ara geri bildirimi: Türk motifleri zeminde görünür, açılışta iki renk,
+   renk yalnız vurguda, üst çizgi sade.
+   ===================================================================== */
+
+/* ---------- Zemin: düz. Duvar kâğıdı gibi tekrar eden doku yalnız açılışın sol yarısında;
+   öteki bölümlerde motif içeriğin işini görür (damga, akış, odak). ---------- */
+:root { --doku: url("../ortak/desen/doku-goz-k.svg"); --doku-boy: 104px; }
+.acik { --doku: url("../ortak/desen/doku-goz-a.svg"); }
+.sayfa--urunler { --doku: url("../ortak/desen/doku-koc-k.svg"); }
+.acik .sayfa--urunler { --doku: url("../ortak/desen/doku-koc-a.svg"); }
+.sayfa--yol { --doku: url("../ortak/desen/doku-su-k.svg"); }
+.acik .sayfa--yol { --doku: url("../ortak/desen/doku-su-a.svg"); }
+.sayfa--kim { --doku: url("../ortak/desen/doku-agac-k.svg"); }
+.acik .sayfa--kim { --doku: url("../ortak/desen/doku-agac-a.svg"); }
+.sayfa--arastirma { --doku: url("../ortak/desen/doku-yildiz-k.svg"); }
+.acik .sayfa--arastirma { --doku: url("../ortak/desen/doku-yildiz-a.svg"); }
+.sayfa--katil { --doku: url("../ortak/desen/doku-bukagi-k.svg"); }
+.acik .sayfa--katil { --doku: url("../ortak/desen/doku-bukagi-a.svg"); }
+.sayfa--baglam { --doku: url("../ortak/desen/doku-cengel-k.svg"); }
+.acik .sayfa--baglam { --doku: url("../ortak/desen/doku-cengel-a.svg"); }
+.sayfa--ana .sahne--sorun { --doku: url("../ortak/desen/doku-goz-k.svg"); }
+.acik .sayfa--ana .sahne--sorun { --doku: url("../ortak/desen/doku-goz-a.svg"); }
+.sayfa--ana .sahne--nasil { --doku: url("../ortak/desen/doku-su-k.svg"); }
+.acik .sayfa--ana .sahne--nasil { --doku: url("../ortak/desen/doku-su-a.svg"); }
+.sayfa--ana .sahne--guven { --doku: url("../ortak/desen/doku-yildiz-k.svg"); }
+.acik .sayfa--ana .sahne--guven { --doku: url("../ortak/desen/doku-yildiz-a.svg"); }
+.sayfa--ana #bugun { --doku: url("../ortak/desen/doku-koc-k.svg"); }
+.acik .sayfa--ana #bugun { --doku: url("../ortak/desen/doku-koc-a.svg"); }
+.sayfa--ana .sahne--kapanis { --doku: url("../ortak/desen/doku-bukagi-k.svg"); }
+.acik .sayfa--ana .sahne--kapanis { --doku: url("../ortak/desen/doku-bukagi-a.svg"); }
+main .sahne,
+main .sahne--yuzey,
+main .sahne--kapanis,
+main section[data-perde],
+main .perde--tek,
+.kim-perde,
+.ur-acilis,
+.yh-acilis,
+.sayfa--ana #bugun {
+  background: var(--gece) !important;
+}
+/* Bölümün içindeki iç içe sahneler zemini bir kez taşır. */
+main .sahne .sahne,
+main section .sahne--bolunmus,
+.sahne--ekran .bolum { background: transparent !important; }
+
+/* ---------- Açılış: iki renkli perde geri geldi (palet içinde) ----------
+   Sol: turkuazla derinleşmiş lacivert, üstünde göz/muska dokusu daha belirgin.
+   Sağ: yüzey rengi, örnek pencere. Açık temada sol turkuaz alan, sağ kâğıdın bir ton koyusu. */
+.perde--a {
+  --perde-sol: color-mix(in srgb, #1FC1B4 13%, #0D1B2B);
+  --perde-sol-doku: url("../ortak/desen/doku-goz-kg.svg");
+  --perde-sag: #142638;
+}
+.acik .perde--a {
+  --perde-sol: color-mix(in srgb, #1FC1B4 20%, #F5F1E8);
+  --perde-sol-doku: url("../ortak/desen/doku-goz-ag.svg");
+  --perde-sag: #EBE4D6;
+}
+.perde--a { background: var(--perde-sol-doku) 0 0 / 104px 104px repeat, var(--perde-sol) !important; }
+@media (min-width: 761px) {
+  .perde--a::after { background: var(--perde-sag) !important; }
+  .perde--a .perde__sag { background: var(--perde-sag) !important; }
+}
+@media (max-width: 760px) {
+  .perde--a .perde__sag { background: var(--perde-sag) !important; }
+}
+/* Köşe motifi iki rengin sınırında durur, sola taşan dokuyla çakışmasın diye kaldırıldı. */
+.sayfa--ana .kose-motif { display: none; }
+
+/* ---------- Boş kalan sağ taraf: bölümün büyük motifi ----------
+   Geniş ekranda yazı sola yaslı bölümlerin sağında tek büyük motif; dar ekranda gizli. */
+.buyuk-motif { display: none; }
+@media (min-width: 1001px) {
+  .sahne--sorun { position: relative; }
+  .buyuk-motif {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    right: calc(var(--kenar) + 2vw);
+    top: calc(var(--ust) + (var(--vh) * 100 - var(--ust) - min(30vw, 54vh)) / 2);
+    width: min(30vw, 54vh);
+    aspect-ratio: 1;
+    background: var(--kose) center / contain no-repeat;
+    opacity: .34;
+    pointer-events: none;
+  }
+  .acik .buyuk-motif { opacity: .4; }
+  .buyuk-motif--goz { --kose: url("../ortak/desen/buyuk-goz.svg"); }
+  .buyuk-motif--bukagi { --kose: url("../ortak/desen/buyuk-bukagi-yalin.svg"); }
+  .sahne--sorun > :not(.buyuk-motif) { position: relative; z-index: 1; }
+}
+
+/* ---------- Aynı soru iki kez: yazı kırık beyaz, renk yalnız etikette ve üst çizgide ---------- */
+.iki__soru { color: var(--kirik-beyaz) !important; }
+.cevap--yz .cevap__soz,
+.cevap__soz { color: var(--kirik-beyaz) !important; }
+.cevap__durum { color: var(--soluk); }
+.cevap__durum a { color: var(--kirik-beyaz) !important; text-decoration-color: var(--tore); }
+.cevap { background: color-mix(in srgb, var(--murekkep) 92%, transparent) !important; }
+.acik .cevap { background: color-mix(in srgb, #FFFFFF 55%, transparent) !important; }
+
+/* ---------- Söz: verir sarı, vermez kırmızı ---------- */
+.guven__listeler .yalin:first-child .yalin__ad,
+.guven__listeler .yalin:first-child .yalin__ad * { color: var(--tore-yazi) !important; }
+.guven__listeler .yalin:last-child .yalin__ad,
+.guven__listeler .yalin:last-child .yalin__ad * { color: var(--mercan) !important; }
+
+/* ---------- Bugün ve sırada: bölümün başlığı görünür ---------- */
+.sayfa--ana #bugun > .bugun__baslik {
+  margin: 0;
+  padding: clamp(36px, calc(var(--vh) * 7), 80px) var(--kenar) 0;
+  font-size: var(--baslik);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--kirik-beyaz);
+}
+.sayfa--ana #bugun > .bugun__baslik .hafif { font-weight: 400; }
+@media (min-width: 761px) {
+  .sayfa--ana #bugun { display: flex; flex-direction: column; min-height: calc(var(--vh) * 100 - var(--ust)); }
+  .sayfa--ana #bugun > .sahne--ekran { flex: 1; min-height: 0 !important; }
+}
+
+/* ---------- Üst çizgi: üçgen şerit yerine ince düz çizgi ---------- */
+.ust::after,
+.sayfa--ana .ust::after,
+.asagi .sayfa--ana .ust::after {
+  height: 1px !important;
+  background: var(--cizgi) !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  opacity: 1 !important;
+}
+.sayfa--ana #bugun .bolum--bugun > .etiket { display: none; }
+
+/* Katıl: ortadaki çağrının iki yanında simetrik bukağı (birlik) motifi. */
+@media (min-width: 1001px) {
+  .sayfa--ana .sahne--kapanis { position: relative; }
+  .sayfa--ana .sahne--kapanis > :not(.buyuk-motif) { position: relative; z-index: 1; }
+  .sahne--kapanis .buyuk-motif {
+    top: calc(var(--ust) + (var(--vh) * 100 - var(--ust) - min(15vw, 30vh)) / 2 - var(--vh) * 9);
+    width: min(15vw, 30vh);
+  }
+  .sahne--kapanis .buyuk-motif--sol { left: calc(var(--kenar) + 40px); right: auto; }
+  .sahne--kapanis .buyuk-motif--sag { right: calc(var(--kenar) + 40px); }
+}
+
+/* ---------- Motif içerikte: anlamıyla ----------
+   Descartes: töre'nin cevabına onay mührü (tamga) basılı; yapay zekânın cevabında mühür yok.
+   Nasıl: üç adımı su yolu birbirine bağlar (bilgi akar).
+   Söz: töre beyaz; "söz verir" sarı ve tamgalı, "söz vermez" kırmızı. */
+:root { --tamga: url("../ortak/desen/tamga-k.svg"); --akis-su: url("../ortak/desen/akis-su-k.svg"); }
+.acik { --tamga: url("../ortak/desen/tamga-a.svg"); --akis-su: url("../ortak/desen/akis-su-a.svg"); }
+.cevap--tore { position: relative; }
+.cevap--tore::after {
+  content: "";
+  position: absolute;
+  top: clamp(14px, 1.6vw, 26px);
+  right: clamp(14px, 1.6vw, 26px);
+  width: clamp(44px, 4.6vw, 72px);
+  aspect-ratio: 1;
+  background: var(--tamga) center / contain no-repeat;
+  transform: rotate(-12deg);
+  opacity: .9;
+  pointer-events: none;
+}
+.sayfa--ana .adimlar .yalin {
+  border-top: 0 !important;
+  padding-top: 30px;
+  background: var(--akis-su) 0 0 / auto 14px repeat-x;
+}
+.guven__listeler .yalin:first-child .yalin__ad .agir,
+.guven__listeler .yalin:last-child .yalin__ad .agir { color: var(--kirik-beyaz) !important; }
+.guven__listeler .yalin:first-child .yalin__ad .hafif { color: var(--tore-yazi) !important; }
+.guven__listeler .yalin:first-child .yalin__ad { display: flex; align-items: center; gap: .3em; flex-wrap: wrap; }
+.guven__listeler .yalin:first-child .yalin__ad::after {
+  content: "";
+  width: 1.5em;
+  aspect-ratio: 1;
+  margin-left: .25em;
+  background: var(--tamga) center / contain no-repeat;
+  transform: rotate(-12deg);
+}
+
+/* =====================================================================
+   Önder'in seçimleri (4 Ara 05.04): Söz A, Bugün 2; her bölümde farklı desen.
+   ===================================================================== */
+
+/* ---------- Bölüm zeminleri: her bölüm motifi başka biçimde kullanır ----------
+   Sorun: büyük göz sağ kenardan taşar. Descartes (Sorun'un ikinci ekranı): iki yanda dikey çengel şeridi.
+   Nasıl: altta su yolu bandı. Söz: sol alttan taşan büyük yıldız. Bugün: sağ üstten taşan koç boynuzu.
+   Katıl: iki yanda bukağı, arkada çok soluk hayat ağacı. Motifler yazının altına girmez; soluk. */
+:root {
+  --iz-goz: url("../ortak/desen/iz-goz-k.svg"); --iz-yildiz: url("../ortak/desen/iz-yildiz-k.svg");
+  --iz-koc: url("../ortak/desen/iz-koc-k.svg"); --iz-agac: url("../ortak/desen/iz-agac-k.svg");
+  --kenar-cengel: url("../ortak/desen/kenar-cengel-k.svg"); --bant-su: url("../ortak/desen/bant-su-k.svg");
+}
+.acik {
+  --iz-goz: url("../ortak/desen/iz-goz-a.svg"); --iz-yildiz: url("../ortak/desen/iz-yildiz-a.svg");
+  --iz-koc: url("../ortak/desen/iz-koc-a.svg"); --iz-agac: url("../ortak/desen/iz-agac-a.svg");
+  --kenar-cengel: url("../ortak/desen/kenar-cengel-a.svg"); --bant-su: url("../ortak/desen/bant-su-a.svg");
+}
+@media (min-width: 761px) {
+  .sayfa--ana #iki { position: relative; }
+  .sayfa--ana #iki::before,
+  .sayfa--ana #iki::after {
+    content: ""; position: absolute; top: 8%; bottom: 8%; width: 28px; pointer-events: none;
+    background: var(--kenar-cengel) center top / 28px 56px repeat-y;
+  }
+  .sayfa--ana #iki::before { left: calc(-1 * var(--kenar) + 14px); }
+  .sayfa--ana #iki::after { right: calc(-1 * var(--kenar) + 14px); transform: scaleX(-1); }
+  .sayfa--ana main .sahne--nasil {
+    background: var(--bant-su) 0 100% / 48px 30px repeat-x, var(--gece) !important;
+    padding-bottom: calc(var(--sahne-ara, 48px) + 40px);
+  }
+  .sayfa--ana main .sahne--guven {
+    background: var(--iz-yildiz) left -14vw bottom -18vh / min(48vw, 78vh) no-repeat, var(--gece) !important;
+  }
+  .sayfa--ana main #bugun {
+    background: var(--iz-koc) right -10vw top -6vh / min(40vw, 66vh) no-repeat, var(--gece) !important;
+  }
+  .sayfa--ana main .sahne--kapanis {
+    background: var(--iz-agac) center 58% / min(46vw, 78vh) no-repeat, var(--gece) !important;
+  }
+}
+@media (min-width: 1001px) {
+  /* Sorun'daki göz büyür ve sağ kenardan yarı taşar. */
+  .sahne--sorun { overflow: hidden; }
+  .sahne--sorun > .buyuk-motif--goz {
+    width: min(46vw, 80vh);
+    right: calc(-1 * min(46vw, 80vh) / 3);
+    top: calc(var(--ust) + (var(--vh) * 100 - var(--ust) - min(46vw, 80vh)) / 2);
+    opacity: .22;
+  }
+  .acik .sahne--sorun > .buyuk-motif--goz { opacity: .28; }
+}
+
+/* ---------- Söz A: mühürlü iki sütun ---------- */
+.guven__listeler { display: none; }
+.soz-kart { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); margin-top: var(--sahne-ara); position: relative; z-index: 1; }
+.soz-kart__ver { position: relative; background: var(--murekkep); border-top: 3px solid var(--tore); padding: clamp(24px, 3vw, 44px); }
+.soz-kart__ver::after { content: ""; position: absolute; right: clamp(18px, 2.4vw, 36px); top: clamp(18px, 2.4vw, 36px); width: clamp(64px, 7vw, 112px); aspect-ratio: 1; background: var(--tamga) center / contain no-repeat; transform: rotate(-14deg); opacity: .95; pointer-events: none; }
+.soz-kart__verme { padding: clamp(24px, 3vw, 44px); border-top: 3px solid var(--mercan); }
+.soz-kart__ad { font-size: var(--o-h5); font-weight: 400; margin: 0 0 18px; padding-right: 96px; }
+.soz-kart__ad .agir { color: var(--kirik-beyaz); font-weight: 700; }
+.soz-kart__ver .soz-kart__ad .hafif { color: var(--tore-yazi); }
+.soz-kart__verme .soz-kart__ad .hafif { color: var(--mercan); }
+.soz-kart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.soz-kart li { position: relative; max-width: 32em; }
+.soz-kart__ver li { padding-left: 34px; }
+.soz-kart__ver li::before { content: ""; position: absolute; left: 0; top: .2em; width: 20px; height: 20px; background: var(--tamga) center / contain no-repeat; }
+.soz-kart__verme li { padding-left: 30px; color: var(--soluk); }
+.soz-kart__verme li::before { content: "✕"; position: absolute; left: 0; color: var(--mercan); font-weight: 700; }
+.acik .soz-kart__ver { background: color-mix(in srgb, #FFFFFF 55%, transparent); }
+@media (max-width: 760px) {
+  .soz-kart { grid-template-columns: minmax(0, 1fr); }
+  .soz-kart__ad { padding-right: 70px; }
+}
+
+/* ---------- Bugün 2: Şimdi · Sırada · Sonra ---------- */
+.sayfa--ana #bugun.yol-pano { display: block; min-height: 0; padding: 0 var(--kenar) clamp(48px, 9vh, 96px); }
+.sayfa--ana #bugun.yol-pano > .bugun__baslik { padding-left: 0; padding-right: 0; margin-bottom: clamp(24px, 4.5vh, 48px); }
+.yol-pano__sutunlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); position: relative; z-index: 1; }
+.yol-pano__sutun { background: var(--murekkep); padding: clamp(20px, 2vw, 28px); }
+.acik .yol-pano__sutun { background: color-mix(in srgb, #FFFFFF 55%, transparent); }
+.yol-pano__ad { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--soluk); margin: 0 0 8px; }
+.yol-pano__sutun:first-child .yol-pano__ad { color: var(--tore-yazi); }
+.yol-pano__is { padding: 16px 0; border-top: 1px solid var(--cizgi); }
+.yol-pano__is h4 { font-size: clamp(18px, 1.35vw, 21px); font-weight: 700; margin: 0 0 4px; line-height: 1.25; }
+.yol-pano__is p { margin: 0 0 12px; color: var(--soluk); font-size: 16px; }
+.yol-pano__is p a { color: var(--kirik-beyaz); }
+.yol-pano__cubuk { height: 6px; background: var(--cizgi); border-radius: 3px; overflow: hidden; }
+.yol-pano__cubuk i { display: block; height: 100%; width: 0; background: var(--tore); }
+.yol-pano__cubuk i[data-p="10"] { width: 10%; }
+.yol-pano__cubuk i[data-p="80"] { width: 80%; }
+.yol-pano__cubuk i[data-p="100"] { width: 100%; }
+.yol-pano__ileri { display: inline-flex; margin-top: clamp(20px, 3.5vh, 36px); position: relative; z-index: 1; }
+@media (max-width: 900px) {
+  .yol-pano__sutunlar { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 761px) {
+  .sayfa--ana .sahne--guven > .soz-kart { grid-row: 5; margin-top: clamp(28px, calc(var(--vh) * 5), 48px); }
+  .sayfa--ana .sahne--guven > .sss { grid-row: 6; }
+}
+
+/* =====================================================================
+   4 Ara 05.17 geri bildirimi
+   ===================================================================== */
+/* Açılıştan Sorun'a geçiş: ayırıcı şerit yok; iki renk ve doku dipte sayfa zeminine erir. */
+.perde--a {
+  background:
+    linear-gradient(to bottom, transparent 62%, var(--gece) 100%),
+    var(--perde-sol-doku) 0 0 / 104px 104px repeat,
+    var(--perde-sol) !important;
+}
+@media (min-width: 761px) {
+  .perde--a::after,
+  .perde--a .perde__sag { background: linear-gradient(to bottom, var(--perde-sag) 62%, var(--gece) 100%) !important; }
+}
+
+/* Bilgi al, Katıl kadar dolu: başlık, ok ve dört konu. */
+.secenek__konular { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; grid-column: 1 / -1; }
+.secenek__konular > span {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px 5px 10px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--turkuaz-yazi) 45%, transparent);
+  font-size: 14px; line-height: 1.2; color: var(--kirik-beyaz); white-space: nowrap;
+}
+.secenek__konular > span::before {
+  content: ""; width: 11px; height: 11px; flex: none;
+  background: url("../ortak/desen/buyuk-goz.svg") center / contain no-repeat;
+}
+.secenek--bilgi:hover .secenek__konular > span { border-color: var(--turkuaz-yazi); }
+
+/* Araştırma: makale kartı alt alta (3 satırlık hizalı ızgara 5 öğeyi üst üste bindiriyordu). */
+.makaleler > .makale-kart,
+.yalin-liste--hizali > .makale-kart { display: flex !important; flex-direction: column; grid-row: auto !important; }
+
+/* Söz bir ekrana sığar: başlık ve açıklama solda, akış sağda; kartlar sıkı. */
+@media (min-width: 1001px) {
+  .sayfa--ana .sahne--guven { row-gap: 0; }
+  .sayfa--ana .sahne--guven > .sahne__baslik { grid-row: 3; }
+  .sayfa--ana .sahne--guven > .guven__govde { grid-row: 4; align-self: start; }
+  .sayfa--ana .sahne--guven > .sahne__baslik { font-size: clamp(34px, min(3.4vw, calc(var(--vh) * 6.2)), 64px); grid-column: 1 / span 7; }
+  .sayfa--ana .sahne--guven > .guven__govde { grid-column: 1 / span 7; margin-top: clamp(10px, calc(var(--vh) * 1.8), 18px); }
+  .sayfa--ana .sahne--guven > .akis { grid-row: 3 / span 2; align-self: center; margin-top: 0; }
+  .sayfa--ana .sahne--guven > .soz-kart { grid-row: 5; margin-top: clamp(16px, calc(var(--vh) * 3.2), 36px); }
+  .sayfa--ana .sahne--guven > .sss { grid-row: 6; align-self: start; margin-top: clamp(12px, calc(var(--vh) * 2.2), 24px); }
+  .sayfa--ana .soz-kart__ver, .sayfa--ana .soz-kart__verme { padding: clamp(16px, calc(var(--vh) * 2.6), 32px) clamp(20px, 2.4vw, 36px); }
+  .sayfa--ana .soz-kart ul { gap: clamp(6px, calc(var(--vh) * 1.2), 12px); }
+  .sayfa--ana .soz-kart li { font-size: clamp(15px, min(1.15vw, calc(var(--vh) * 2.3)), 19px); line-height: 1.45; }
+  .sayfa--ana .soz-kart__ad { margin-bottom: clamp(8px, calc(var(--vh) * 1.6), 16px); }
+  .sayfa--ana .soz-kart__ver::after { width: clamp(52px, min(5vw, calc(var(--vh) * 9)), 92px); }
+}
+
+/* Kesilen dev motifler gerilim yaratıyordu: her motif bölümünün içinde, bütün hâliyle ve boş alanda durur. */
+@media (min-width: 761px) {
+  .sayfa--ana main .sahne--guven {
+    background: var(--iz-yildiz) right calc(var(--kenar) + 4vw) bottom calc(var(--vh) * 8) / min(16vw, 28vh) no-repeat, var(--gece) !important;
+  }
+  .sayfa--ana main #bugun {
+    background: var(--iz-koc) right calc(var(--kenar) + 1vw) top clamp(24px, calc(var(--vh) * 5), 56px) / min(10vw, 17vh) no-repeat, var(--gece) !important;
+  }
+}
+@media (min-width: 1001px) {
+  .sahne--sorun > .buyuk-motif--goz {
+    width: min(30vw, 50vh);
+    right: calc(var(--kenar) + 4vw);
+    top: calc(var(--ust) + (var(--vh) * 100 - var(--ust) - min(30vw, 50vh)) / 2);
+    opacity: .2;
+  }
+  .acik .sahne--sorun > .buyuk-motif--goz { opacity: .26; }
+}
+/* Sayfa açılışlarındaki büyük motif de ekran kenarından kesilmez. */
+.kose-motif { right: var(--kenar); top: calc(var(--ust) + 6vh); width: min(24vw, 38vh); }
+
+/* Tur 5 · en alta inince geri çekmesin: altbilgiye de bir yaslanma noktası */
+@media (min-width: 1181px) {
+  .sayfa--ana > footer, .sayfa--ana footer.alt { scroll-snap-align: end; }
+}
+
+/* ---------- Tur 5 · Descartes: terazi (seçim B). Kutu yok; iki cevap ortadaki çizginin iki yanında.
+   Terazi töre'den yana ağır basar: töre'nin cevabı daha geniş, daha büyük, kalın ve tamgalı;
+   yapay zekânın cevabı küçük ve soluk. ---------- */
+.iki--terazi .iki__soru {
+  justify-self: center; text-align: center; max-width: 28em;
+  font-size: clamp(22px, 2vw, 36px); text-wrap: balance;
+}
+.iki--terazi .cevap { background: none !important; border: 0; border-radius: 0; padding: 8px clamp(16px, 2.6vw, 52px); }
+.iki--terazi .cevap--tore::after { display: none; }
+.iki--terazi .iki__orta { display: none; }
+.iki--terazi .cevap--yz .cevap__kim { color: var(--turkuaz-yazi); }
+.iki--terazi .cevap--yz .cevap__soz { font-size: clamp(18px, 1.4vw, 24px); color: color-mix(in srgb, var(--kirik-beyaz) 58%, var(--gece)) !important; }
+.iki--terazi .cevap--yz .cevap__soz { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--mercan) 70%, transparent); text-decoration-thickness: 2px; }
+.iki--terazi .cevap--tore .cevap__soz { font-size: clamp(24px, 2.5vw, 44px); font-weight: 700; line-height: 1.25; }
+.iki--terazi .cevap--tore .cevap__kim { font-size: 15px; letter-spacing: .02em; }
+.iki--terazi .cevap--tore .cevap__durum { font-size: 16px; }
+.iki--terazi .cevap--tore .cevap__durum::before {
+  content: ""; display: inline-block; width: 1.5em; aspect-ratio: 1; margin-right: .5em; vertical-align: -.35em;
+  background: var(--tamga) center / contain no-repeat;
+}
+@media (min-width: 761px) {
+  .iki--terazi .iki__kartlar { grid-template-columns: minmax(0, 4fr) 72px minmax(0, 7fr); gap: 0; align-items: center; }
+  .iki--terazi .cevap--yz { text-align: right; justify-items: end; }
+  .iki--terazi .iki__orta { display: block; position: relative; align-self: stretch; min-height: 180px; }
+  .iki--terazi .iki__orta::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; translate: -1px 0;
+    background: linear-gradient(var(--turkuaz-yazi), var(--tore)); opacity: .55;
+  }
+  .iki--terazi .iki__orta::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 56px; aspect-ratio: 1; translate: -50% -50%;
+    background: var(--tamga) center / contain no-repeat, var(--gece); border-radius: 50%;
+  }
+  .iki--terazi .cevap--tore .cevap__durum::before { display: none; }
+}
+@media (max-width: 760px) {
+  .iki--terazi .cevap--yz { border-left: 2px solid color-mix(in srgb, var(--turkuaz-yazi) 50%, transparent); }
+  .iki--terazi .cevap--tore { border-left: 3px solid var(--tore); }
+}
+/* #iki bir flex sütunu: ortalama align-self ile; çok geniş ekranda terazi okunur genişlikte kalır */
+.iki--terazi .iki__soru { align-self: center; margin-inline: auto; }
+.iki--terazi .iki__kartlar { width: min(100%, 1500px); align-self: center; margin-inline: auto; }
+@media (min-width: 1800px) {
+  .iki--terazi .iki__soru { font-size: clamp(30px, 1.9vw, 44px); }
+  .iki--terazi .cevap--yz .cevap__soz { font-size: 26px; }
+  .iki--terazi .cevap--tore .cevap__soz { font-size: clamp(44px, 2.4vw, 58px); }
+  .iki--terazi .cevap__kim, .iki--terazi .cevap__durum { font-size: 18px !important; }
+}
+
+/* ---------- Tur 6 · Açılış ----------
+   Doku yalnız sol sütunda ve "space" ile döşenir: yalnız bütün desenler, kenarda yarım kalan
+   (üçgen gibi görünen) parça yok. */
+.perde--a {
+  background: linear-gradient(to bottom, transparent 62%, var(--gece) 100%), var(--perde-sol) !important;
+}
+.perde--a::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 1 / -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, transparent 62%, var(--gece) 100%),
+    var(--perde-sol-doku) 0 0 / 104px 104px space;
+}
+/* Katıl sarı (birincil), Bilgi al turkuaz. Açık temada okunur tonlar. */
+.perde--a .secenek--katil .secenek__ad { color: var(--tore-yazi); }
+.perde--a .secenek--katil .secenek__ok { background: var(--tore); color: #0D1B2A; box-shadow: none; }
+.perde--a .secenek--katil:hover .secenek__ok { background: color-mix(in srgb, var(--tore) 85%, #FFFFFF); color: #0D1B2A; }
+.perde--a .secenek--bilgi .secenek__ad { color: var(--turkuaz-yazi); }
+.perde--a .secenek--bilgi .secenek__ok { color: var(--turkuaz-yazi); }
+.perde--a .secenek--bilgi .secenek__konular > span { color: var(--turkuaz-yazi); }
+/* Söz: sık sorulan sorular bağlantısı kartlardan biraz uzak */
+@media (min-width: 1001px) {
+  .sayfa--ana .sahne--guven > .sss { margin-top: clamp(28px, calc(var(--vh) * 6.5), 88px) !important; }
+}
+
+/* Tur 6 · Şeritler ekran kenarında yarım motifle bitmez: "space" yalnız bütün motif döşer,
+   artan boşluğu motiflerin arasına eşit dağıtır. */
+.ayirici { background: var(--serit) 0 50% / auto 26px space no-repeat !important; }
+.sayfa--ana .adimlar .yalin { background: var(--akis-su) 0 0 / auto 14px space no-repeat !important; }
+.makale-kart__not { font-size: 14px; color: var(--soluk); margin-top: 4px; }
+
+/* ---------- Tur 6 · Sorun: sağda somut örnek, uydurulmuş bir kaynak ---------- */
+.soA { display: none; }
+@media (min-width: 1001px) {
+  .sayfa--ana .sahne--sorun > .buyuk-motif--goz { display: none; }
+  .sayfa--ana .sahne--sorun > .sorun__govde { grid-column: 1 / span 6; }
+  .sayfa--ana .sahne--sorun > .sahne__baslik { grid-column: 1 / span 7; }
+  .soA { display: block; grid-row: 2 / span 3; grid-column: 8 / -1; align-self: center; position: relative; z-index: 1; }
+  .so-kim { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--soluk); margin: 0 0 10px; }
+  .soA__kart { position: relative; background: var(--murekkep); border-top: 3px solid var(--turkuaz-yazi); padding: clamp(64px, 5vw, 88px) clamp(22px, 2.2vw, 40px) clamp(22px, 2.2vw, 40px); }
+  .soA__soz { font-size: clamp(17px, 1.3vw, 24px); line-height: 1.5; margin: 0 0 18px; }
+  .soA__kaynak { font-size: clamp(15px, 1.1vw, 19px); line-height: 1.5; color: var(--soluk); border-left: 2px solid var(--cizgi); padding-left: 14px; margin: 0; }
+  .soA__kaynak i { color: var(--kirik-beyaz); }
+  .soA__damga { position: absolute; right: 18px; top: 18px; rotate: 8deg; border: 2.5px solid var(--mercan); color: var(--mercan); font-weight: 700; font-size: clamp(15px, 1.2vw, 21px); padding: 8px 16px; border-radius: 6px; background: var(--gece); letter-spacing: .02em; }
+  .soA__not { margin: 18px 0 0; font-size: clamp(14px, 1vw, 17px); color: var(--soluk); }
+}
+@media (min-width: 1800px) {
+  .soA__soz { font-size: 30px; } .soA__kaynak { font-size: 22px; } .soA__damga { font-size: 24px; } .soA__not { font-size: 19px; } .so-kim { font-size: 15px; }
+}
+
+/* =====================================================================
+   Tur 6 · Katıl sayfası
+   ===================================================================== */
+/* Açılış: sağda denemenin üç adımı (uzak, soluk motif yerine). */
+.katil__adimlar { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; }
+.katil__adimlar li { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; color: var(--soluk); font-size: clamp(15px, 1.1vw, 19px); line-height: 1.45; }
+.katil__adimlar b { display: block; color: var(--kirik-beyaz); font-size: clamp(19px, 1.5vw, 28px); font-weight: 700; line-height: 1.25; }
+.katil__adim-no {
+  display: grid; place-items: center; width: clamp(40px, 3vw, 56px); aspect-ratio: 1; border-radius: 50%;
+  border: 1.5px solid var(--tore); color: var(--tore-yazi); font-weight: 700; font-size: clamp(17px, 1.3vw, 24px);
+}
+.katil__adimlar li:last-child .katil__adim-no { background: var(--tore); color: #0D1B2A; border-color: var(--tore); }
+@media (min-width: 1001px) {
+  .sayfa--katil .perde--tek { position: relative; }
+  .sayfa--katil .perde--tek > .kose-motif { display: none; }
+  .katil__adimlar {
+    position: absolute; margin: 0;
+    right: var(--kenar); top: calc(var(--ust) + (100% - var(--ust)) / 2); translate: 0 -50%;
+    width: min(32vw, 520px);
+    padding: clamp(24px, 2.4vw, 44px) clamp(24px, 2.4vw, 44px) clamp(24px, 2.4vw, 44px) clamp(28px, 2.6vw, 48px);
+    gap: clamp(20px, calc(var(--vh) * 3.4), 40px);
+    border-left: 2px solid color-mix(in srgb, var(--tore) 55%, transparent);
+  }
+  .sayfa--katil .katil__baslik, .sayfa--katil .katil__giris { max-width: 58vw; }
+}
+@media (max-width: 1000px) { .sayfa--katil .perde--tek > .katil__adimlar { grid-row: 6; grid-column: 1 / -1; align-self: start; margin: 32px var(--kenar) 8px; padding-left: 18px; border-left: 2px solid color-mix(in srgb, var(--tore) 55%, transparent); } }
+
+/* Nasıl katılınır: kendi başına tam bir ekran; ortada tek çağrı, altında yazılacak üç şey. */
+.sayfa--katil .sahne--yol#nasil-katilinir {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  min-height: calc(var(--vh, 1vh) * 100 - var(--ust));
+  position: relative; overflow: hidden;
+  background: var(--iz-agac) center / auto 86% no-repeat, var(--gece);
+}
+#nasil-katilinir .yol2__baslik { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--soluk); font-weight: 700; margin: 0; }
+#nasil-katilinir .yol2__durum { font-size: clamp(48px, 6vw, 112px); line-height: 1.05; font-weight: 700; color: var(--tore-yazi); margin: 10px 0 clamp(18px, calc(var(--vh) * 3), 32px); }
+#nasil-katilinir .yol2__govde { max-width: 44em; color: var(--soluk); font-size: clamp(16px, 1.2vw, 21px); }
+#nasil-katilinir .yol2__govde > p { margin: 0 0 14px; }
+.yol2__liste { list-style: none; padding: 0; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.yol2__liste li { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border: 1px solid color-mix(in srgb, var(--turkuaz-yazi) 45%, transparent); border-radius: 999px; color: var(--kirik-beyaz); font-size: clamp(15px, 1.05vw, 19px); }
+.yol2__liste li::before { content: ""; width: 12px; aspect-ratio: 1; background: url("../ortak/desen/buyuk-goz.svg") center / contain no-repeat; flex: none; }
+#nasil-katilinir .yol2__yan { display: grid; justify-items: center; margin-top: clamp(28px, calc(var(--vh) * 5), 56px); }
+#nasil-katilinir .yol2__yan .iletisim { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+#nasil-katilinir .yol2__yan .dugme:not(.dugme--ikincil) { background: var(--dugme); color: var(--dugme-yazi); }
+#nasil-katilinir .not { color: var(--soluk); font-size: 14px; margin-top: 14px; }
+
+/* Bugün yapabilecekleriniz: her sütunda tek odak. Solda paylaşım metni ve kopyala düğmesi,
+   sağda takip bağlantıları; başlık ve açıklamalar ince ve soluk. */
+.sahne--bugun2 .yalin__ad { font-weight: 400 !important; color: var(--kirik-beyaz); font-size: clamp(20px, 1.5vw, 28px); }
+.sahne--bugun2 .yalin__ad .bugun__no { color: var(--tore-yazi); font-weight: 700; }
+.sahne--bugun2 .yalin > p { color: var(--soluk); }
+.sahne--bugun2 .paylasim {
+  margin-top: 14px; padding: clamp(18px, 1.8vw, 28px); gap: 14px;
+  background: var(--murekkep); border-left: 3px solid var(--tore); border-radius: 0 6px 6px 0;
+}
+.sahne--bugun2 .paylasim__metin { font-size: clamp(16px, 1.15vw, 20px); color: var(--kirik-beyaz); font-style: italic; font-weight: 400; }
+.sahne--bugun2 .takip { margin-top: 14px; padding: clamp(18px, 1.8vw, 28px); gap: 14px; border: 1px solid var(--cizgi); border-radius: 6px; }
+.sahne--bugun2 .takip__soz { font-size: clamp(16px, 1.15vw, 20px); color: var(--soluk); font-weight: 400; }
+.sahne--bugun2 .takip .belgeler { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sahne--bugun2 .takip .belgeler a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; text-decoration: none;
+  border: 1.5px solid var(--turkuaz-yazi); color: var(--turkuaz-yazi); font-weight: 700; font-size: 16px;
+}
+.sahne--bugun2 .takip .belgeler li:first-child a { background: var(--turkuaz-yazi); color: #0D1B2A; }
+.acik .sahne--bugun2 .takip .belgeler li:first-child a { color: #FFFFFF; }
+.sahne--bugun2 .takip .belgeler a:hover { filter: brightness(1.08); }

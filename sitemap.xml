@@ -85,8 +85,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ondersamet97.github.io/baglam.html"/>
   </url>
   <url>
+    <loc>https://ondersamet97.github.io/research.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ondersamet97.github.io/research.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ondersamet97.github.io/en/research.html"/>
+  </url>
+  <url>
     <loc>https://ondersamet97.github.io/en/research.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ondersamet97.github.io/research.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ondersamet97.github.io/en/research.html"/>
   </url>
   <url>
     <loc>https://ondersamet97.github.io/en/when-deliberation-becomes-habit.html</loc>

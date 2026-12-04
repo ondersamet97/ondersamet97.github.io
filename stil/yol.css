@@ -16,13 +16,13 @@
    altında kalır; "geçmiş soluk, şimdi en kalın" sırası her seçimde korunur. */
 
 .sayfa--yol {
-  --yh-kalin: calc(var(--dev-agirlik, 750) - 100);
+  --yh-kalin: 700;
   --yh-satir: var(--dev-satir, 1.08);
 }
 .sayfa--yol .etiket__no::after { content: " / 04"; }
 
 .yh-dev {
-  font-weight: var(--dev-agirlik, 750);
+  font-weight: var(--dev-agirlik, 700);
   letter-spacing: var(--dev-aralik, -.015em);
 }
 
@@ -57,7 +57,7 @@
   margin-left: -.04em;
   padding-bottom: .06em;
   font-size: clamp(64px, min(13.2vw, calc(var(--vh) * 23)), 250px);
-  font-weight: var(--dev-agirlik, 750);
+  font-weight: var(--dev-agirlik, 700);
   letter-spacing: var(--dev-aralik, -.015em);
   line-height: .92;
   overflow-wrap: anywhere;
@@ -68,7 +68,7 @@
   max-width: 24em;
   margin-top: clamp(14px, calc(var(--vh) * 2.6), 28px);
   font-size: clamp(19px, 1.65vw, 28px);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.35;
   color: var(--soluk);
   text-wrap: balance;
@@ -147,11 +147,11 @@
 }
 .yh-durak--simdi .yh-durak__ad {
   font-size: clamp(34px, 3.9vw, 72px);
-  font-weight: var(--dev-agirlik, 750);
+  font-weight: var(--dev-agirlik, 700);
   letter-spacing: var(--dev-aralik, -.015em);
 }
 .yh-durak--simdi .yh-durak__ust { color: var(--vurgu); }
-.yh-durak--sirada .yh-durak__ad { font-weight: 200; letter-spacing: -.015em; }
+.yh-durak--sirada .yh-durak__ad { font-weight: 400; letter-spacing: -.015em; }
 
 /* ---------- 01 · Şimdi: büyük okru sözcük, yanında durum; altında kilometre taşları ---------- */
 
@@ -167,7 +167,7 @@
   padding-bottom: .04em;
   /* Dev boy yalnız açılış başlığında (ilke 4, 4 Aralık 2026): bölüm başlıkları ortak ölçekte. */
   font-size: var(--sahne-baslik);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.08;
   letter-spacing: -.015em;
   color: var(--okru);
@@ -183,7 +183,7 @@
 .yh-sirada__hedef {
   max-width: 17em;
   font-size: var(--govde-b);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.4;
 }
 .yh-sirada__hedef b { font-weight: 700; white-space: nowrap; }
@@ -195,7 +195,7 @@
 .yh-sonra__baslik {
   margin-bottom: clamp(26px, calc(var(--vh) * 3.6), 38px);
   font-size: var(--kucuk);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
   color: var(--soluk);
 }
@@ -232,7 +232,7 @@
 .yh-mini__ad {
   max-width: 14em;
   font-size: clamp(21px, 1.75vw, 30px);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.15;
   letter-spacing: -.012em;
   color: var(--kirik-beyaz);
@@ -248,7 +248,7 @@
 .yh-gelecek { min-height: 0; }
 .yh-gelecek__baslik { font-size: var(--sahne-baslik); line-height: 1.08; }
 .yh-gelecek__baslik span { display: block; }
-.yh-gelecek__ince { font-weight: 200; }
+.yh-gelecek__ince { font-weight: 400; }
 .yh-gelecek__yollar { margin-top: clamp(36px, calc(var(--vh) * 6), 72px); }
 @media (min-width: 761px) {
   /* Destek iki satırı kaplar; boyunun fazlası ikinci satıra (1fr) gider, düğme hedefin hemen
@@ -262,7 +262,7 @@
 .yh-nihai__metin {
   max-width: 15em;
   font-size: clamp(28px, 3.2vw, 56px);
-  font-weight: var(--dev-agirlik, 750);
+  font-weight: var(--dev-agirlik, 700);
   letter-spacing: var(--dev-aralik, -.015em);
   line-height: 1.08;
   text-wrap: balance;
@@ -292,7 +292,7 @@
   line-height: 1.08;
 }
 .yh-gecmis__ince {
-  font-weight: 200;
+  font-weight: 400;
   letter-spacing: -.02em;
   color: var(--soluk);
 }
@@ -339,7 +339,7 @@
   min-height: clamp(38px, 3.7vw, 68px);
   margin-left: -.03em;
   font-size: clamp(38px, 3.7vw, 68px);
-  font-weight: var(--dev-agirlik, 750);
+  font-weight: var(--dev-agirlik, 700);
   letter-spacing: var(--dev-aralik, -.015em);
   line-height: 1;
   font-variant-numeric: lining-nums;
@@ -372,7 +372,7 @@
   line-height: 1.08;
 }
 .yh-kanitlar__ince {
-  font-weight: 200;
+  font-weight: 400;
   letter-spacing: -.02em;
 }
 .yh-kanitlar__govde {

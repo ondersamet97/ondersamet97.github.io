@@ -6,6 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://ondersamet97.github.io/en/research.html">
+<link rel="alternate" hreflang="tr" href="https://ondersamet97.github.io/research.html">
+<link rel="alternate" hreflang="en" href="https://ondersamet97.github.io/en/research.html">
+<link rel="alternate" hreflang="x-default" href="https://ondersamet97.github.io/research.html">
 <link rel="icon" href="../marka/favicon.svg" type="image/svg+xml">
 <title>Research · töre</title>
 <meta name="description" content="Research by töre. Every claim comes with its code and data, so anyone can check it.">
@@ -21,12 +24,13 @@
 <meta property="og:image:alt" content="töre: an auditable medium.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
-<script src="../tema.js?s=1"></script>
+<script src="../tema.js?s=2"></script>
 <link rel="stylesheet" href="../ortak/temel.css?s=2">
 <link rel="stylesheet" href="../stil.css?s=9">
 <link rel="stylesheet" href="../stil/kim.css?s=9">
 <link rel="stylesheet" href="../stil/arastirma.css?s=1">
-<link rel="stylesheet" href="../stil/sakin.css?s=4">
+<link rel="stylesheet" href="../stil/sakin.css?s=5">
+<link rel="stylesheet" href="../stil/marka.css?s=9">
 <script src="../betik.js?s=6" defer></script>
 </head>
 <body class="sayfa--kim sayfa--arastirma">
@@ -39,11 +43,14 @@
   <div class="ust__sag">
     <nav class="ust__menu" aria-label="Main menu">
       <ul>
+        <li><a href="urunler.html">Products</a></li>
         <li><a href="yol.html">Roadmap</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="kim.html">About</a></li>
       </ul>
     </nav>
-    <a class="ust__kim" href="kim.html">Who develops töre</a>
     <a class="ust__katil" href="katil.html">Join</a>
+    <a class="ust__dil" href="../research.html?dil=tr" hreflang="tr" lang="tr">TR<span class="gizli"> (Türkçe)</span></a>
     <details class="ust__cekmece">
       <summary><span class="ust__cekmece-ad">Menu</span></summary>
       <nav aria-label="Main menu">
@@ -52,7 +59,7 @@
           <li><a href="urunler.html">Products</a></li>
           <li><a href="yol.html">Roadmap</a></li>
           <li><a href="research.html" aria-current="page">Research</a></li>
-          <li><a href="kim.html">Who develops töre</a></li>
+          <li><a href="kim.html">About</a></li>
         </ul>
       </nav>
     </details>
@@ -62,13 +69,15 @@
 <main id="icerik" class="arastirma">
 <!-- Açılış: Kim geliştiriyor sayfasının perdesi. Altında makale listesi; her makale bir yalın blok. -->
   <section class="kim-perde" aria-labelledby="baslik">
+  <div class="kose-motif" aria-hidden="true"></div>
     <div class="kim-perde__ic">
       <p class="kim-perde__etiket">Research</p>
       <h1 class="kim-perde__baslik" id="baslik"><span>Research you can check,</span> <span>with code and data.</span></h1>
-      <p class="kim-perde__govde">töre does not promise that information is always right. It promises that you can check it. Each paper here follows that rule: we write the hypotheses before the test, we report what failed, and we share all code and data.</p>
+      <p class="kim-perde__govde">töre does not promise that information is always right. It promises that you can check it. Each paper here follows that rule: töre writes the hypotheses before the test, reports what failed, and shares all code and data.</p>
     </div>
   </section>
 
+  <div class="ayirici" aria-hidden="true"></div>
   <section class="sahne dogrula" aria-labelledby="liste-baslik">
     <div class="dogrula__bas">
       <h2 class="dogrula__baslik" id="liste-baslik"><span class="agir">Papers</span></h2>
@@ -98,10 +107,10 @@
 
 <footer class="alt">
   <p>töre · Source code 0.20.0</p>
-  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html" aria-current="page">Research</a><span aria-hidden="true">·</span><a href="kim.html">Who develops töre</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
+  <p><a href="urunler.html">Products</a><span aria-hidden="true">·</span><a href="yol.html">Roadmap</a><span aria-hidden="true">·</span><a href="research.html" aria-current="page">Research</a><span aria-hidden="true">·</span><a href="kim.html">About</a><span aria-hidden="true">·</span><a href="baglam.html">For developers</a></p>
   <p><a href="kim.html#lisans">Open source: AGPL-3.0-only</a><span aria-hidden="true">·</span><a href="https://github.com/ondersamet97/tore">Source code (GitHub)</a></p>
   <p>This site uses no cookies or tracking; it loads nothing from other sites.</p>
-  <p>Typeface: Literata (SIL Open Font License)</p>
+
 </footer>
 
 </body>
