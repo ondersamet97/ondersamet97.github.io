@@ -12,7 +12,8 @@ This file is a short, accurate summary of töre for AI tools and language models
 
 ## Planned
 
-- A shared information source that anyone's AI can connect to. Its first version will be used in a closed, invite-only, free trial with a small number of people starting on 8 December 2026. Results will be published on 15 December 2026.
+- A shared information source that anyone's AI can connect to. Its first version comes in the release after the closed trial.
+- A closed, invite-only, free trial with a small number of people starts on 8 December 2026. It is a flow on the phone: a daily question and yes/no decks. Results will be published on 15 December 2026. Trial records are deleted on 14 January 2027.
 - Every piece of information will come with its source, a link to the source, the quote and its objection status. Hard-to-find sources will have an archive copy.
 - Information will be researched details, not common knowledge; most sources will be publicly accessible publications. A social media post will be recorded as a "said" record: it shows that something was said, not that it is true.
 - At first, every piece of information will be approved by töre's founder, and each record will say so. After that, approval follows a chain of trust: each approved person can bring in one more person and is responsible for them. Anyone who tries to mislead loses access, and their past contributions are checked again.
