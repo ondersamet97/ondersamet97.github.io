@@ -640,6 +640,8 @@ main section .sahne--bolunmus,
 .iki--terazi .cevap--yz .cevap__kim { color: var(--turkuaz-yazi); }
 .iki--terazi .cevap--yz .cevap__soz { font-size: clamp(18px, 1.4vw, 24px); color: color-mix(in srgb, var(--kirik-beyaz) 58%, var(--gece)) !important; }
 .iki--terazi .cevap--yz .cevap__soz { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--mercan) 70%, transparent); text-decoration-thickness: 2px; }
+/* Açık temada üstü çizili örnek yazı 4:1 idi; 4.5:1 altına düşmesin (axe) */
+html.acik .iki--terazi .cevap--yz .cevap__soz { color: color-mix(in srgb, var(--kirik-beyaz) 78%, var(--gece)) !important; }
 .iki--terazi .cevap--tore .cevap__soz { font-size: clamp(24px, 2.5vw, 44px); font-weight: 700; line-height: 1.25; }
 .iki--terazi .cevap--tore .cevap__kim { font-size: 15px; letter-spacing: .02em; }
 .iki--terazi .cevap--tore .cevap__durum { font-size: 16px; }
