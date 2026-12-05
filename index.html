@@ -25,16 +25,46 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="töre: yapay zekânız için denetlenebilir bir yardımcı.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="ortak/Literata-wght.woff2" as="font" type="font/woff2" crossorigin>
 <script src="tema.js?s=2"></script>
-<link rel="stylesheet" href="ortak/temel.css?s=2">
+<link rel="stylesheet" href="ortak/temel.css?s=3">
 <link rel="stylesheet" href="stil.css?s=9">
 <link rel="stylesheet" href="stil/secim.css?s=1">
 <link rel="stylesheet" href="stil/sakin.css?s=5">
 <link rel="stylesheet" href="stil/tanitim.css?s=1">
 <link rel="stylesheet" href="stil/marka.css?s=10">
+<link rel="stylesheet" href="stil/bilgi-al.css?s=1">
+<link rel="stylesheet" href="stil/yazdir.css?s=1" media="print">
 <script src="betik.js?s=6" defer></script>
 <script src="secim.js?s=1" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ondersamet97.github.io/#tore",
+   "name": "töre",
+   "url": "https://ondersamet97.github.io/",
+   "logo": "https://ondersamet97.github.io/marka/favicon.svg",
+   "description": "töre, yapay zekânız için denetlenebilir bir yardımcıdır.",
+   "sameAs": [
+    "https://www.linkedin.com/company/tore-app/",
+    "https://github.com/ondersamet97/tore"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "name": "töre",
+   "url": "https://ondersamet97.github.io/",
+   "inLanguage": "tr",
+   "publisher": {
+    "@id": "https://ondersamet97.github.io/#tore"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body class="sayfa--ana">
 <a class="atla" href="#icerik">İçeriğe geçin</a>
@@ -78,7 +108,7 @@
   <section class="perde perde--a" aria-labelledby="baslik">
   <div class="kose-motif" aria-hidden="true"></div>
     <div class="perde__ust">
-      <p class="perde__durum" data-giris="0"><span class="secenek__rozet secenek__rozet--plan">Planlanıyor · Kapalı deneme 8&nbsp;Aralık’ta başlıyor</span></p>
+      <p class="perde__durum" data-giris="0"><span class="secenek__rozet secenek__rozet--plan">Bugün: geliştirici önizlemesi · 8&nbsp;Aralık: kapalı deneme</span></p>
       <h1 class="perde__baslik" id="baslik"><span data-giris="1">Yapay zekânız için</span><br> <span data-giris="2">denetlenebilir bir&nbsp;yardımcı.</span></h1>
       <p class="perde__metin" data-giris="3">töre’deki her bilgi kaynağıyla, alıntısıyla, kimin onayladığıyla ve itiraz durumuyla gelir.</p>
     </div>
@@ -111,13 +141,13 @@
           </div>
         </div>
       </figure>
-      <a class="secenek secenek--bilgi" href="#sorun" data-secenek="bilgi">
+      <div class="secenek secenek--bilgi" data-secenek="bilgi">
         <span class="secenek__ic" data-giris="5">
-          <span class="secenek__ad">Bilgi al</span>
-          <span class="secenek__konular"><span>Sorun</span><span>Nasıl çalışır</span><span>Söz</span></span>
+          <a class="secenek__ad secenek__bag" href="#sorun">Bilgi al</a>
+          <span class="secenek__konular"><span><a href="#sorun">Sorun</a></span><span><a href="#nasil">Nasıl çalışır</a></span><span><a href="#soz">Söz</a></span></span>
           <span class="secenek__ok" aria-hidden="true"><svg class="ok" viewBox="0 0 24 24" focusable="false"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
         </span>
-      </a>
+      </div>
     </div>
   </section>
 

@@ -24,16 +24,46 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="töre: an auditable assistant for your AI.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../ortak/Literata-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../ortak/Literata-wght.woff2" as="font" type="font/woff2" crossorigin>
 <script src="../tema.js?s=2"></script>
-<link rel="stylesheet" href="../ortak/temel.css?s=2">
+<link rel="stylesheet" href="../ortak/temel.css?s=3">
 <link rel="stylesheet" href="../stil.css?s=9">
 <link rel="stylesheet" href="../stil/secim.css?s=1">
 <link rel="stylesheet" href="../stil/sakin.css?s=5">
 <link rel="stylesheet" href="../stil/tanitim.css?s=1">
 <link rel="stylesheet" href="../stil/marka.css?s=10">
+<link rel="stylesheet" href="../stil/bilgi-al.css?s=1">
+<link rel="stylesheet" href="../stil/yazdir.css?s=1" media="print">
 <script src="../betik.js?s=6" defer></script>
 <script src="../secim.js?s=1" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ondersamet97.github.io/#tore",
+   "name": "töre",
+   "url": "https://ondersamet97.github.io/",
+   "logo": "https://ondersamet97.github.io/marka/favicon.svg",
+   "description": "töre is an auditable assistant for your AI.",
+   "sameAs": [
+    "https://www.linkedin.com/company/tore-app/",
+    "https://github.com/ondersamet97/tore"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "name": "töre",
+   "url": "https://ondersamet97.github.io/en/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://ondersamet97.github.io/#tore"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body class="sayfa--ana">
 <a class="atla" href="#icerik">Skip to content</a>
@@ -76,7 +106,7 @@
   <section class="perde perde--a" aria-labelledby="baslik">
   <div class="kose-motif" aria-hidden="true"></div>
     <div class="perde__ust">
-      <p class="perde__durum" data-giris="0"><span class="secenek__rozet secenek__rozet--plan">Planned · The closed trial starts on 8&nbsp;December</span></p>
+      <p class="perde__durum" data-giris="0"><span class="secenek__rozet secenek__rozet--plan">Today: developer preview · 8&nbsp;December: closed trial</span></p>
       <h1 class="perde__baslik" id="baslik"><span data-giris="1">An auditable assistant</span><br> <span data-giris="2">for your&nbsp;AI.</span></h1>
       <p class="perde__metin" data-giris="3">In töre (Turkish for “customary law”), every piece of information comes with its source, its quote, who approved it and whether anyone disputes it.</p>
     </div>
@@ -109,13 +139,13 @@
           </div>
         </div>
       </figure>
-      <a class="secenek secenek--bilgi" href="#sorun" data-secenek="bilgi">
+      <div class="secenek secenek--bilgi" data-secenek="bilgi">
         <span class="secenek__ic" data-giris="5">
-          <span class="secenek__ad">Learn more</span>
-          <span class="secenek__konular"><span>The problem</span><span>How it works</span><span>The promise</span></span>
+          <a class="secenek__ad secenek__bag" href="#sorun">Learn more</a>
+          <span class="secenek__konular"><span><a href="#sorun">The problem</a></span><span><a href="#nasil">How it works</a></span><span><a href="#soz">The promise</a></span></span>
           <span class="secenek__ok" aria-hidden="true"><svg class="ok" viewBox="0 0 24 24" focusable="false"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
         </span>
-      </a>
+      </div>
     </div>
   </section>
 
