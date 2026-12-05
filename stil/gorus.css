@@ -1,0 +1,23 @@
+/* töre · Görüşler ve düşünürler sayfası (dusunurler.html, en/dusunurler.html). kim.css'ten sonra yüklenir.
+   Yalnız marka değişkenleri. Yedi eksen; her eksende iki uç yan yana, her uçta düşünür kayıtları. */
+.gorus { max-width: 1400px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) var(--kenar); }
+.eksen { margin: 0 0 clamp(36px, 5vw, 64px); }
+.eksen > h2 {
+  margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--cizgi);
+  font-size: clamp(1.25rem, 1.6vw, 1.6rem); line-height: 1.2; color: var(--kirik-beyaz);
+}
+.eksen__iki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); align-items: start; }
+.uc { min-width: 0; scroll-margin-top: 90px; }
+.uc h3 { margin: 0 0 6px; font-size: 1.25rem; line-height: 1.25; color: var(--vurgu); }
+.uc > p { margin: 0 0 10px; max-width: 62ch; }
+.uc__karsi { color: var(--soluk); font-size: .9375rem; }
+.uc__karsi a { color: var(--turkuaz-yazi); text-underline-offset: 3px; }
+.kayit { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--cizgi); background: var(--murekkep); border-radius: 8px; }
+.kayit h4 { margin: 0 0 8px; font-size: 1rem; line-height: 1.35; }
+.kayit dl { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: .9375rem; line-height: 1.5; }
+.kayit dt { color: var(--soluk); }
+.kayit dd { margin: 0; overflow-wrap: anywhere; }
+.yazi { margin: 0; padding: 18px 20px; border: 1px dashed var(--turkuaz-yazi); border-radius: 8px; }
+.yazi h2 { margin: 0 0 6px; font-size: 1.125rem; }
+.yazi p { margin: 0; max-width: 70ch; color: var(--soluk); }
+@media (max-width: 800px) { .eksen__iki { grid-template-columns: minmax(0, 1fr); } .kayit dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .kayit dd { margin-bottom: 6px; } }
