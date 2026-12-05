@@ -12,7 +12,7 @@
     for (var i = 0; i < diller.length; i++) {
       if (/^tr(-|$)/i.test(diller[i])) return;
     }
-    var yol = location.pathname;
+    var yol = location.pathname.replace(/\/{2,}/g, "/"); /* //index.html gibi adreslerde yanlış sunucuya gitmesin */
     var kesme = yol.lastIndexOf("/");
     location.replace(yol.slice(0, kesme + 1) + "en/" + yol.slice(kesme + 1) + location.search + location.hash);
   } catch (hata) { /* yönlendirme olmazsa Türkçe sayfa açık kalır */ }
