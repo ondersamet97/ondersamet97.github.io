@@ -1,0 +1,37 @@
+/* töre · yazdırma (0.21).
+   Koyu tema ekranda kalır; kâğıtta yazı koyu, zemin beyaz olur. Tarayıcılar arka planı
+   basmadığı için açık renkli yazı beyaz kâğıtta soluk çıkıyordu. Renk değişkenlerine dokunmaz. */
+@page { margin: 18mm 16mm; }
+
+html, body { background: #fff !important; }
+/* :not(#_) kimlik ağırlığı verir: ekran stillerindeki !important renkleri de geçer. */
+:not(#_), :not(#_)::before, :not(#_)::after {
+  color: #0D1B2A !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Canlandırmalar bitmiş hâlde basılır. */
+* { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+
+/* Ekrana özgü parçalar basılmaz: menü, çekmece, tema düğmesi, atlama bağlantısı, süs motifleri. */
+.atla, .ust__menu, .ust__cekmece, .ust__tema, .ust__katil, .ust__dil,
+.kose-motif, .buyuk-motif, .motif, .ayirici, .devam { display: none !important; }
+
+.ust { position: static !important; border: 0 !important; }
+body { font-size: 11pt !important; line-height: 1.5 !important; }
+h1, h2, h3 { break-after: avoid; }
+li, .yalin, .kayit, figure { break-inside: avoid; }
+
+/* Sayfalar ekran boyu (vh) kullanıyor; kâğıtta içerik kendi boyunda kalsın. */
+section, [data-perde], .perde, .sahne { min-height: 0 !important; height: auto !important; }
+
+main a { text-decoration: underline !important; }
+.ust a, sup a { text-decoration: none !important; }
+/* Dış bağlantılar kâğıtta adresiyle görünür (belge listeleri ve düğmeler; dipnot numaraları değil). */
+.belgeler a[href^="http"]::after, a.dugme[href^="http"]::after {
+  content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all;
+}
+a svg, .ok { display: none !important; }

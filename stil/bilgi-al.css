@@ -1,0 +1,15 @@
+/* töre · ilk ekrandaki "Bilgi al" kartı (0.21).
+   Önce bütün kart tek bağlantıydı; içindeki üç konu çipi düğme gibi görünüp hepsi aynı yere
+   gidiyordu. Şimdi kart yine bütünüyle tıklanır (Bilgi al → Sorun), çipler ise kendi
+   bölümlerine gider. Renklere dokunmaz: hepsi üstteki kurallardan miras alır. */
+.secenek--bilgi .secenek__bag { color: inherit; text-decoration: none; }
+.secenek--bilgi .secenek__bag::after { content: ""; position: absolute; inset: 0; }
+.secenek--bilgi .secenek__bag:focus-visible { outline: none; }
+.secenek--bilgi:has(.secenek__bag:focus-visible) { outline: 3px solid currentColor; outline-offset: -10px; }
+.secenek--bilgi .secenek__konular { position: relative; z-index: 1; }
+.secenek--bilgi .secenek__konular > span { position: relative; }
+.secenek--bilgi .secenek__konular a { color: inherit; text-decoration: none; }
+.secenek--bilgi .secenek__konular a::after { content: ""; position: absolute; inset: -1px; border-radius: 999px; }
+.secenek--bilgi .secenek__konular a:hover,
+.secenek--bilgi .secenek__konular a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.secenek--bilgi .secenek__konular a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
