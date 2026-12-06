@@ -21,3 +21,20 @@
 .yazi h2 { margin: 0 0 6px; font-size: 1.125rem; }
 .yazi p { margin: 0; max-width: 70ch; color: var(--soluk); }
 @media (max-width: 800px) { .eksen__iki { grid-template-columns: minmax(0, 1fr); } .kayit dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .kayit dd { margin-bottom: 6px; } }
+
+/* Düşünür profili (Nietzsche): canlandırma; alan başına açılır liste, varsayılan kapalı. */
+.profil { margin: 0 0 clamp(36px, 5vw, 64px); }
+.profil > h2 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--cizgi); font-size: clamp(1.25rem, 1.6vw, 1.6rem); line-height: 1.2; }
+.profil__ban { margin: 0 0 8px; padding: 12px 16px; border: 1px solid var(--vurgu); border-radius: 8px; max-width: 80ch; }
+.profil__leg { margin: 0 0 16px; color: var(--soluk); font-size: .9375rem; max-width: 80ch; }
+.pal { border-bottom: 1px solid var(--cizgi); }
+.pal summary { cursor: pointer; padding: 12px 0; min-height: 44px; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.pal summary span { color: var(--soluk); font-weight: 400; font-size: .9375rem; }
+.pal ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+.pal li { padding: 10px 0; border-top: 1px solid var(--cizgi); }
+.pal p { margin: 0 0 4px; }
+.pq { font-weight: 700; }
+.pa, .ps { font-size: .9375rem; line-height: 1.5; }
+.pk { display: inline-block; min-width: 1.4em; text-align: center; border: 1px solid var(--soluk); border-radius: 4px; font-size: .8125rem; color: var(--soluk); }
+.ps { color: var(--soluk); }
+@media (max-width: 800px) { .pal ul { grid-template-columns: minmax(0, 1fr); } }
