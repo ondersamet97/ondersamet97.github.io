@@ -282,7 +282,7 @@
 
 .yh-gecmis {
   min-height: 0;
-  grid-template-rows: auto auto auto auto;
+  grid-template-rows: auto auto auto auto auto auto;
 }
 .yh-gecmis .etiket { grid-row: 1; }
 .yh-gecmis__baslik {
@@ -527,3 +527,8 @@
     pointer-events: none;
   }
 }
+
+/* Sürümlerin dışındaki gelişmeler: üç sütunlu ikinci şerit (Geçmiş sürümler bölümü). */
+.yh-surumler__ara { grid-row: 5; margin: clamp(40px, calc(var(--vh) * 7), 72px) 0 0; }
+.yh-surumler--uc { grid-row: 6; margin-top: clamp(28px, calc(var(--vh) * 5), 48px); }
+@media (min-width: 1181px) { .yh-surumler--uc { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
