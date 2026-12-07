@@ -902,3 +902,4 @@ h1, h2, h3, .yalin__ad, .soz-kart__ad { font-weight: 400 !important; }
 :root, .acik { --bant-su: none; --kenar-cengel: none; }
 .perde--a .secenek--katil .secenek__ok { background: var(--dugme); color: var(--dugme-yazi); box-shadow: inset 0 0 0 1px var(--dugme-kenar); }
 .perde--a .secenek--katil:hover .secenek__ok { background: color-mix(in srgb, var(--dugme) 84%, #FFFFFF); color: var(--dugme-yazi); }
+.acik .perde--a .secenek__konular a { color: #075359; }
