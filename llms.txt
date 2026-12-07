@@ -35,6 +35,7 @@ This file is a short, accurate summary of töre for AI tools and language models
 - [Who develops töre (English)](https://ondersamet97.github.io/en/kim.html): the founder, licence and contact
 - [Views and thinkers (English)](https://ondersamet97.github.io/en/dusunurler.html): seven axes, fourteen views, thinkers as töre records (draft)
 - [Research (English)](https://ondersamet97.github.io/en/research.html): research by töre; every paper comes with its code and data
+- [Düşünme Alışkanlığa Dönüşünce (Türkçe)](https://ondersamet97.github.io/dusunme-aliskanliga-donusunce.html): aynı makalenin Türkçe sayfası
 - [When Deliberation Becomes Habit (English)](https://ondersamet97.github.io/en/when-deliberation-becomes-habit.html): töre preprint (3 December 2026, DOI 10.5281/zenodo.24801140, CC BY 4.0). Main finding: once deliberation becomes habit, rule violations persist at the same rate but 99.7% leave no deliberation trace; activation probes still detect them (AUROC 0.99). Synthetic data only.
 - [For developers (English)](https://ondersamet97.github.io/en/baglam.html): why AI answers need grounding, the record fields an AI will receive from töre (planned), and what is available today
 - [Ana sayfa (Turkish)](https://ondersamet97.github.io/): the Turkish site; the main audience is Turkish-speaking
