@@ -121,3 +121,4 @@ a{color:#3ACED7}a:hover{color:#F5F1E8}
   .bengu div[style*="gap:36px"] > * { display: flex !important; gap: 6px; align-items: center; flex-wrap: wrap; flex-direction: row !important; }
 }
 @media (max-width: 899.98px){ .bengu [data-s="0"] > div:only-child { padding-top: 40px !important; } }
+.s h1, .kt h1 { margin: 0; position: absolute; }
