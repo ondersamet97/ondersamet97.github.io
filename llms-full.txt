@@ -261,7 +261,7 @@ Planned · The closed trial starts on 8 December
 
  What does the trial give you, and what does it ask of you?
 
- You join from your phone with the invite link you receive. You answer the question of the day and say yes or no to short statements, and you see what the group thinks as percentages. In return, you give short feedback as you use it. Sourced information and the AI connection come with the next release.
+ You join from your phone with the invite link you receive. You say yes or no to short statements, and you see what the group thinks as percentages. In return, you give short feedback as you use it. Sourced information and the AI connection come with the next release.
 
  What do you need?
 
