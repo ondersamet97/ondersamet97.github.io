@@ -1,5 +1,5 @@
 # töre · https://ondersamet97.github.io/
-# All pages may be crawled. Summary for AI tools: /llms.txt
+# All pages may be crawled. Summary for AI tools: /llms.txt (full text: /llms-full.txt)
 User-agent: *
 Allow: /
 

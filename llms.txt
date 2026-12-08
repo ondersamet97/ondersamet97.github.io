@@ -2,7 +2,9 @@
 
 > töre is an auditable assistant for your AI. It is planned for all social media users, starting with Turkish speakers. Every piece of information comes with its source, the quote from that source, who approved it and its objection status. töre does not promise that information is 100% correct; it promises that information can be checked. Today, töre is an open-source local notebook with an MCP server (preview).
 
-This file is a short, accurate summary of töre for AI tools and language models, current as of 4 December 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
+Full page text: https://ondersamet97.github.io/llms-full.txt
+
+This file is a short, accurate summary of töre for AI tools and language models, current as of 8 December 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
 
 ## Available today
 
@@ -13,7 +15,7 @@ This file is a short, accurate summary of töre for AI tools and language models
 ## Planned
 
 - A shared information source that anyone's AI can connect to. Its first version comes in the release after the closed trial.
-- A closed, invite-only, free trial with a small number of people starts on 8 December 2026. It is a flow on the phone: a daily question and yes/no decks. Results will be published on 15 December 2026. Trial records are deleted on 14 January 2027.
+- A closed, invite-only, free trial with a small number of people started on 8 December 2026. It is a flow on the phone: a daily question and yes/no decks. Results will be published on 15 December 2026. Trial records are deleted on 14 January 2027.
 - Every piece of information will come with its source, a link to the source, the quote and its objection status. Hard-to-find sources will have an archive copy.
 - Information will be researched details, not common knowledge; most sources will be publicly accessible publications. A social media post will be recorded as a "said" record: it shows that something was said, not that it is true.
 - At first, every piece of information will be approved by töre's founder, and each record will say so. After that, approval follows a chain of trust: each approved person can bring in one more person and is responsible for them. Anyone who tries to mislead loses access, and their past contributions are checked again.
