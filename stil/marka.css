@@ -16,16 +16,16 @@
   --cizgi: #253656;
   --kirik-beyaz: #F5F1E8;
   --soluk: #A3B3C2;
-  --turkuaz: #2AB0B5;
-  --turkuaz-yazi: #2AB0B5;
+  --turkuaz: #3ACED7;
+  --turkuaz-yazi: #3ACED7;
   --turkuaz-alan: transparent;
-  --vurgu: #E3AC3C;
-  --dugme: #E3AC3C;
+  --vurgu: #EBAA2D;
+  --dugme: #EBAA2D;
   --dugme-yazi: #0E1D38;
-  --tore: #E3AC3C;
-  --tore-yazi: #E3AC3C;
-  --okru: #E3AC3C;
-  --mercan: #F0605A;
+  --tore: #EBAA2D;
+  --tore-yazi: #EBAA2D;
+  --okru: #EBAA2D;
+  --mercan: #FF877F;
   --kirmizi: #CC2A33;
   --kobalt-koyu: #0E1D38;
   --desen-opak: .45;
@@ -45,16 +45,16 @@
   --cizgi: #D9D0BE;
   --kirik-beyaz: #0E1D38;
   --soluk: #4A5868;
-  --turkuaz: #2AB0B5;
-  --turkuaz-yazi: #0A6E74;
-  --turkuaz-alan: color-mix(in srgb, #2AB0B5 16%, transparent);
-  --vurgu: #0A6E74;
-  --dugme: #2AB0B5;
+  --turkuaz: #3ACED7;
+  --turkuaz-yazi: #088991;
+  --turkuaz-alan: color-mix(in srgb, #3ACED7 16%, transparent);
+  --vurgu: #088991;
+  --dugme: #3ACED7;
   --dugme-yazi: #0E1D38;
-  --tore: #E3AC3C;
-  --tore-yazi: #93590A;
-  --okru: #93590A;
-  --mercan: #A81C27;
+  --tore: #EBAA2D;
+  --tore-yazi: #814F00;
+  --okru: #814F00;
+  --mercan: #9C2F2E;
   --kirmizi: #CC2A33;
   --desen-opak: .6;
   --kose-opak: .22;
@@ -316,12 +316,12 @@ main section .sahne--bolunmus,
    Sol: turkuazla derinleşmiş lacivert, üstünde göz/muska dokusu daha belirgin.
    Sağ: yüzey rengi, örnek pencere. Açık temada sol turkuaz alan, sağ kâğıdın bir ton koyusu. */
 .perde--a {
-  --perde-sol: color-mix(in srgb, #2AB0B5 13%, #0E1D38);
+  --perde-sol: color-mix(in srgb, #3ACED7 13%, #0E1D38);
   --perde-sol-doku: url("../ortak/desen/doku-goz-kg.svg");
   --perde-sag: #13254A;
 }
 .acik .perde--a {
-  --perde-sol: color-mix(in srgb, #2AB0B5 20%, #F5F1E8);
+  --perde-sol: color-mix(in srgb, #3ACED7 20%, #F5F1E8);
   --perde-sol-doku: url("../ortak/desen/doku-goz-ag.svg");
   --perde-sag: #EBE4D6;
 }
@@ -802,7 +802,7 @@ html.acik .iki--terazi .cevap--yz .cevap__soz { color: color-mix(in srgb, var(--
    Başlıkta tek söz kalın, gerisi ince. Motif köşede tek ve soluk; tekrar eden desen yok.
    ===================================================================== */
 :root {
-  --dugme: #0A6E74;
+  --dugme: #048149;
   --dugme-yazi: #FFFFFF;
   --dugme-kenar: #5FC9CE;
   --kart: #14264A;
@@ -811,9 +811,9 @@ html.acik .iki--terazi .cevap--yz .cevap__soz { color: color-mix(in srgb, var(--
   --isaret: url("../ortak/desen/isaret-dayanak.svg");
 }
 .acik {
-  --dugme: #0A6E74;
+  --dugme: #048149;
   --dugme-yazi: #FFFFFF;
-  --dugme-kenar: #0A6E74;
+  --dugme-kenar: #048149;
   --kart: #FFFFFF;
   --kart-golge: 0 2px 10px rgba(14, 29, 56, .14);
 }
