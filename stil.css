@@ -240,7 +240,7 @@ a:hover { text-decoration-thickness: .12em; }
   border-radius: 999px;
 }
 .ust__menu a:hover,
-.ust__dil:hover { text-decoration: underline; text-decoration-thickness: .08em; }
+.ust__dil:hover { text-decoration: none; }
 
 /* Tema düğmesi (tema.js ekler; betik yoksa yoktur): dil düğmesinin solunda, yalnız simge.
    Koyu temada güneş (açığa geç), açık temada ay (koyuya geç). Dokunma alanı 44 px. */
@@ -713,7 +713,7 @@ a:hover { text-decoration-thickness: .12em; }
   text-decoration: none;
 }
 .ileri .ok { transition: transform .25s ease; }
-.ileri:hover { text-decoration: underline; }
+.ileri:hover { text-decoration: none; }
 .ileri:hover .ok { transform: translateX(5px); }
 
 .dugme {
@@ -1031,7 +1031,7 @@ a:hover { text-decoration-thickness: .12em; }
   box-shadow: inset 0 0 0 1.5px currentColor;
   transition: transform .3s cubic-bezier(.2, .7, .2, 1);
 }
-.katil__atla a:hover { text-decoration: underline; text-decoration-thickness: .08em; }
+.katil__atla a:hover { text-decoration: none; }
 .katil__atla a:hover .ok { transform: translateY(4px); }
 .perde--tek :focus-visible { outline-color: var(--perde-yazi); }
 
