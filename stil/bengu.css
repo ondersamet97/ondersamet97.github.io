@@ -7,11 +7,11 @@ html.acik:has(.bengu-sayfa) {
   --murekkep: #13254A;
   --cizgi: #253656;
   --kirik-beyaz: #F5F1E8;
-  --soluk: #A3B3C2;
+  --soluk: #A9B6C8;
   --vurgu: #EBAA2D;
   --dugme: #048149;
   --dugme-yazi: #FFFFFF;
-  --dugme-kenar: #5FC9CE;
+  --dugme-kenar: #048149;
   --turkuaz: #3ACED7;
   --turkuaz-yazi: #3ACED7;
   --turkuaz-alan: transparent;
@@ -23,18 +23,33 @@ html.acik:has(.bengu-sayfa) {
   --perde: #0E1D38;
   --perde-derin: #0E1D38;
   --perde-yazi: #F5F1E8;
-  --perde-soluk: #A3B3C2;
+  --perde-soluk: #A9B6C8;
   --cam: color-mix(in srgb, #0E1D38 80%, transparent);
   --ince-cizgi: color-mix(in srgb, #253656 70%, transparent);
   --golge: color-mix(in srgb, #0E1D38 82%, transparent);
 }
 .bengu-sayfa { background: #0E1D38; color: #F5F1E8; }
-.bengu { padding: 0; margin: 0; }
-.bengu .olcek { position: relative; overflow: hidden; }
+.bengu { padding: var(--ust, 60px) 0 0; margin: 0; }
+.bengu .olcek { position: relative; overflow: hidden; background: #0E1D38; }
 .bengu .olcek__ic > * { margin: 0 !important; }
 @media (min-width: 900px) {
   .bengu .olcek { height: calc(var(--y, 810px) * var(--k, 1)); }
-  .bengu .olcek__ic { width: 1440px; transform-origin: 0 0; transform: scale(var(--k, 1)); }
+  .bengu .olcek__ic {
+    position: relative;
+    left: 50%;
+    width: 1440px;
+    transform-origin: 0 0;
+    transform: scale(var(--k, 1)) translateX(-50%);
+  }
+  .sayfa--ana .bengu .olcek:first-child::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: calc(170px * var(--k, 1));
+    background: linear-gradient(90deg, #088991 0 50%, #048149 50% 100%);
+    pointer-events: none;
+  }
+  .sayfa--ana .bengu .olcek:first-child .olcek__ic { z-index: 1; }
 }
 /* Üst şerit ve alt bilgi bengü renklerinde */
 .bengu-sayfa .ust { background: #0E1D38; border-bottom: 1px solid #253656; }
@@ -54,7 +69,6 @@ html.acik:has(.bengu-sayfa) {
 /* Telefon */
 @media (max-width: 899.98px) {
   .bengu .olcek__ic > * { width: 100% !important; height: auto !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; gap: 16px; padding: 40px 20px !important; }
-  .bengu .olcek:first-child .olcek__ic > .s { padding-top: calc(var(--ust, 60px) + 20px) !important; }
   .bengu .olcek__ic * { position: static !important; transform: none !important; white-space: normal !important; max-width: 100% !important; left: auto !important; top: auto !important; }
   .bengu .olcek__ic [style*="grid-template-columns"] { display: flex !important; flex-direction: column !important; gap: 20px !important; padding-left: 0 !important; padding-right: 0 !important; }
   .bengu .olcek__ic [style*="width:"] { width: auto !important; }
@@ -92,9 +106,9 @@ a{color:#3ACED7}a:hover{color:#F5F1E8}
   .bengu [data-s="0"] > div[style*="height:170px"] span[style*="border-radius:50%"] { display: none !important; }
   /* söz: önce verdiği, sonra vermediği */
   .bengu [data-s="4"] > h2:nth-of-type(1) { order: 1; }
-  .bengu [data-s="4"] > [style*="left:64px;top:"]:not(p:first-of-type), .bengu [data-s="4"] > [style*="left:148px"] { order: 2; }
+  .bengu [data-s="4"] > [style*="left:64px;top:"]:not(p:first-of-type), .bengu [data-s="4"] > [style*="left:136px"] { order: 2; }
   .bengu [data-s="4"] > h2:nth-of-type(2) { order: 3; margin-top: 24px !important; }
-  .bengu [data-s="4"] > [style*="left:900px;top:2"], .bengu [data-s="4"] > [style*="left:900px;top:4"], .bengu [data-s="4"] > [style*="left:900px;top:5"], .bengu [data-s="4"] > [style*="left:984px"] { order: 4; }
+  .bengu [data-s="4"] > [style*="left:784px;top:2"], .bengu [data-s="4"] > [style*="left:784px;top:3"], .bengu [data-s="4"] > [style*="left:784px;top:5"], .bengu [data-s="4"] > [style*="left:856px"] { order: 4; }
   .bengu [data-s="4"] svg { max-width: 40px !important; }
   /* katıl çağrısı: daire yerine düğme, adımlar sarar */
   .bengu .kt > div { flex-wrap: wrap !important; white-space: normal !important; gap: 16px !important; }
@@ -103,7 +117,7 @@ a{color:#3ACED7}a:hover{color:#F5F1E8}
   .bengu .kt > a * { position: static !important; }
 }
 @media (max-width: 899.98px) {
-  .bengu [data-s="4"] > svg[style*="left:779px"] { display: none !important; }
+  .bengu [data-s="4"] > svg[style*="left:689px"] { display: none !important; }
   .bengu [data-s="2"] * { text-align: left !important; }
 }
 @media (max-width: 899.98px) {
@@ -121,7 +135,6 @@ a{color:#3ACED7}a:hover{color:#F5F1E8}
   .bengu div[style*="gap:36px"] { flex-direction: column !important; gap: 10px !important; }
   .bengu div[style*="gap:36px"] > * { display: flex !important; gap: 6px; align-items: center; flex-wrap: wrap; flex-direction: row !important; }
 }
-@media (max-width: 899.98px){ .bengu [data-s="0"] > div:only-child { padding-top: 40px !important; } }
 .s h1, .kt h1 { margin: 0; position: absolute; }
 
 /* Akış sahneleri (düşünürler): kayıtlar çok, sahne boyu içeriğe göre uzar. */
@@ -159,17 +172,17 @@ a{color:#3ACED7}a:hover{color:#F5F1E8}
 }
 
 /* Zorunlu kaydırma yok; çapa bağlantıları yumuşak kayar. */
-html:has(.bengu-sayfa) { scroll-snap-type: none !important; scroll-behavior: smooth; }
+html:has(.bengu-sayfa) { scroll-snap-type: none !important; scroll-behavior: smooth; scroll-padding-top: 0 !important; }
 .bengu-sayfa :is(.olcek, footer, .alt) { scroll-snap-align: none !important; }
-.bengu .olcek[id] { scroll-margin-top: 72px; }
+.bengu .olcek[id], .bengu [id] { scroll-margin-top: var(--ust, 60px); }
 /* Slayt geçiş halkaları (yalnız geniş ekran) */
 .bgecis { display: none; }
 @media (min-width: 900px) {
   .bgecis { position: fixed; z-index: 30; right: 24px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
   .bgecis button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
     background: #0E1D38; box-shadow: inset 0 0 0 1.5px #F5F1E8; color: #F5F1E8; cursor: pointer; }
-  .bgecis button:hover { background: #F5F1E8; color: #0E1D38; }
-  .bgecis button[hidden] { display: none; }
+  .bgecis button:hover:not(:disabled) { background: #F5F1E8; color: #0E1D38; }
+  .bgecis button:disabled { opacity: 0.28; cursor: default; pointer-events: none; }
   .bgecis svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 }
 @media (prefers-reduced-motion: reduce) { html:has(.bengu-sayfa) { scroll-behavior: auto; } }
