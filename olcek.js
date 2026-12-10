@@ -6,6 +6,7 @@
     var k = g / 1440;
     document.querySelectorAll(".bengu .olcek").forEach(function (o) {
       var ic = o.firstElementChild;
+      if (!ic) return;
       o.style.setProperty("--k", k);
       o.style.setProperty("--y", ic.scrollHeight + "px");
     });
@@ -13,6 +14,16 @@
   olc();
   addEventListener("resize", olc);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(olc);
+  if (typeof ResizeObserver === "function") {
+    var gozcu = new ResizeObserver(function () { olc(); });
+    document.querySelectorAll(".bengu .olcek__ic").forEach(function (ic) { gozcu.observe(ic); });
+  }
+  document.addEventListener("toggle", function (e) {
+    if (e.target && e.target.closest && e.target.closest(".bengu")) {
+      olc();
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(olc);
+    }
+  }, true);
 })();
 
 /* Slayt geçişi (bengü sayfaları): sağ kenarda yukarı/aşağı halkalar sahneden sahneye götürür.

@@ -25,8 +25,12 @@
     ? { acik: "Switch to light theme", koyu: "Switch to dark theme" }
     : { acik: "Açık temaya geç", koyu: "Koyu temaya geç" };
 
+  var benguMu = function () {
+    return document.body && document.body.classList.contains("bengu-sayfa");
+  };
+
   var uygula = function () {
-    var acik = acikMi();
+    var acik = benguMu() ? false : acikMi();
     kok.classList.toggle("acik", acik);
     var renk = document.querySelector('meta[name="theme-color"]');
     if (renk) { renk.setAttribute("content", acik ? "#F5F1E8" : "#0E1D38"); }
@@ -37,6 +41,15 @@
     }
   };
   uygula();
+
+  if (!document.body && typeof MutationObserver === "function") {
+    var gozcu = new MutationObserver(function () {
+      if (!document.body) { return; }
+      gozcu.disconnect();
+      uygula();
+    });
+    gozcu.observe(kok, { childList: true });
+  }
 
   /* Düğme, sayfa çözümlenir çözümlenmez (ertelenmiş betikler ve şerit ölçümünden önce)
      dil düğmesinin soluna yerleşir. Güneş: açığa geç; ay: koyuya geç. */
@@ -79,6 +92,7 @@
   };
   if (document.readyState === "loading") {
     document.addEventListener("readystatechange", yerlestir);
+    document.addEventListener("DOMContentLoaded", uygula);
   } else {
     yerlestir();
   }
