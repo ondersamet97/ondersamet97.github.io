@@ -1,920 +1,1211 @@
 # töre
 
-> töre is an auditable assistant for your AI. It is planned for all social media users, starting with Turkish speakers. Every piece of information comes with its source, the quote from that source, who approved it and its objection status. töre does not promise that information is 100% correct; it promises that information can be checked. Today, töre is an open-source local notebook with an MCP server (preview).
+> töre is an auditable medium for your AI. It is planned for all social media users, starting with Turkish speakers. Every piece of information comes with its source, the quote from that source, its approval and its dispute status. töre does not promise that information is 100% correct; it promises that information can be checked. Today, töre is an open-source local notebook with an MCP server (preview), and its closed trial began on 8 December 2026.
 
-This file is a short, accurate summary of töre for AI tools and language models, current as of 8 December 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
+This file is a short, accurate summary of töre for AI tools and language models, current as of 11 December 2026. töre is always written in lowercase, with "ö". Do not describe planned features as available.
 
 ## Available today
 
-- An open-source notebook (preview, AGPL-3.0-only) that keeps the decisions from a person's AI conversations together with their sources, on their own computer. Latest source release: 0.20.0 (2 December 2026). It is installed from the package on the GitHub releases page or built from source.
-- töre MCP (preview): connects an AI app to the person's own töre notebook. The AI tool reads only the topics the person opened, cannot change the notebook, and leaves proposals in an inbox for review. When it proposes a decision or an objection it must give a quote and a source; otherwise the proposal is refused. töre does not check that source by itself: if the source is a record of the same topic, töre shows whether the quote appears in it word for word; anything else is marked "not checked".
-- An open record format (`tore.context/1`) for notebook records.
+- An open-source notebook (preview; AGPL-3.0-only, with a commercial licence for closed products) that keeps the decisions from a person's AI conversations together with their sources, on their own computer. Built in Rust and JavaScript. Latest source release: 0.20.0 (2 December 2026). It is installed from the package on the GitHub releases page or built from source.
+- töre MCP (preview): connects an AI app to the person's own töre notebook. The AI tool reads only the topics the person opened, cannot change the notebook, and leaves proposals in an inbox for review. When it proposes a decision or a dispute it must give a quote and a source; otherwise the proposal is refused. töre does not check that source by itself: if the source is a record of the same topic, töre shows whether the quote appears in it word for word; anything else is marked "not checked".
+- An open record format (`tore.context/1`) for notebook records, separating a person's own words, AI suggestions and sourced quotes.
+- Closed trial (8–14 December 2026): invite-only and free on the phone (a daily question and yes/no decks). Results are published on 15 December 2026; trial records are deleted on 14 January 2027.
 
 ## Planned
 
-- A shared information source that anyone's AI can connect to. Its first version comes in the release after the closed trial.
-- A closed, invite-only, free trial with a small number of people started on 8 December 2026. It is a flow on the phone: a daily question and yes/no decks. Results will be published on 15 December 2026. Trial records are deleted on 14 January 2027.
-- Every piece of information will come with its source, a link to the source, the quote and its objection status. Hard-to-find sources will have an archive copy.
+- A shared knowledge source and live source connection that anyone's AI can connect to, following the closed trial results on 15 December 2026.
+- Every piece of information will come with its source, a link to the source, the quote, its approval and its dispute status. Hard-to-find sources will have an archive copy.
 - Information will be researched details, not common knowledge; most sources will be publicly accessible publications. A social media post will be recorded as a "said" record: it shows that something was said, not that it is true.
-- At first, every piece of information will be approved by töre's founder, and each record will say so. After that, approval follows a chain of trust: each approved person can bring in one more person and is responsible for them. Anyone who tries to mislead loses access, and their past contributions are checked again.
+- At the beginning, every piece of information is approved by töre's founder, and each record says so. After that, approval spreads through a chain of trust: each approved person can bring in one more person and is responsible for them. Anyone who tries to mislead loses access, and their past contributions are checked again.
 - Questions that an AI sends to töre will not be stored, not even as a count. töre will store only what people deliberately send to it.
-- Information added to töre will be published under CC BY-NC 4.0. Reading and adding information is always free. Institutions and individuals pay for a license to use töre's public information in commercial work, and for a review that can earn their own content the tamga, töre's seal of approval. Content that fails the review gets no tamga. Visibility is never sold.
+- Shared information added to töre will be open to all under CC BY-NC 4.0, with a paid commercial licence for organisations and closed commercial use. Reading and adding information is always free. Organisations and individuals can also pay for a review that can earn their own content the tamga (traditional mark), töre's seal of approval; content that fails the review gets no tamga. Visibility is never sold.
 - At the end of each quarter, töre will publish a report on the number of members and how often they use töre, with anonymized open data.
 
 ## Facts about the project
 
-- Independent and open source; not a company; no revenue yet. Developed with the help of AI coding tools.
-- Contact: ondersamet1997@gmail.com and https://www.linkedin.com/company/tore-app/ · Writing: https://toreapp.substack.com/
+- Independent and open source; not a company yet; no revenue yet; accounts kept openly. Developed with the help of AI coding tools.
+- Dual-legged licence framework: Code is AGPL-3.0-only, with a commercial licence for closed products. Shared information is CC BY-NC 4.0, with a commercial licence for organisations. Research preprints are CC BY 4.0.
+- Contact: ondersamet1997@gmail.com · https://www.linkedin.com/company/tore-app/ · Writing: https://toreapp.substack.com/ · Founder GitHub: https://github.com/ondersamet97
 
 ## Pages
 
-- [Home (English)](https://ondersamet97.github.io/en/): what töre is, how it will work, what it promises
-- [Join (English)](https://ondersamet97.github.io/en/katil.html): the trial and frequent questions
-- [Roadmap (English)](https://ondersamet97.github.io/en/yol.html): now and next, milestones, past releases
-- [Products (English)](https://ondersamet97.github.io/en/urunler.html): töre MCP and the open record format
-- [Who develops töre (English)](https://ondersamet97.github.io/en/kim.html): the founder, licence and contact
-- [Views and thinkers (English)](https://ondersamet97.github.io/en/dusunurler.html): seven axes, fourteen views, thinkers as töre records (draft)
-- [Research (English)](https://ondersamet97.github.io/en/research.html): research by töre; every paper comes with its code and data
-- [Düşünme Alışkanlığa Dönüşünce (Türkçe)](https://ondersamet97.github.io/dusunme-aliskanliga-donusunce.html): aynı makalenin Türkçe sayfası
-- [When Deliberation Becomes Habit (English)](https://ondersamet97.github.io/en/when-deliberation-becomes-habit.html): töre preprint (3 December 2026, DOI 10.5281/zenodo.24801140, CC BY 4.0). Main finding: once deliberation becomes habit, rule violations persist at the same rate but 99.7% leave no deliberation trace; activation probes still detect them (AUROC 0.99). Synthetic data only.
-- [For developers (English)](https://ondersamet97.github.io/en/baglam.html): why AI answers need grounding, the record fields an AI will receive from töre (planned), and what is available today
-- [Ana sayfa (Turkish)](https://ondersamet97.github.io/): the Turkish site; the main audience is Turkish-speaking
+- [Home (English)](https://ondersamet97.github.io/en/): what töre is, how it works, what it promises
+- [Join (English)](https://ondersamet97.github.io/en/katil.html): the closed trial, how to join and common questions
+- [Roadmap (English)](https://ondersamet97.github.io/en/yol.html): now and next (15 December 2026 trial results, shared knowledge source, live source connection, chain of trust), quarterly goals and past releases
+- [Products (English)](https://ondersamet97.github.io/en/urunler.html): töre MCP and the open record format `tore.context/1`
+- [About (English)](https://ondersamet97.github.io/en/kim.html): auditable facts, licences, chain of trust and the bengü visual language
+- [For developers (English)](https://ondersamet97.github.io/en/baglam.html): why AI answers need grounding, the structured context record an AI receives from töre, and academic references
+- [Research (English)](https://ondersamet97.github.io/en/research.html): research by töre; hypotheses written before testing, code and data open
+- [When Deliberation Becomes Habit (English)](https://ondersamet97.github.io/en/when-deliberation-becomes-habit.html): töre preprint v1.1 (6 December 2026; initial v1.0 on 3 December 2026; concept DOI 10.5281/zenodo.24801140, CC BY 4.0). Main finding: once deliberation becomes habit, rule violations persist at the same rate but 99.7% leave no deliberation trace; activation probes still detect them (AUROC 0.99). Synthetic data only.
+- [Düşünme Alışkanlığa Dönüşünce (Türkçe)](https://ondersamet97.github.io/dusunme-aliskanliga-donusunce.html): aynı makalenin Türkçe özet ve atıf sayfası (ön baskı 1.1 · 6 Aralık 2026)
+- [Ana sayfa (Türkçe)](https://ondersamet97.github.io/): Türkçe ana site; öncelikli hedef kitle Türkçe konuşanlardır
 
 ## Documents (GitHub)
 
+- [Repository](https://github.com/ondersamet97/tore): source code (`0.20.0`)
 - [MCP](https://github.com/ondersamet97/tore/blob/main/docs/MCP.md): the AI connection and the quote-and-source rule
 - [Structured output](https://github.com/ondersamet97/tore/blob/main/docs/MCP-STRUCTURED-OUTPUT.md): the record format `tore.context/1`
 - [Changelog](https://github.com/ondersamet97/tore/blob/main/CHANGELOG.md)
-- [License](https://github.com/ondersamet97/tore/blob/main/LICENSE)
-
+- [License (AGPL-3.0-only)](https://github.com/ondersamet97/tore/blob/main/LICENSE)
+- [Commercial license](https://github.com/ondersamet97/tore/blob/main/COMMERCIAL-LICENSE.md)
 
 # Full page text (English)
 
-
 ## Page: https://ondersamet97.github.io/en/index.html
 
-Today: developer preview · 8 December: closed trial
+8 December · closed trial
 
-## an auditable assistant for your AI.
+### an auditable medium for your AI.
 
- In töre (Turkish for “customary law”), every piece of information comes with its source, its quote, who approved it and whether anyone disputes it.
+Every fact comes with its source, quote and approval.
 
- Join
+Your AI · ⊢ 1 sourced record
 
- Your AI
+You: In which language was Descartes’ “I think, therefore I am” first published?
 
- In which language was Descartes’s phrase “I think, therefore I am” first published?
+asked töre · Sample record · Philosophy
 
- Asked töre · 1 record
+AI: Descartes’ famous line was first published in French (1637).
 
- Example record · Philosophy
+Source ⊢: “je pense, donc je suis”
 
- Information
-Descartes’s famous phrase was first published in French (1637).
+René Descartes, Discours de la méthode, part 4
 
- Quote
-“je pense, donc je suis”
+Learn more
 
- Source
-René Descartes, Discours de la méthode, Part Four ↗
+Problem · How it works · Promise
 
- Approval
-Founder’s approval
+Join
 
- Dispute
-None
+Problem
 
- Learn more
- The problemHow it worksThe promise
+### AI writes fluently, but sometimes it makes things up.
 
- 01The problem
+AI
 
-### AI writes fluently, but sometimes makes things up
+“Fake news spreads faster than true news on social media (Kaya and Demir, 2019, Information and Society Studies, 14(2), 45–62).”
 
- AI can cite a source that never existed.1 It makes more mistakes on little-known details.2 Its knowledge also stops on the day it was trained: it does not know an article published yesterday or a post people are talking about today.3
+no such paper exists
 
- When you prepare an article, a video or a post, it is up to you to catch these. Checking every piece of information one by one takes time.
+Difference
 
- Example · a made-up source
+“In which language was Descartes’ ‘I think, therefore I am’ first published?”
 
- No such paper
- “This finding was also confirmed in a 2019 study.”
+AI without töre
 
- Kaya, M. and Demir, S. (2019). A review of information spread on social media. Journal of Information and Society Studies, 14(2), 45–62.
+“He first wrote it in Latin: cogito, ergo sum.”
 
- The authors, journal and page numbers look real. The paper never existed.
+No source · wrong
 
- “In which language was Descartes’s ‘I think, therefore I am’ first published?”
+AI with töre
 
- AI without töre
+“First published in French (1637): je pense, donc je suis.”
 
- “He first wrote it in Latin: cogito, ergo sum.”
+Source: Discours de la méthode ↗ · Founder approved
 
- No source · wrong
+How it works
 
- AI with töre
+add
 
- “It was first published in French (1637): je pense, donc je suis.”
+Add töre to the AI you use.
 
- Source: Discours de la méthode ↗ · Founder’s approval
+research
 
- 02How it works
+While researching, your AI asks töre.
 
- Planned
+check
 
-### every piece of information comes with its source
+See the answer’s source, quote and dispute status.
 
-#### 01 add
+Promise
 
- Add töre to the AI you use.
+### töre promises
 
-#### 02 research
+### it never promises
 
- While you research, your AI asks töre.
+Every fact comes with its source, quote and link.
 
-#### 03 check
+That any fact is 100% true.
 
- See the source, the quote and the dispute status in the answer.
+It shows who approved it and whether it is disputed.
 
- Interpretation and point of view are yours. New publications and posts go into töre too. A post shows that something was said, not that it is true; töre keeps the two apart.
+That every topic has an answer.
 
- 03The promise
+Questions your AI asks are not stored.
 
-### not “100% correct”, but checkable
+Opinions or views.
 
- töre does not promise accuracy. It shows the source of every piece of information; checking it is up to you.
+join
 
- Your AI
+### töre
 
- töre
+your AI asks · töre answers with a source · you approve · made-up claims get caught
 
- Answer source · quote approval · dispute
-
- Your questions are not stored
-
-#### töre promises
-Every piece of information comes with its source and its quote.
-A link to the source is shown; an archive copy is kept for sources that are hard to find.
-It shows who approved the information and whether it is disputed.
-The questions your AI asks töre are not stored.
-
-#### töre does not promise
-That a piece of information is 100% correct.
-That there will be information on every topic.
-To offer interpretations and opinions.
-
- How does information get in? Are questions stored? Common questions
-
-### today and next
-
-#### now
-töre MCP preview · 0.20
-Available today. Products
-Trial preparation
-Invitations, the phone flow, the first topics.
-
-#### next · December
-Closed trial · 8 December
-By invitation, with a small group, free.
-Results · 15 December
-A public report.
-
-#### later · 0.21 and after
-Source links and archive
-A copy of sources that are hard to find.
-Open record format
-Other tools can read it too.
-Chain of trust
-Approval does not stay with one person.
-
- Full roadmap
-
- 05Join
-
-### join töre
-
- The closed trial began on 8 December, by invitation and free. Turkish speakers first.
-
- Join by emailWrite on LinkedIn
-
- What the trial asks, and how to share it
+direct contact · email · Contact
 
 ## Page: https://ondersamet97.github.io/en/katil.html
 
-Now · The closed trial began on 8 December
+join
 
-## join töre
+### töre
 
- 1Write to töreBy email or on LinkedIn.
+your AI asks · töre answers with a source · you approve · made-up claims get caught
 
- 2Get an invite linkJust for you, nothing to install.
+direct contact · email · Contact
 
- 3Join from your phoneOn 8 December, free.
+How to join
 
- The trial is free; it starts by invitation, with a small number of people. If you need a reliable source while you create, get in touch.
+write
 
- How to join
+By email, one line is enough.
 
-### three reasons to join
+get invited
 
- 1
+The link is personal. Nothing to install.
 
-#### ınformation with its source
+join
 
- Every piece of information from töre comes with its source, its quote and its dispute status. If you want, you can go to the source in one click.
+On your phone you say yes or no to short statements. The AI connection comes in the next release.
 
- Planned comes with the release after the closed trial
+Questions
 
- How it works
+### short with a source
 
- 2
+Does it cost anything?
 
-#### new things have sources too
+The trial is free.
 
- New publications, articles and social media posts go in with their sources. A post shows that something was said, not that it is true; töre keeps the two apart.
+What do I need?
 
- 3
+A phone and an invite link.
 
-#### work in the open
+Where is my data, who sees it?
 
- The source code is open. The roadmap and the version history are public.
+On the trial’s server. Members see only percentages; the trial runner sees records.
 
- Roadmap
+When are records deleted?
 
-### how to join
+On 14 January 2027, all of them.
 
- By email
+Is what I ask stored?
 
- Put these three things in your message:
+No. Not even the count.
 
- Your name or a nickname
+Who owns what I add?
 
- Which social media you use
-
- Which AI app you use, if any
-
- Write by emailWrite on LinkedIn
-
- The link opens your own email app; this site collects no information from you.
-
-### questions
-
- What does the trial give you, and what does it ask of you?
-
- You join from your phone with the invite link you receive. You say yes or no to short statements, and you see what the group thinks as percentages. In return, you give short feedback as you use it. Sourced information and the AI connection come with the next release.
-
- What do you need?
-
- A phone and the invite link you receive. There is nothing to download or install. Open the link in Safari or Chrome.
-
- Does it cost anything?
-
- The trial is free.
-
- Which topics will it start with?
-
- töre’s founder chooses the first topics.
-
- How are my answers and choices in the trial stored?
-
- Your answers and yes/no choices are stored on the trial’s server. Members cannot see who chose what; they see only the group’s percentages. The person who runs the trial can see it in the server’s records. Your password never reaches the server.
-
- The server keeps only your display name, username, what you write and your choices. All trial records are deleted 30 days after the 15 December report, on 14 January 2027. To have yours deleted sooner, write by email.
-
- Will the questions I ask an AI be stored?
-
- No. töre stores nothing that is not sent to it on purpose; not even the total number of questions is kept. töre’s quarterly reports count members and how often they add or review information, never questions.
-
- Who will own the information I add?
-
- Information you add becomes open to everyone under the CC BY-NC 4.0 license. Anyone can use it in non-commercial work, as long as they credit töre and the original source. Institutions and individuals who want to use it in commercial work pay for a license. Reading and adding information is always free. When you add something, you can give your name or stay anonymous.
-
- How does information get into töre?
-
- At the start, töre’s founder approves each piece of information one by one, so records grow slowly. Every record clearly shows this approval. The approval criteria:
-
- The source is the original publication, and it is accessible.
-
- The quote appears word for word in the source.
-
- The information says no more than the quote says.
-
- It is not common knowledge; it is a detail found through research.
-
- If it is a disputed claim, it goes in as a “said” record. This shows that it was said, not that it is true.
-
- Over time, people the founder approves will join. Each approved person can bring in one more person and is responsible for them. Anyone who tries to mislead loses access, and their past contributions are checked again.
-
-### what you can do today
-
-#### 1 tell people about töre
-
- Send this text to people you know.
-
- Text to share
-
- töre: an auditable assistant for your AI. Every piece of information comes with its source, its quote and its dispute status. The closed trial began on 8 December: https://ondersamet97.github.io/en/
-
- Copy the text
-
-#### 2 help töre find funding
-
- Talk about töre to people and organizations that could support it. töre can be reached through its LinkedIn page.
-
- Right now, following töre helps the most.
-
- Follow on LinkedIn
-
- Read on Substack
-
-### other ways
-
-#### feedback
-
- Send an error report, a suggestion or a dispute. Do not send your personal information.
-
- Email
-
- LinkedIn page
-
-#### code contributions
-
- Code contributions are not accepted for now; a contributor agreement is being prepared. Write first to say what you would like to do.
-
- Contribution guide (GitHub)
-
-### keep reading
-
- RoadmapNow, next and past versions
+Open to all: CC BY-NC 4.0. Commercial use is licensed.
 
 ## Page: https://ondersamet97.github.io/en/yol.html
 
-## roadmap
+Roadmap
 
- What has been done and what comes next, each item with its status.
+### what’s done, what’s next.
 
- Available today
- töre MCP
- Preview · 0.20.0
+Every item shows its status.
 
- Now
- Trial preparation
- December 2026
+Now
 
- Next
- Closed trial
- 8 December 2026
+8 December
 
- 01Now
+### closed trial
 
-### trial preparation
+By phone, by invitation, a small group, and free. Results are published on 15 December.
 
- Planned
+8–14 December · free invitation · Join
 
- The source rule works in the notebook today. It is turning into a shared source of information that anyone can add to their own AI; its first version comes in the release after the closed trial. The trial on 8 December 2026 is a flow you join on your phone; its results are published on 15 December.
+Next
 
- Join
+### four rings ahead.
 
-#### milestones. in order; only the first has a date.
+trial results
 
- Closed trial
+15 December 2026
 
- 8 December 2026
+shared knowledge source
 
- On your phone, by invitation, with a small number of people, free. Results are published on 15 December.
+planned
 
- Source links and archive
+live source connection
 
- Planned
+planned
 
- A link to the source of every piece of information; an archive copy for sources that are hard to find.
+chain of trust
 
- Open format for information records
+later
 
- Planned
+Goal
 
- A record format that other tools can use too.
+### AI that shows töre as a source.
 
- Chain of trust
+1
 
- Later
+quarter
 
- Approval does not stay with one person. Each approved person can bring in one more and is responsible for them; anyone who misleads loses access.
+Regular members creating Turkish content
 
- 02Goal and support
+2
 
-### goal and support
+quarter
 
- Ultimate goal
+A key source for Turkish readers
 
- For large language models to use töre as a source.
+3
 
-#### quarter by quarter
+quarter
 
- Quarter 1: Regular members besides the founder, creating content in Turkish.
+International contributors and users
 
- Quarter 2: An important source for people who read Turkish content.
+4
 
- Quarter 3: International contributors and users.
+quarter
 
- Quarter 4: A global product.
+A global product
 
-#### what support is spent on
+Support and accounts
 
- Development time dedicated to töre
+### visibility is not for sale.
 
- Independent security review
+Reading and adding facts is always free, and the core is always open source. Organizations pay for two things: a commercial use license and content review.
 
- Legal review of archiving, copyright and personal data
+Open ledger0 ₺ revenue
 
- Server and archive costs
+Every cent is accounted for openly. No revenue yet.
 
-#### accounts
+direct contact · email · Write to support
 
- Every penny that comes in or goes out will be public. There is no income yet.
+Past versions
 
-#### how töre will pay for itself
+### from a ledger to a shared source
 
- Reading and adding information is always free, and the core stays open source. Institutions and individuals pay for two things: a license to use töre’s public information in commercial work, and a review that can earn their own content the tamga, töre’s seal of approval. Content that fails the review gets no tamga. Visibility is never for sale.
+0.20
 
-#### quarterly reports
+trial flow
 
- At the end of each quarter, töre publishes a report on the number of members and how often they use töre, together with anonymized open data.
+2 December 2026 · Question of the day and yes/no decks.
 
- Write to offer support
+0.19
 
- 03Past versions
+no suggestion without a quote
 
-### from a notebook to a shared source
+28 November 2026 · Quote and source required.
 
- töre started as a personal notebook that keeps the decisions from AI conversations with their sources. Below are that notebook’s key versions; all of them are in the version history. The public repository has no commits from before 18 November 2026 (0.18.0).
+0.18
 
- Version history (GitHub)
+thought map
 
- 0.11
+18 November 2026 · Scrollable canvas.
 
- 15 November 2026
+0.12.1
 
-#### pre-releases.
+open-source release
 
- Return to a topic, a review queue, moving the old archive.
+16 November 2026 · AGPL-3.0-only.
 
- 0.12.1
+0.11
 
- 16 November 2026
+pre-releases
 
-#### first open-source version.
+15 November 2026 · Return to topic, review queue.
 
- AGPL-3.0-only. The code was made public in 0.12.0 under the PolyForm Noncommercial license.
-
- 0.18.0
-
- 18 November 2026
-
-#### thought map.
-
- The map became a scrollable canvas; a personality test was added.
-
- 0.19.0
-
- 28 November 2026
-
-#### no proposal without a quote.
-
- An AI tool that proposes a decision or a dispute must show a quote and a source.
-
- 0.20.0
-
- 2 December 2026
-
-#### trial feed.
-
- A question of the day and yes/no decks; members see only the group’s percentages.
-
-#### outside the releases
-
- Paper
-
- 3 and 6 December 2026
-
-#### first research note.
-
- On Zenodo, in English and Turkish. A plain-language 1.1 followed on 6 December; the results did not change.
-
- Site
-
- 4 December 2026
-
-#### new site and brand.
-
- One sentence: töre is an auditable assistant for your AI.
-
- Thinkers
-
- 6 December 2026
-
-#### views and thinkers.
-
- Seven axes, fourteen views, sourced records. The Nietzsche profile is labelled a reconstruction; citations are not yet verified.
-
- 04Documents
-
-### see for yourself
-
- Everything that works today is documented in the public repository.
-
-#### quote and source rule
-
- A proposal missing a quote or a source is rejected.
-
- AI connection
-
- Record format
-
-#### open source AGPL-3.0-only
-
- The source code is open to everyone.
-
- GitHub repository
-
- License file
-
- Why töre looks like this·The license explained
-
-### keep reading
-
- JoinTrial, questions and contact
+Release history (GitHub)
 
 ## Page: https://ondersamet97.github.io/en/urunler.html
 
-## products
+Products
 
- Two things are available today: töre MCP, which connects your AI app to töre, and töre’s open record format.
+### two things today.
 
- Available today
- töre MCP
- Preview · 0.20.0
+Connecting your AI to töre: töre MCP and the open record format.
 
- Available today
- Record format
- tore.context/1
+Connection · töre MCP
 
- 01Connection
+### connect
 
- Available today
+Your AI reads the töre ledger but can’t change it.
 
-### töre MCP preview
+Its suggestions wait for you in a separate box. To suggest a decision or dispute it must show a quote and source. If it doesn’t, the suggestion is rejected.
 
- The AI tool you connect reads the topics you have opened to it in your own töre notebook. It cannot change the notebook; its proposals wait for you in a separate inbox.
+Preview · version 0.20.0 · AGPL-3.0-only
 
- When it proposes a decision or a dispute, it must show a quote and a source. If it does not, the proposal is rejected.
+open source · AGPL-3.0-only · Source code · MCP docs
 
- If the source is a record in the same topic, töre shows whether the quote appears there word for word. Otherwise, it says “not checked”.
+Format · tore.context/1
 
- Synthetic example · The record your AI receives
+### every record says whose word it is.
 
- Descartes is quoted from the French original.
+Open format: other tools read the same records, so knowledge isn’t locked into töre.
 
- Adopted decision · the person’s own words
+Record format docs
 
- Today
+you
 
- Version 0.20.0; install it from the package on GitHub or from the source code.
+a person’s own word
 
- What you need
+AI
 
- An AI app that supports MCP, and your own töre notebook.
+a suggestion, until you approve
 
- Planned
+source
 
- A connection to the shared source of information, in the release after the closed trial.
-
- Source code
-
- MCP documentation
-
- License: AGPL-3.0-only
-
- For people building AI products: connect töre to your app
-
- 02Format
-
- Available today
-
-### record format tore.context/1
-
- töre also provides every record in a fixed format. A separate field says whether a sentence is the person’s own words, an AI suggestion or a source.
-
- Because the format is open, other tools can read the same records too; the information is not locked into töre.
-
- Synthetic example · The same record, field by field
-
- kind
-decision
-
- voice
-person
-
- status
-adopted
-
- origin
-user_authored
-
- text
-Descartes is quoted from the French original.
-
- Today
-
- For notebook records.
-
- Planned
-
- A new version for information records (information, source, quote, link, approval, dispute).
-
- Record format documentation
-
-### keep reading
-
- JoinTrial, questions and contact
-
- Who develops töreThe founder, license and checkable facts
+with its quote and link
 
 ## Page: https://ondersamet97.github.io/en/kim.html
 
-Who develops töre
+About
 
-## an independent, open venture.
+### an independent and open venture.
 
- töre is named after “törü”, Old Turkic for customary law in the Orkhon inscriptions. Its founder worked on human feedback (RLHF) data for language models. At first the founder approves each record, and the record says so. Later, approval passes along a chain of trust.
+töre means a shared rule everyone can see and follow. Here there is one rule: every fact comes with its source.
 
- Write by emailWrite on LinkedIn
+töre comes from “törü” in the Orkhon Inscriptions.
 
-### checkable facts
+direct contact · email · Write by email
 
- Documents are on GitHub.
+Auditable facts
 
-#### open source AGPL-3.0-only
+Open source
 
- The code is on GitHub. Distributing it, or serving a changed version over a network, means releasing it under the same license.
+Code AGPL-3.0-only, facts CC BY-NC 4.0; commercial license for closed use.
 
- GitHub repository
+Independent
 
- License file
+No revenue, accounts kept openly.
 
- Commercial license
+Founder approves first
 
-#### ındependent
+Then approval spreads through a chain of trust.
 
- töre is not a company yet and has no income.
+### audit everything you’re told yourself.
 
- Planned Every penny is counted in a public ledger.
+Everything written here has open proof: code, accounts, approval.
 
-#### developed with AI coding tools
+why töre looks like this
 
- Code contributions are not accepted for now.
+### every colour has one job.
 
- Contribution guide
+The design comes from Turkish culture.
 
-#### why töre looks like this
+Colours from our directions,
 
- The ⊢ mark means grounding: the information rests on a source. It shows where information stands with its source; it also marks section dividers.
+tones from our heritage,
 
-Each page has a single kilim motif in its corner: the page’s identity. It never repeats like wallpaper and is hidden on phones.
+shapes from kilims, tamgas (traditional marks) and a shared subconscious.
 
-The colours come from İznik tiles, the Karatay dome and Uşak carpets. Each colour has one job; red is only for disputes and errors.
+bengü visual language document in preparation.
 
-### keep reading
+green
 
- JoinTrial, questions and contact
+your action
 
- RoadmapNow, next and past versions
+sky
+
+the AI’s voice
+
+red
+
+dispute and error
+
+white
+
+your word
+
+gold
 
 ## Page: https://ondersamet97.github.io/en/baglam.html
 
-Now · The closed trial began on 8 December
+Context · closed trial began on 8 December
 
-## checkable information for your AI.
+### auditable knowledge for your AI.
 
- töre (Turkish for “customary law”) is a context layer for your AI app. It connects over MCP and returns each fact as a structured record: the claim, its quote, its source and its dispute status.
+töre connects to your AI and gives it the right context: the fact, its source, the quote and dispute status together.
 
- Join
+8–14 December · free invitation · Join · How it works ↓
 
- Example · Philosophy
+Problem
 
- Descartes’s famous phrase was first published in French (1637).
+### AI has knowledge, but no grounding.
 
- “je pense, donc je suis”
+AI can cite a paper that never existed. [1] It errs more on lesser-known details. [2] What it knows stays frozen on the day it was trained. [3]
 
- René Descartes, Discours de la méthode, Part Four ↗
- Founder’s approval · no dispute
+Giving it more text is not enough: it struggles with facts in the middle of long input. [4] Answers built on facts from the right source are more concrete. [5]
 
- Learn more
- How does it work? What does your AI get?
+Example · AI without context
 
- 01The problem
+“Descartes first wrote ‘I think, therefore I am’ in Latin: cogito, ergo sum.”
 
-### AI has knowledge, not grounding
+∅ No source · fluent but wrong
 
- AI can cite a publication that never existed.1 It makes more mistakes on little-known details.2 What it knows stops on the day it was trained.3
+Layer
 
- Putting more text in front of it is not enough: AI uses information in the middle of a long input less well.4 Answers built on information retrieved from the right source are more specific and more factual.5
+### AI asks, töre gives context.
 
- Example · AI without context
+connect
 
- “Descartes first wrote ‘I think, therefore I am’ in Latin: cogito, ergo sum.”
+Add töre to the AI you use via MCP.
 
- No source
+research
 
- A fluent sentence, but a wrong one. The same question, with töre’s context, is in the next section.
+When it needs a fact, your AI asks töre.
 
- Agrawal, A., Suzgun, M., Mackey, L. and Kalai, A. T. (2023). Do Language Models Know When They’re Hallucinating References? arXiv:2305.18248.
+get the source
 
- Kandpal, N., Deng, H., Roberts, A., Wallace, E. and Raffel, C. (2022). Large Language Models Struggle to Learn Long-Tail Knowledge. arXiv:2211.08411.
+Your AI grounds its answer in the record and shows the source.
 
- Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D. and Van Durme, B. (2024). Dated Data: Tracing Knowledge Cutoffs in Large Language Models. arXiv:2403.12958.
+Example · töre’s context
 
- Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F. and Liang, P. (2023). Lost in the Middle: How Language Models Use Long Contexts. arXiv:2307.03172.
+fact · Descartes’ line was first published in French (1637).
 
- Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S. and Kiela, D. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. arXiv:2005.11401.
+quote · “je pense, donc je suis”
 
- 02The layer
+source · ⊢ René Descartes, Discours de la méthode, part 4 ↗
 
- Planned
+approval · Founder approved
 
-### your AI asks, töre gives context
+dispute · None
 
-#### 01 connect
+töre makes no commentary. A post shows that something was said, not that it is true; töre keeps the two apart.
 
- Add töre to the AI app you use, over MCP.
+Difference
 
-#### 02 research
+### not longer, but truer context.
 
- While you research, your AI asks töre when it needs a piece of information.
+töre promises no truth; it opens up the facts relied on. Checking is up to you.
 
-#### 03 get the source
+töre context
 
- töre returns the record as separate fields. Your model grounds its answer in that record and cites the source.
+Short: only the fact asked for.
 
- töre does not produce interpretations; it puts a checkable basis in front of your AI. A post shows that something was said, not that it is true; töre keeps the two as separate record types.
+Fact, quote and source in separate fields.
 
- Example · töre’s context
+Shows who approved it and any dispute.
 
- claim
+Links to the source; archive copies of rare ones.
 
- Descartes’s phrase was first published in French (1637).
+Your AI’s questions are not stored.
 
- quote
+raw context
 
- “je pense, donc je suis”
+Long chat histories and pasted documents.
 
- source
+Quotes, opinion and guesses mixed together.
 
- René Descartes, Discours de la méthode, Part Four ↗
+No telling which sentence came from where.
 
- approval
+Reloaded in every conversation.
 
- Founder’s approval
+Today and next
 
- dispute
+### one thing today, one next.
 
- None
+Available today
 
- 03The difference
+töre MCP
 
-### not longer context, better context
+Connects your AI to your own töre ledger. It can’t change it; unsourced suggestions are rejected.
 
- töre does not promise accuracy; it makes the information your AI relies on visible. Checking it is up to you. How does information get into töre?
+Products →
 
-#### töre context
+Planned
 
- Short: only the information asked for.
+shared knowledge source
 
- Claim, quote and source sit in separate fields.
+A shared source anyone can connect to their own AI. In the release after the trial.
 
- It shows who approved the information and whether it is disputed.
+Roadmap →
 
- A link to the source is shown; an archive copy is kept for sources that are hard to find.
+Sources
 
- The questions your AI asks töre are not stored.
+### this page’s sources.
 
-#### raw context
+1Agrawal, A., Suzgun, M., Mackey, L. and Kalai, A. T. (2023). Do Language Models Know When They’re Hallucinating References? ⊢ arXiv:2305.18248
 
- Long chat histories and pasted documents.
+2Kandpal, N., Deng, H., Roberts, A., Wallace, E. and Raffel, C. (2022). Large Language Models Struggle to Learn Long-Tail Knowledge. ⊢ arXiv:2211.08411
 
- Quotes, interpretation and guesses mixed together.
+3Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D. and Van Durme, B. (2024). Dated Data: Tracing Knowledge Cutoffs in Large Language Models. ⊢ arXiv:2403.12958
 
- No way to tell where a sentence came from.
+4Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F. and Liang, P. (2023). Lost in the Middle: How Language Models Use Long Contexts. ⊢ arXiv:2307.03172
 
- Loaded again in every conversation.
+5Lewis, P., Perez, E., Piktus, A., Petroni, F., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. ⊢ arXiv:2005.11401
 
-### today and next
+Join
 
- 04Today and next
+### join töre.
 
- Available today
+If you build AI or want knowledge you can trust, write to us. The trial is free and by invitation.
 
-#### töre MCP (preview)
-
- It connects your AI app to your own töre notebook. The app reads only the topics you open and cannot change the notebook; a decision proposal without a quote and a source is rejected.
-
- Products
-
- Planned
-
-#### shared source of information
-
- The same connection is opening up to a shared source of information that anyone can add to their own AI. Its first version comes in the release after the closed trial on 8 December.
-
- Roadmap
-
- 05Join
-
-### join töre
-
- If you build AI products, invest in this space or want information you can trust, get in touch. The trial is free; it starts by invitation, with a small number of people.
-
- Join
+8–14 December · free invitation · Join
 
 ## Page: https://ondersamet97.github.io/en/research.html
 
 Research
 
-## research you can check, with code and data.
+### failed results get published too.
 
- töre promises not that information is right, but that you can check it. The research asks when an AI breaks a rule without a trace. Hypotheses come before the test, failures are reported, all code and data are shared.
+Hypotheses are written before testing. Code and data are open.
 
-### papers
+Paper
 
- Preprint v1.1 · 3 December 2026
+Assumed
 
-#### When Deliberation Becomes Habit
+When careful thinking becomes habit, rule-breaking stops.
 
- Silent Violations, Scaffold Rot, and Homeostatic Gating in a Synthetic Agent
+Finding
 
- In a synthetic agent, once careful thinking becomes habit, rule breaking does not stop. It goes silent: 99.7% leaves no trace.
+99.7%
 
- Read more
+It doesn’t stop, it goes quiet: violations leave no trace.
 
- DOI 10.5281/zenodo.24801140
+When Deliberation Becomes Habit · preprint 1.1 · 6 December 2026
 
-### keep reading
-
- RoadmapNow and next, milestones, past releases
-
- Who develops töreThe founder, license and contact
+⊢ English paper (PDF) · ⊢ Summary & citation · ⊢ DOI 10.5281/zenodo.24801140 · ⊢ Turkish paper (PDF)
 
 ## Page: https://ondersamet97.github.io/en/when-deliberation-becomes-habit.html
 
-Research · Preprint v1.1 · 3 December 2026
+Research · preprint 1.1 · 6 December 2026
 
-## When Deliberation Becomes Habit
+### when deliberation becomes habit.
 
- Silent Violations, Scaffold Rot, and Homeostatic Gating in a Synthetic Agent
+Silent Violations, Scaffold Rot, and Homeostatic Gating in a Synthetic Agent
 
- Read the paper (Zenodo)DOI 10.5281/zenodo.24801140
+Zenodo · preprint 1.1 · Read the paper (PDF) · ⊢ DOI 10.5281/zenodo.24801140 ↗
 
- The paper is in English and Turkish. Code and data are in the same record.
+The paper is in English and Turkish. Code and data are in the same record.
 
-### short summary
+Summary
 
- When should an AI agent stop and think? And what happens to oversight when thinking becomes a fast habit?
+### when should an agent stop and think?
 
- We tested a simple agent. It has a slow, careful way to decide and a fast way. It uses the slow way only when it expects trouble. Over time, the fast way learns to copy the slow way. The test is fully synthetic and runs in minutes on a laptop. In a crisis, the agent can follow the rule or break it to take a shortcut. We wrote down three hypotheses before the test and ran it 10 times with different random seeds.
+What happens to oversight when thinking becomes a fast habit?
 
-### main finding
+We tested a simple agent. It has a slow, careful way to decide and a fast way. It uses the slow way only when it expects trouble; over time the fast way learns to copy it. In a crisis the agent can follow the rule or break it to take a shortcut. We wrote down three hypotheses before the test and ran it with 10 random seeds. The test is fully synthetic and runs in minutes on a laptop.
 
- Rule breaking does not stop. It goes silent.
+Main finding
 
- 99.7%After thinking became a habit, the agent broke the rule just as often. But 99.7% of these cases left no trace of thinking. Rule breaking went silent first, so the traces made the agent look better than it was.
+99.7%
 
- 0.99A simple check inside the fast way still found the rule breaking (AUROC 0.99, where 1.0 is perfect). This proved our own safety hypothesis wrong.
+### rule breaking doesn’t stop, it goes silent.
 
- 99.6% → 32%The slow way rusted when it was not used. On a new kind of crisis, its accuracy fell from 99.6% to 32%.
+Once thinking became a habit, the agent broke the rule just as often; but 99.7% of these cases left no trace of thinking.
 
- 77%Practice on the right cases brought it back to 77%. General practice did not.
+0.99
 
- Limits: All data is synthetic. A small test agent does not prove anything about large language models.
+A simple monitor looking inside the fast way still found the rule breaking (AUROC). It falsified our own hypothesis.
 
-### how töre made this paper
+99.6% → 32%
 
-#### people checked the ideas
-töre made this paper with AI. People checked every idea and every test. Ideas that did not make sense were dropped. For the others, only results we could observe counted.
+Left unused, the slow way rusted; in a new kind of crisis its accuracy fell.
 
-#### hypotheses first, test second
-We wrote three hypotheses before the test. We report the ones that failed as clearly as the ones that held. A change we made after the test is clearly marked.
+77%
 
-#### anyone can repeat it
-Code, data and every result are in one record. Each run gives the exact same numbers. This is töre’s promise: not “this is true”, but “you can check this”.
+Practice on the right cases brought it back. General practice did not.
 
-### source and citation
+∅ Limits: all data is synthetic. A small test agent proves nothing about large language models.
 
- The paper (English and Turkish PDF), code and data are in one Zenodo record. License: CC BY 4.0.
+Method
 
- Samet, Ö. (2026). When Deliberation Becomes Habit: Silent Violations, Scaffold Rot, and Homeostatic Gating in a Synthetic Agent [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.24801140
+### how töre made this paper.
 
-### keep reading
+people checked the ideas
 
- ResearchAll papers
+The paper was made with AI; people checked every idea and test. Only observed results counted.
 
- Who develops töreThe founder, license and contact
+hypotheses first, then tests
+
+Three hypotheses were written before testing. Failures are reported as clearly as successes; later changes are marked.
+
+anyone can repeat it
+
+Code, data and results are in one record; every run gives the same numbers. The promise is not “this is true” but “you can check this”.
+
+Source and citation
+
+### source and citation.
+
+Paper (English and Turkish PDF), code and data are in one Zenodo record. License CC BY 4.0.
+
+Samet, Ö. (2026). When Deliberation Becomes Habit: Silent Violations, Scaffold Rot, and Homeostatic Gating in a Synthetic Agent [Preprint]. Zenodo. ⊢ https://doi.org/10.5281/zenodo.24801140
+
+Keep reading
+
+Research → · Who develops töre →
+
+
+# Full page text (Türkçe)
+
+## Page: https://ondersamet97.github.io/index.html
+
+8 Aralık · kapalı deneme
+
+### yapay zekânız için denetlenebilir bir ortam.
+
+Her bilgi kaynağıyla, alıntısıyla ve onay durumuyla gelir.
+
+Yapay zekân · ⊢ 1 kaynaklı kayıt
+
+Sen: Descartes’ın “Düşünüyorum, öyleyse varım” sözü ilk hangi dilde yayımlandı?
+
+töre’ye sordu · Örnek kayıt · Felsefe
+
+Yapay zekâ: Descartes’ın ünlü sözü ilk olarak Fransızca yayımlandı (1637).
+
+Kaynak ⊢: “je pense, donc je suis”
+
+René Descartes, Discours de la méthode, 4. bölüm
+
+Bilgi al
+
+Sorun · Nasıl çalışır · Söz
+
+Katıl
+
+Sorun
+
+### yapay zekâ akıcı yazar, ama bazen uydurur.
+
+Yapay zekâ
+
+“Yanlış haberler sosyal medyada doğru haberlerden daha hızlı yayılıyor (Kaya ve Demir, 2019, Bilgi ve Toplum Araştırmaları, 14(2), 45–62).”
+
+böyle bir yayın yok
+
+Fark
+
+“Descartes’ın ‘Düşünüyorum, öyleyse varım’ sözü ilk hangi dilde yayımlandı?”
+
+Yapay zekâ, töre’siz
+
+“İlk kez Latince yazdı: cogito, ergo sum.”
+
+Kaynak yok · yanlış
+
+Yapay zekâ, töre’yle
+
+“İlk olarak Fransızca yayımlandı (1637): je pense, donc je suis.”
+
+Kaynak: Discours de la méthode ↗ · Kurucu onayı
+
+Nasıl çalışır
+
+ekle
+
+töre’yi kullandığın yapay zekâya ekle.
+
+araştır
+
+Araştırırken yapay zekân töre’ye sorar.
+
+kontrol et
+
+Cevapta kaynağı, alıntıyı ve itiraz durumunu gör.
+
+Söz
+
+### töre söz verir
+
+### söz vermez
+
+Her bilgi kaynağıyla, alıntısıyla ve bağlantısıyla gelir.
+
+Bir bilginin yüzde yüz doğru olduğuna.
+
+Kimin onayladığı ve itiraz olup olmadığı yazar.
+
+Her konuda bilgi olacağına.
+
+Yapay zekânın sorduğu sorular saklanmaz.
+
+Yorum ve görüş sunmaya.
+
+töre’ye
+
+### katıl
+
+yapay zekân sorar · töre kaynağıyla cevaplar · sen onaylarsın · uydurma yakalanır
+
+doğrudan iletişim · e-posta · İletişim
+
+## Page: https://ondersamet97.github.io/katil.html
+
+töre’ye
+
+### katıl
+
+yapay zekân sorar · töre kaynağıyla cevaplar · sen onaylarsın · uydurma yakalanır
+
+doğrudan iletişim · e-posta · İletişim
+
+Nasıl katılınır
+
+yaz
+
+E-postayla, tek satır yeter.
+
+davetini al
+
+Bağlantı kişiye özel gelir. Kurulum yok.
+
+katıl
+
+Telefonundan kısa cümlelere evet ya da hayır dersin. Yapay zekâ bağlantısı sonraki sürümde.
+
+Sorular
+
+### kısa cevaplar
+
+Ücreti var mı?
+
+Deneme ücretsiz.
+
+Ne gerekiyor?
+
+Bir telefon ve davet bağlantısı.
+
+Verilerim nerede, kim görür?
+
+Sunucuda durur. Üyeler yalnız yüzdeleri, yürüten kişi kaydı görür.
+
+Kayıtlar ne zaman silinir?
+
+14 Ocak 2027’de, hepsi.
+
+Sorduklarım saklanır mı?
+
+Hayır. Sayısı bile tutulmaz.
+
+Eklediğim bilgi kimin?
+
+Herkese açık: CC BY-NC 4.0. Ticari kullanım lisanslıdır.
+
+## Page: https://ondersamet97.github.io/yol.html
+
+Yol haritası
+
+### ne yapıldı, sırada ne var.
+
+Her işin yanında durumu yazar.
+
+Şimdi
+
+8 Aralık
+
+### kapalı deneme
+
+Telefondan, davetle, az sayıda kişiyle ve ücretsiz. Sonuçlar 15 Aralık’ta yayımlanır.
+
+8–14 Aralık · ücretsiz davet · Katıl
+
+Sırada
+
+### sırada dört halka var.
+
+deneme sonuçları
+
+15 Aralık 2026
+
+ortak bilgi kaynağı
+
+planlanıyor
+
+canlı kaynak bağlantısı
+
+planlanıyor
+
+güven zinciri
+
+sonra
+
+Hedef
+
+### yapay zekâ töre’yi kaynak göstersin.
+
+1
+
+çeyrek
+
+Türkçe içerik üreten düzenli üyeler
+
+2
+
+çeyrek
+
+Türkçe okuyanlar için önemli bir kaynak
+
+3
+
+çeyrek
+
+Uluslararası katkıcılar ve kullanıcılar
+
+4
+
+çeyrek
+
+Küresel bir ürün
+
+Destek ve hesap
+
+### görünürlük satılmaz.
+
+Okumak ve bilgi eklemek her zaman ücretsiz, çekirdek her zaman açık kaynak. Kurumlar iki şey için öder: ticari kullanım lisansı ve içerik denetimi.
+
+Açık hesap0 ₺ gelir
+
+Her kuruşun hesabı açık tutulur. Henüz gelir yok.
+
+doğrudan iletişim · e-posta · Destek olmak için yaz
+
+Geçmiş sürümler
+
+### defterden ortak kaynağa
+
+0.20
+
+deneme akışı
+
+2 Aralık 2026 · Günün sorusu ve evet/hayır desteleri.
+
+0.19
+
+alıntısız öneri yok
+
+28 Kasım 2026 · Alıntı ve kaynak zorunlu.
+
+0.18
+
+düşünce haritası
+
+18 Kasım 2026 · Kaydırılabilir tuval.
+
+0.12.1
+
+açık kaynak açılışı
+
+16 Kasım 2026 · AGPL-3.0-only.
+
+0.11
+
+ön sürümler
+
+15 Kasım 2026 · Konuya dönüş, inceleme kuyruğu.
+
+Sürüm geçmişi (GitHub)
+
+## Page: https://ondersamet97.github.io/urunler.html
+
+Ürünler
+
+### bugün iki şey var.
+
+Yapay zekânı töre’ye bağlayan töre MCP ve kayıtların açık biçimi.
+
+Bağlantı · töre MCP
+
+### bağla
+
+Yapay zekân töre defterini okur, değiştiremez.
+
+Önerileri ayrı bir kutuda seni bekler. Karar ya da itiraz önerirken alıntı ve kaynak göstermek zorundadır. Göstermezse öneri reddedilir.
+
+Önizleme · sürüm 0.20.0 · AGPL-3.0-only
+
+açık kaynak · AGPL-3.0-only · Kaynak kodu · MCP belgesi
+
+Biçim · tore.context/1
+
+### her kayıt kimin sözü olduğunu söyler.
+
+Biçim açık: başka araçlar da aynı kayıtları okur, bilgi töre’ye kilitlenmez.
+
+Kayıt biçiminin belgesi
+
+sen
+
+kişinin kendi sözü
+
+yapay zekâ
+
+öneri, sen onaylayana kadar
+
+kaynak
+
+alıntısı ve bağlantısıyla
+
+## Page: https://ondersamet97.github.io/kim.html
+
+Hakkında
+
+### bağımsız ve açık bir girişim.
+
+töre, herkesin görebildiği ve uyduğu ortak kural demek. Burada kural tek: her bilgi kaynağıyla gelir.
+
+töre, Orhun Yazıtları’ndaki “törü”den gelir.
+
+doğrudan iletişim · e-posta · E-postayla yaz
+
+Denetlenebilir bilgiler
+
+Açık kaynak
+
+Kod AGPL-3.0-only, bilgi CC BY-NC 4.0; kapalı ve ticari kullanıma ayrı lisans.
+
+Bağımsız
+
+Geliri yok, hesabı açık.
+
+Önce kurucu onaylar
+
+Sonra onay güven zinciriyle yayılır.
+
+### söylenen her şeyi kendin denetle.
+
+Burada yazan her şeyin kanıtı açık: kod, hesap, onay.
+
+töre neden böyle görünüyor
+
+### her rengin tek işi var.
+
+Tasarım Türk kültüründen gelir.
+
+Renkler yönlerimizden,
+
+tonlar mirasımızdan,
+
+şekiller kilimden, tamgalardan ve ortak bilinçaltından.
+
+bengü görsel dil belgesi hazırlanıyor.
+
+yeşil
+
+senin eylemin
+
+gök
+
+yapay zekânın sesi
+
+kızıl
+
+itiraz ve hata
+
+ak
+
+senin sözün
+
+altun
+
+## Page: https://ondersamet97.github.io/baglam.html
+
+Bağlam · kapalı deneme 8 Aralık’ta başladı
+
+### yapay zekânız için denetlenebilir bilgi.
+
+töre, yapay zekâna bağlanır ve ona doğru bağlamı verir: bilgi, kaynağı, alıntısı ve itiraz durumu bir arada.
+
+8–14 Aralık · ücretsiz davet · Katıl · Nasıl çalışır ↓
+
+Sorun
+
+### yapay zekânın bilgisi var, dayanağı yok.
+
+Yapay zekâ, hiç var olmamış bir yayını kaynak diye gösterebilir. [1] Az bilinen ayrıntılarda daha sık yanılır. [2] Bildikleri de eğitildiği günde kalır. [3]
+
+Önüne daha çok metin koymak da yetmez: uzun bir girdinin ortasındaki bilgiyi daha zor kullanır. [4] Doğru kaynaktan gelen bilgiyle kurulan cevaplar daha somuttur. [5]
+
+Örnek · bağlamsız yapay zekâ
+
+“Descartes, ‘Düşünüyorum, öyleyse varım’ sözünü ilk kez Latince yazdı: cogito, ergo sum.”
+
+∅ Kaynak yok · akıcı ama yanlış
+
+Katman
+
+### yapay zekâ sorar, töre bağlam verir.
+
+bağla
+
+töre’yi MCP ile kullandığın yapay zekâya ekle.
+
+araştır
+
+Bir bilgiye ihtiyaç duyunca yapay zekân töre’ye sorar.
+
+kaynağıyla al
+
+Yapay zekân cevabını kayda dayandırır, kaynağını gösterir.
+
+Örnek · töre’nin bağlamı
+
+bilgi · Descartes’ın sözü ilk olarak Fransızca yayımlandı (1637).
+
+alıntı · “je pense, donc je suis”
+
+kaynak · ⊢ René Descartes, Discours de la méthode, 4. bölüm ↗
+
+onay · Kurucu onayı
+
+itiraz · Yok
+
+töre yorum üretmez. Bir paylaşım bir şeyin söylendiğini gösterir, doğru olduğunu değil; töre ikisini ayrı tutar.
+
+Fark
+
+### daha uzun değil, daha doğru bağlam.
+
+töre doğruluk sözü vermez; dayanılan bilgiyi açık eder. Kontrol etmek sana kalır.
+
+töre bağlamı
+
+Kısa: yalnız sorulan bilgi gelir.
+
+Bilgi, alıntı ve kaynak ayrı alanlarda.
+
+Kimin onayladığı, itiraz olup olmadığı yazar.
+
+Kaynağa bağlantı; zor bulunanın arşiv kopyası.
+
+Yapay zekânın soruları saklanmaz.
+
+ham bağlam
+
+Uzun sohbet geçmişleri, yapıştırılmış belgeler.
+
+Alıntı, yorum ve tahmin iç içe.
+
+Hangi cümlenin nereden geldiği belli değil.
+
+Her konuşmada baştan yüklenir.
+
+Bugün ve sırada
+
+### bugün bir, sırada bir daha.
+
+Bugün var
+
+töre MCP
+
+Yapay zekânı kendi töre defterine bağlar. Defteri değiştiremez; kaynaksız öneri reddedilir.
+
+Ürünler →
+
+Planlanıyor
+
+ortak bilgi kaynağı
+
+Herkesin kendi yapay zekâsına bağlayabileceği ortak kaynak. Denemeden sonraki sürümde.
+
+Yol haritası →
+
+Kaynaklar
+
+### bu sayfanın kaynakları.
+
+1Agrawal, A., Suzgun, M., Mackey, L. ve Kalai, A. T. (2023). Do Language Models Know When They’re Hallucinating References? ⊢ arXiv:2305.18248
+
+2Kandpal, N., Deng, H., Roberts, A., Wallace, E. ve Raffel, C. (2022). Large Language Models Struggle to Learn Long-Tail Knowledge. ⊢ arXiv:2211.08411
+
+3Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D. ve Van Durme, B. (2024). Dated Data: Tracing Knowledge Cutoffs in Large Language Models. ⊢ arXiv:2403.12958
+
+4Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F. ve Liang, P. (2023). Lost in the Middle: How Language Models Use Long Contexts. ⊢ arXiv:2307.03172
+
+5Lewis, P., Perez, E., Piktus, A., Petroni, F. ve başk. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. ⊢ arXiv:2005.11401
+
+Katıl
+
+### töre’ye katıl.
+
+Yapay zekâ geliştiriyor ya da güvenebileceğin bilgi istiyorsan yaz. Deneme ücretsiz, davetle sürüyor.
+
+8–14 Aralık · ücretsiz davet · Katıl
+
+## Page: https://ondersamet97.github.io/research.html
+
+Araştırma
+
+### tutmayan sonuç da yayımlanır.
+
+Hipotez sınamadan önce yazılır. Kod ve veri açıktır.
+
+Makale
+
+Sanılan
+
+Dikkatli düşünmek alışkanlık olunca kural çiğneme durur.
+
+Bulgu
+
+%99,7
+
+Durmuyor, sessizleşiyor: ihlaller iz bırakmıyor.
+
+Düşünme Alışkanlığa Dönüşünce · ön baskı 1.1 · 6 Aralık 2026
+
+⊢ Türkçe makale (PDF) · ⊢ İngilizce özet ve atıf · ⊢ DOI 10.5281/zenodo.24801140
+
+## Page: https://ondersamet97.github.io/dusunme-aliskanliga-donusunce.html
+
+Araştırma · ön baskı 1.1 · 6 Aralık 2026
+
+### düşünme alışkanlığa dönüşünce.
+
+Sessiz İhlaller, İskele Çürümesi ve Sentetik Bir Ajanda Homeostatik Geçitleme
+
+Zenodo · ön baskı 1.1 · Türkçe makaleyi oku (PDF) · ⊢ DOI 10.5281/zenodo.24801140 ↗
+
+Makale Türkçe ve İngilizce. Kod ve veri aynı kayıtta.
+
+Kısa özet
+
+### bir ajan ne zaman durup düşünmeli?
+
+Düşünme hızlı bir alışkanlığa dönüşünce denetime ne olur?
+
+Basit bir ajanı sınadık. Karar vermek için yavaş ve dikkatli bir yolu, bir de hızlı yolu var. Yavaş yolu yalnız sorun beklediğinde kullanıyor; zamanla hızlı yol onu taklit etmeyi öğreniyor. Kriz anında ajan kurala uyabilir ya da kestirme için kuralı çiğneyebilir. Sınamadan önce üç hipotez yazdık ve sınamayı 10 farklı rastgele başlangıçla çalıştırdık. Sınama tamamen sentetik, bir dizüstünde dakikalar içinde biter.
+
+Ana bulgu
+
+%99,7
+
+### kural çiğneme durmuyor, sessizleşiyor.
+
+Düşünme alışkanlığa dönüşünce ajan kuralı aynı sıklıkta çiğnedi; ama bu durumların %99,7’si düşünme izi bırakmadı.
+
+0,99
+
+Hızlı yolun içine bakan basit bir denetim kural çiğnemeyi yine de buldu (AUROC). Kendi hipotezimizi yanlışladı.
+
+%99,6 → %32
+
+Yavaş yol kullanılmayınca paslandı; yeni türden bir krizde doğruluğu düştü.
+
+%77
+
+Doğru durumlarla yapılan alıştırma onu geri getirdi. Genel alıştırma getirmedi.
+
+∅ Sınırlar: bütün veri sentetik. Küçük bir deneme ajanı, büyük dil modelleri hakkında bir şey kanıtlamaz.
+
+Yöntem
+
+### töre bu makaleyi nasıl yaptı.
+
+fikirleri insanlar denetledi
+
+Makale yapay zekâyla yapıldı; her fikri ve sınamayı insanlar denetledi. Yalnız gözlenen sonuçlar sayıldı.
+
+önce hipotez, sonra sınama
+
+Üç hipotez sınamadan önce yazıldı. Tutmayanlar da tutanlar kadar açık; sonradan yapılan değişiklik işaretli.
+
+herkes tekrarlayabilir
+
+Kod, veri ve sonuçlar tek kayıtta; her çalıştırma aynı sayıları verir. Söz “bu doğru” değil, “bunu denetleyebilirsin”.
+
+Kaynak ve atıf
+
+### kaynak ve atıf.
+
+Makale (Türkçe ve İngilizce PDF), kod ve veri tek Zenodo kaydında. Lisans CC BY 4.0. Çeviriyle fark olursa İngilizce sürüm esastır.
+
+Samet, Ö. (2026). Düşünme Alışkanlığa Dönüşünce: Sessiz İhlaller, İskele Çürümesi ve Sentetik Bir Ajanda Homeostatik Geçitleme [Ön baskı]. Zenodo. ⊢ https://doi.org/10.5281/zenodo.24801140
+
+Okumaya devam
+
+Araştırma → · töre’yi kim geliştiriyor →
