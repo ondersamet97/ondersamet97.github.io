@@ -1,0 +1,3405 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DtVWmbrCaVb0t0j6VOS0vzcmoZgqsA4CaTbHwga9OQc='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only dark">
+<meta name="theme-color" content="#0E1D38">
+<meta name="description" content="töre Otağ Konsolu · sentetik etkileşimli önizleme · Bilge ile geliştirilmiştir">
+<link rel="icon" href="../marka/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../ortak/Literata-wght.woff2" as="font" type="font/woff2" crossorigin>
+<title>töre · Otağ Konsolu · sentetik önizleme</title>
+<style>
+
+:root{
+  --zemin: #0E1D38;
+  --yuzey: #13254A;
+  --cizgi: #253656;
+  --yazi: #F5F1E8;
+  --yukseltilmis: #213153;
+  --ustune-gelinmis: #2C3B5B;
+  --alan-kenari: #6A727E;
+  --uyari: {altun-yazi};
+  --basari: #59D38C;
+  --soluk: #A9B6C8;
+  --yesil: #3EC87D;
+  --altun: #EBAA2D;
+  --altun-yazi: #EBAA2D;
+  --gok: #3ACED7;
+  --gok-yazi: #3ACED7;
+  --gok-yuzey: #088991;
+  --gok-zemin: #3ACED700;
+  --kirmizi: #CC2A33;
+  --kirmizi-yazi: #FF877F;
+  --dugme: #048149;
+  --ak: #FFFFFF;
+  --dugme-yazi: #F5F1E8;
+  --dugme-kenar: #048149;
+  --type-fonts-family: Literata;
+  --type-fonts-file: fonts/Literata.woff;
+  --type-fonts-weight: 200 900;
+  --type-fonts-style: normal;
+  --type-families-serif: Literata, Georgia, serif;
+  --type-families-mono: "Space Mono", ui-monospace, Menlo, monospace;
+  --type-groups-name: Uygulama;
+  --type-groups-family: serif;
+  --type-groups-styles-name: uyg-h1;
+  --type-groups-styles-fontSize: 32px;
+  --type-groups-styles-lineHeight: 1.15;
+  --type-groups-styles-fontWeight: 300;
+  --type-groups-styles-letterSpacing: -0.02em;
+  --type-groups-styles-sample: bugünün sorusu;
+  --type-groups-styles-name: uyg-h2;
+  --type-groups-styles-fontSize: 24px;
+  --type-groups-styles-lineHeight: 1.2;
+  --type-groups-styles-fontWeight: 300;
+  --type-groups-styles-sample: düşünürler ne derdi?;
+  --type-groups-styles-name: uyg-h3;
+  --type-groups-styles-fontSize: 20px;
+  --type-groups-styles-lineHeight: 1.3;
+  --type-groups-styles-fontWeight: 700;
+  --type-groups-styles-sample: Bilgi kaynağıyla gelmeli.;
+  --type-groups-name: Site · masaüstü 1,414;
+  --type-groups-family: serif;
+  --type-groups-styles-name: h1;
+  --type-groups-styles-fontSize: 90px;
+  --type-groups-styles-lineHeight: 1.05;
+  --type-groups-styles-fontWeight: 300;
+  --type-groups-styles-letterSpacing: -0.02em;
+  --type-groups-styles-sample: her bilgi kaynağıyla gelir;
+  --type-groups-styles-name: h2;
+  --type-groups-styles-fontSize: 64px;
+  --type-groups-styles-lineHeight: 1.1;
+  --type-groups-styles-fontWeight: 300;
+  --type-groups-styles-letterSpacing: -0.015em;
+  --type-groups-styles-sample: renk az ama kararlı;
+  --type-groups-styles-name: h3;
+  --type-groups-styles-fontSize: 45px;
+  --type-groups-styles-lineHeight: 1.15;
+  --type-groups-styles-fontWeight: 300;
+  --type-groups-styles-sample: önce sen, sonra düşünürler;
+  --type-groups-styles-name: h4;
+  --type-groups-styles-fontSize: 32px;
+  --type-groups-styles-lineHeight: 1.2;
+  --type-groups-styles-fontWeight: 300;
+  --type-groups-styles-sample: düşünürler ne derdi?;
+  --type-groups-styles-name: h5;
+  --type-groups-styles-fontSize: 23px;
+  --type-groups-styles-lineHeight: 1.3;
+  --type-groups-styles-fontWeight: 700;
+  --type-groups-styles-sample: Bilgi kaynağıyla gelmeli.;
+  --type-groups-styles-name: govde;
+  --type-groups-styles-fontSize: 16px;
+  --type-groups-styles-lineHeight: 1.55;
+  --type-groups-styles-fontWeight: 400;
+  --type-groups-styles-sample: Descartes bunu 1637’de yazdı.;
+  --type-groups-styles-name: kucuk;
+  --type-groups-styles-fontSize: 13px;
+  --type-groups-styles-lineHeight: 1.4;
+  --type-groups-styles-fontWeight: 400;
+  --type-groups-styles-sample: Yöntem Üzerine · Leiden · 1637;
+  --type-groups-name: Site · telefon 1,25;
+  --type-groups-family: serif;
+  --type-groups-styles-name: h1-telefon;
+  --type-groups-styles-fontSize: 49px;
+  --type-groups-styles-lineHeight: 1.05;
+  --type-groups-styles-fontWeight: 300;
+  --type-groups-styles-letterSpacing: -0.02em;
+  --type-groups-styles-sample: her bilgi kaynağıyla gelir;
+  --type-groups-styles-name: h2-telefon;
+  --type-groups-styles-fontSize: 39px;
+  --type-groups-styles-lineHeight: 1.1;
+  --type-groups-styles-fontWeight: 300;
+  --type-groups-styles-sample: renk az ama kararlı;
+  --type-groups-styles-name: h3-telefon;
+  --type-groups-styles-fontSize: 31px;
+  --type-groups-styles-lineHeight: 1.15;
+  --type-groups-styles-fontWeight: 300;
+  --type-groups-styles-sample: önce sen;
+  --type-groups-styles-name: h4-telefon;
+  --type-groups-styles-fontSize: 25px;
+  --type-groups-styles-lineHeight: 1.2;
+  --type-groups-styles-fontWeight: 300;
+  --type-groups-styles-sample: düşünürler ne derdi?;
+  --type-groups-styles-name: h5-telefon;
+  --type-groups-styles-fontSize: 20px;
+  --type-groups-styles-lineHeight: 1.3;
+  --type-groups-styles-fontWeight: 700;
+  --type-groups-styles-sample: Bilgi kaynağıyla gelmeli.;
+  --type-groups-name: Kod;
+  --type-groups-family: mono;
+  --type-groups-styles-name: kod;
+  --type-groups-styles-fontSize: 13px;
+  --type-groups-styles-lineHeight: 1.5;
+  --type-groups-styles-fontWeight: 400;
+  --type-groups-styles-sample: kayıt 7f3a9c1e · imza ed25519 · 2026-12-08 01:51;
+  --spacing-bosluk-4: 4px;
+  --spacing-bosluk-8: 8px;
+  --spacing-bosluk-12: 12px;
+  --spacing-bosluk-16: 16px;
+  --spacing-bosluk-24: 24px;
+  --spacing-bosluk-32: 32px;
+  --spacing-bosluk-48: 48px;
+  --spacing-bosluk-64: 64px;
+  --spacing-dokunma: 44px;
+  --radius-kose-keskin: 0px;
+  --radius-kose-yumusak: 10px;
+  --radius-kose-hap: 999px;
+  --shadow-name: golge-kart;
+  --shadow-value-koyu: 0 6px 18px #050C1A99;
+  --shadow-value-acik: 0 4px 14px #0E1D3826;
+  --shadow-golge-pencere: 0 6px 18px #050C1A99, 0 24px 60px #050C1A99;
+}
+
+
+
+
+:root {
+
+  --zemin: #0E1D38;
+  --yuzey: #13254A;
+  --yukseltilmis: #213153;
+  --ustune-gelinmis: #2C3B5B;
+  --cizgi: #253656;
+  --alan-kenari: #6A727E;
+  --yazi: #F5F1E8;
+  --soluk: #A9B6C8;
+
+
+  --yesil: #3EC87D;
+  --basari: #59D38C;
+  --dugme: #048149;
+  --dugme-yazi: #F5F1E8;
+  --dugme-kenar: #048149;
+
+  --gok: #3ACED7;
+  --gok-yazi: #3ACED7;
+  --gok-yuzey: #088991;
+  --gok-zemin: #3ACED700;
+
+  --altun: #EBAA2D;
+  --altun-yazi: #EBAA2D;
+  --uyari: #EBAA2D;
+
+  --kirmizi: #CC2A33;
+  --kirmizi-yazi: #FF877F;
+
+  --ak: #FFFFFF;
+
+
+  --sutun-sirada: var(--yesil);
+  --sutun-sirada-yazi: var(--yesil);
+  --sutun-sirada-dugme: var(--dugme);
+  --sutun-sirada-dugme-yazi: var(--dugme-yazi);
+  --sutun-sirada-rozet-zemin: var(--yesil);
+  --sutun-sirada-rozet-yazi: #0E1D38;
+
+  --sutun-calisiyor: var(--gok);
+  --sutun-calisiyor-yazi: var(--gok-yazi);
+  --sutun-calisiyor-yuzey: var(--gok-yuzey);
+  --sutun-calisiyor-rozet-zemin: var(--gok);
+  --sutun-calisiyor-rozet-yazi: #0E1D38;
+
+  --sutun-senden: var(--altun-yazi);
+  --sutun-senden-yazi: var(--altun-yazi);
+  --sutun-senden-rozet-zemin: var(--altun-yazi);
+  --sutun-senden-rozet-yazi: #0E1D38;
+
+  --sutun-dogrulama: var(--kirmizi-yazi);
+  --sutun-dogrulama-yazi: var(--kirmizi-yazi);
+  --sutun-dogrulama-dugme: var(--kirmizi);
+  --sutun-dogrulama-dugme-yazi: #F5F1E8;
+  --sutun-dogrulama-rozet-zemin: var(--kirmizi);
+  --sutun-dogrulama-rozet-yazi: #F5F1E8;
+
+  --serit-takvim-zemin: var(--yuzey);
+  --serit-takvim-kenar: var(--cizgi);
+  --serit-takvim-vurgu: var(--altun-yazi);
+  --serit-takvim-rozet-zemin: var(--yukseltilmis);
+  --serit-takvim-rozet-yazi: var(--altun-yazi);
+
+
+  --baglanti-renk: var(--altun-yazi);
+  --baglanti-eylem: var(--gok-yazi);
+  --baglanti-ustune: var(--gok-yazi);
+  --baglanti-cizgi: none;
+
+  --odak-renk: var(--gok-yazi);
+  --odak-halkasi: 2px solid var(--gok-yazi);
+  --odak-boslugu: 2px;
+
+  --golge-kart: 0 6px 18px #050C1A99;
+  --golge-pencere: 0 6px 18px #050C1A99, 0 24px 60px #050C1A99;
+  --perde-arkasi: #050C1A99;
+
+
+  --font-serif: "Literata", Georgia, serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, Menlo, monospace;
+
+  --yazi-en-kucuk: 13px;
+  --yazi-kucuk: 13px;
+  --yazi-yardimci: 13.5px;
+  --yazi-govde: 14px;
+  --yazi-sutun-baslik: 14px;
+  --yazi-kart-baslik: 15px;
+  --yazi-pencere-baslik: 20px;
+  --yazi-ust-baslik: 22px;
+
+  --satir-kucuk: 1.4;
+  --satir-yardimci: 1.45;
+  --satir-govde: 1.45;
+  --satir-sutun-baslik: 1.25;
+  --satir-kart-baslik: 1.35;
+  --satir-pencere-baslik: 1.25;
+  --satir-ust-baslik: 1.15;
+
+  --agirlik-ince: 300;
+  --agirlik-duz: 400;
+  --agirlik-kalin: 700;
+
+
+  --kose-keskin: 0px;
+  --kose-yumusak: 10px;
+  --kose-hap: 999px;
+
+
+  --kurultay-min-genislik: 1024px;
+  --kurultay-azami-genislik: 1680px;
+  --sayfa-yatay-bosluk: 20px;
+  --sayfa-dikey-bosluk: 16px;
+  --ust-cubuk-yukseklik: 56px;
+
+  --izgara-sutun-sayisi: 4;
+  --izgara-bosluk: 16px;
+  --izgara-sutun-min: 230px;
+  --sutun-ic-bosluk: 12px;
+  --kart-ara-bosluk: 10px;
+  --kart-serit-genislik: 4px;
+  --kart-baklava-boy: 12px;
+
+  --takvim-serit-min-yukseklik: 140px;
+  --takvim-serit-max-yukseklik: 220px;
+  --takvim-kart-min-genislik: 240px;
+  --takvim-bosluk: 12px;
+
+  --bosluk-4: 4px;
+  --bosluk-8: 8px;
+  --bosluk-12: 12px;
+  --bosluk-16: 16px;
+  --bosluk-20: 20px;
+  --bosluk-24: 24px;
+  --bosluk-32: 32px;
+
+  --dokunma-boyu: 36px;
+  --dokunma-min: 44px;
+
+
+  --motif-kart-boy: 84px;
+  --motif-cizgi-kalinlik: 2.6;
+  --gecis-sure: 150ms;
+
+  color-scheme: dark;
+  scrollbar-color: var(--alan-kenari) var(--zemin);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gecis-sure: 0ms;
+  }
+}
+
+
+:where(a, .baglanti) {
+  color: var(--baglanti-renk);
+  text-decoration: var(--baglanti-cizgi);
+}
+
+:where(a, .baglanti):hover {
+  color: var(--baglanti-ustune);
+  text-decoration: var(--baglanti-cizgi);
+}
+
+:where(button, summary, input, select, textarea, a):focus-visible {
+  outline: var(--odak-halkasi);
+  outline-offset: var(--odak-boslugu);
+}
+
+
+@font-face {
+  font-family: "Literata";
+  src: url("../ortak/Literata-wght.woff2") format("woff2"), url("../ortak/Literata-wght.woff") format("woff");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+html { color-scheme: only dark; background: #0E1D38; }
+html, body { height: 100%; }
+body.vitrin { margin: 0; overflow: hidden; background: #0E1D38; color: #F5F1E8; font-family: var(--font-sans); }
+.vitrin-serit {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: 46px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 0 22px;
+  background: linear-gradient(180deg, rgba(6, 14, 31, 0.92), rgba(14, 29, 56, 0.55));
+  backdrop-filter: blur(6px);
+}
+.vitrin-serit::after {
+  content: ""; position: absolute; inset-inline: 6%; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(58, 206, 215, 0.5) 25%, rgba(235, 170, 45, 0.4) 52%, rgba(62, 200, 125, 0.45) 78%, transparent);
+  opacity: 0.7;
+}
+.vitrin-marka { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.vitrin-marka b { font: 700 18px/1 "Literata", Georgia, serif; letter-spacing: -0.02em; }
+.vitrin-marka span { font: 300 15px/1 "Literata", Georgia, serif; color: #3ACED7; }
+.vitrin-kumeler { display: flex; align-items: center; gap: 26px; }
+.vitrin-kume { display: flex; align-items: center; gap: 4px; }
+.vitrin-secim {
+  position: relative; min-height: 44px; padding: 0 10px; border: 0; background: transparent;
+  color: #A9B6C8; font: 400 13px/1 ui-monospace, Menlo, monospace; cursor: pointer; white-space: nowrap;
+}
+.vitrin-secim::after {
+  content: ""; position: absolute; inset-inline: 8px; bottom: 9px; height: 1.5px;
+  background: linear-gradient(90deg, transparent, #3ACED7 18%, #3ACED7 82%, transparent);
+  box-shadow: 0 0 10px rgba(58, 206, 215, 0.4); opacity: 0; transform: scaleX(0.6);
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vitrin-secim:hover { color: #F5F1E8; }
+.vitrin-secim:hover::after { opacity: 0.5; transform: scaleX(0.9); }
+.vitrin-secim[aria-pressed="true"] { color: #F5F1E8; font-weight: 700; }
+.vitrin-secim[aria-pressed="true"]::after { opacity: 1; transform: scaleX(1); }
+.vitrin-secim:focus-visible { outline: 2px solid #3ACED7; outline-offset: -4px; }
+.vitrin-ayrac { width: 1px; height: 18px; background: rgba(245, 241, 232, 0.16); }
+.vitrin-kunye { font: 400 12.5px/1.2 ui-monospace, Menlo, monospace; color: #EBAA2D; white-space: nowrap; }
+.vitrin-sahne {
+  position: fixed; inset: 46px 0 0 0; overflow: hidden; background-color: #0E1D38;
+}
+.vitrin-sahne::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, #253656 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.vitrin-olcek { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.vitrin-sahne[data-gorunum="dingin"] #sahne-odak,
+.vitrin-sahne[data-gorunum="odak"] #sahne-dingin { display: none; }
+.ab01-fener { cursor: pointer; }
+.ab01-fener:focus-visible { outline: 2px solid var(--otag-gok); outline-offset: 2px; }
+.ab01-fener::before { transition: opacity 200ms ease, inset 220ms ease; }
+.ab01-fener-tamga { transition: box-shadow 220ms ease, transform 220ms ease; }
+.ab01-fener[aria-pressed="true"] { transform: translate3d(0, -4px, 30px) rotateY(0deg); }
+.ab01-fener[aria-pressed="true"]::before { opacity: 1; inset-inline: 8%; height: 2px; box-shadow: 0 0 14px var(--fener-renk); }
+.ab01-fener[aria-pressed="true"] .ab01-fener-tamga { box-shadow: 0 0 34px var(--fener-renk); transform: scale(1.08); }
+#vitrin-tahta.vitrin-dikey { flex-direction: column; }
+@media (max-width: 1100px) {
+  .vitrin-kunye { display: none; }
+}
+@media (max-width: 760px) {
+  .vitrin-serit { padding: 0 8px; gap: 8px; justify-content: center; }
+  .vitrin-marka { display: none; }
+  .vitrin-kumeler { gap: 6px; }
+  .vitrin-kume { gap: 0; }
+  .vitrin-secim { padding: 0 7px; font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vitrin-secim::after, .ab01-fener::before, .ab01-fener-tamga { transition: none; }
+}
+
+
+    body {
+      margin: 0;
+      background: #060E1F;
+      color: #F5F1E8;
+    }
+
+
+    .board-otag,
+    :root[data-tema="acik"] .board-otag,
+    :root[data-theme="light"] .board-otag,
+    html.acik .board-otag {
+      color-scheme: only dark;
+      --otag-uzay: #060E1F;
+      --otag-zemin: #0B1933;
+      --otag-cini: #12264D;
+      --otag-yukselti: #1A3260;
+      --otag-yazi: #F5F1E8;
+      --otag-soluk: #A9B6C8;
+      --otag-altun: #EBAA2D;
+      --otag-gok: #3ACED7;
+      --otag-gok-derin: #088991;
+      --otag-zumrut: #3EC87D;
+      --otag-dugme: #048149;
+      --otag-yakut: #E53946;
+      --otag-yakut-dugme: #CC2A33;
+      --otag-yakut-yazi: #FF877F;
+      --otag-basari: #59D38C;
+      --otag-cizgi: rgba(58, 206, 215, 0.22);
+      --otag-cizgi-yumusak: rgba(245, 241, 232, 0.14);
+      --otag-font-serif: var(--font-serif, "Literata", Georgia, serif);
+      --otag-font-sans: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+      --otag-font-mono: var(--font-mono, "Space Mono", ui-monospace, Menlo, monospace);
+
+
+      --otag-tas-doku:
+        radial-gradient(110px 84px at 24% 32%, rgba(245, 241, 232, 0.022), transparent 72%),
+        radial-gradient(96px 120px at 74% 68%, rgba(3, 8, 18, 0.11), transparent 74%),
+        radial-gradient(68px 56px at 52% 18%, rgba(58, 206, 215, 0.024), transparent 70%);
+      --otag-sir-bulutu:
+        radial-gradient(460px 300px at 24% 28%, rgba(24, 92, 134, 0.14), transparent 72%),
+        radial-gradient(400px 330px at 78% 36%, rgba(58, 206, 215, 0.085), transparent 74%),
+        radial-gradient(480px 320px at 62% 76%, rgba(18, 66, 114, 0.15), transparent 75%),
+        radial-gradient(760px 420px at 50% 46%, rgba(58, 206, 215, 0.08), transparent 70%),
+        radial-gradient(420px 280px at 50% 62%, rgba(235, 170, 45, 0.055), transparent 72%);
+
+      display: flex;
+      align-items: flex-start;
+      gap: 64px;
+      padding: 24px;
+      font-family: var(--otag-font-sans);
+      color: var(--otag-yazi);
+    }
+
+    .board-otag,
+    .board-otag *,
+    .board-otag *::before,
+    .board-otag *::after {
+      box-sizing: border-box;
+    }
+
+    .board-otag :where(button, summary, input, label, a):focus-visible {
+      outline: 2px solid var(--otag-gok);
+      outline-offset: 3px;
+    }
+
+
+    .board-otag .artboard.otag-artboard {
+      position: relative;
+      flex: none;
+      width: 1440px;
+      height: 900px;
+      display: grid;
+      grid-template-rows: 70px minmax(0, 1fr) 78px;
+      overflow: hidden;
+      contain: layout paint;
+      color: var(--otag-yazi);
+      background-color: #071126;
+      background-image:
+        radial-gradient(960px 440px at 50% -4%, rgba(58, 206, 215, 0.14), rgba(8, 137, 145, 0.04) 48%, transparent 76%),
+        radial-gradient(680px 520px at 50% 47%, rgba(28, 62, 120, 0.44), rgba(14, 34, 70, 0.18) 54%, transparent 78%),
+        radial-gradient(620px 420px at 76% 24%, rgba(235, 170, 45, 0.085), transparent 68%),
+        radial-gradient(540px 440px at 14% 58%, rgba(62, 200, 125, 0.075), transparent 70%),
+        radial-gradient(520px 380px at 85% 76%, rgba(229, 57, 70, 0.075), transparent 72%),
+        radial-gradient(ellipse 115% 105% at 50% 48%, transparent 56%, rgba(3, 8, 18, 0.62) 100%),
+        linear-gradient(172deg, #071126 0%, #0B1B38 38%, #0E2144 62%, #060E1F 100%);
+      border: 1px solid rgba(58, 206, 215, 0.24);
+      box-shadow: 0 22px 68px rgba(3, 7, 18, 0.9), inset 0 1px 0 rgba(245, 241, 232, 0.09);
+    }
+
+
+    .otag-artboard::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        var(--otag-tas-doku),
+        var(--otag-sir-bulutu);
+      background-size:
+        260px 260px, 260px 260px, 260px 260px,
+        100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      background-repeat:
+        repeat, repeat, repeat,
+        no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+      z-index: 1;
+    }
+
+
+    .otag-esik {
+      --esik-renk: var(--otag-gok);
+      --esik-yazi: var(--otag-yazi);
+      --esik-yazi-parlak: #95EEF4;
+      --esik-hale: rgba(58, 206, 215, 0.36);
+      --esik-sis: rgba(58, 206, 215, 0.11);
+      --esik-aktif-renk: var(--otag-basari);
+      --esik-aktif-hale: rgba(89, 211, 140, 0.44);
+      --esik-aktif-sis: rgba(89, 211, 140, 0.16);
+      --esik-z: 16px;
+      --esik-cizgi-kalinlik: 1.5px;
+
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 46px;
+      min-width: 44px;
+      padding: 6px 10px 10px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      color: var(--esik-yazi);
+      font: 700 14.5px/1.2 var(--otag-font-serif);
+      cursor: pointer;
+      text-align: left;
+      transform: translate3d(0, 0, 0);
+      transition: color 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+
+    .otag-esik::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 1px;
+      height: 62%;
+      pointer-events: none;
+      background: radial-gradient(78% 100% at 50% 100%, var(--esik-sis) 0%, transparent 100%);
+      opacity: 0.48;
+      transition: opacity 200ms ease;
+    }
+
+
+    .otag-esik::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: var(--esik-cizgi-kalinlik);
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, var(--esik-renk) 16%, var(--esik-renk) 84%, transparent 100%);
+      box-shadow: 0 0 10px var(--esik-hale), 0 2px 14px var(--esik-hale);
+      transform-origin: center;
+      transform: scaleX(0.92);
+      opacity: 0.82;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, box-shadow 200ms ease;
+    }
+
+    .otag-esik-soz {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      white-space: nowrap;
+      position: relative;
+      z-index: 1;
+    }
+
+
+    .otag-esik-im {
+      width: 6px;
+      height: 6px;
+      flex: none;
+      background: var(--esik-aktif-renk);
+      transform: rotate(45deg) scale(0);
+      opacity: 0;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .otag-esik-muhur {
+      position: relative;
+      z-index: 1;
+      flex: none;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+    }
+
+
+    .otag-esik-muhur::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, var(--esik-hale) 0%, rgba(58, 206, 215, 0.08) 52%, transparent 74%);
+      opacity: 0.48;
+      transform: scale(0.82);
+      transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .otag-esik-muhur img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 18px;
+      height: 18px;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+
+    .otag-esik:hover,
+    .otag-esik:focus-visible {
+      color: var(--esik-yazi-parlak);
+    }
+
+    .otag-esik:hover::before,
+    .otag-esik:focus-visible::before {
+      opacity: 0.95;
+    }
+
+    .otag-esik:hover::after,
+    .otag-esik:focus-visible::after {
+      opacity: 1;
+      transform: scaleX(1.06) scaleY(1.45);
+      box-shadow: 0 0 18px var(--esik-hale), 0 3px 26px var(--esik-hale);
+    }
+
+    .otag-esik:hover .otag-esik-muhur::before,
+    .otag-esik:focus-visible .otag-esik-muhur::before {
+      opacity: 1;
+      transform: scale(1.26);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .otag-esik:hover,
+      .otag-esik:focus-visible {
+        transform: translate3d(0, -3px, 0);
+      }
+
+      .otag-esik:hover .otag-esik-muhur img,
+      .otag-esik:focus-visible .otag-esik-muhur img {
+        transform: scale(1.1);
+      }
+
+      .otag-esik:active {
+        transform: translate3d(0, -1px, 0);
+      }
+    }
+
+
+    .otag-esik[aria-pressed="true"] {
+      --esik-renk: var(--esik-aktif-renk);
+      --esik-hale: var(--esik-aktif-hale);
+      --esik-sis: var(--esik-aktif-sis);
+      color: var(--esik-aktif-renk);
+    }
+
+    .otag-esik[aria-pressed="true"]::before {
+      opacity: 1;
+    }
+
+    .otag-esik[aria-pressed="true"]::after {
+      opacity: 1;
+      transform: scaleX(1.05) scaleY(1.55);
+      box-shadow: 0 0 20px var(--esik-aktif-hale), 0 3px 28px var(--esik-aktif-hale);
+    }
+
+    .otag-esik[aria-pressed="true"] .otag-esik-muhur::before {
+      opacity: 1;
+      transform: scale(1.32);
+    }
+
+    .otag-esik[aria-pressed="true"] .otag-esik-im {
+      opacity: 1;
+      transform: rotate(45deg) scale(1);
+    }
+
+
+    .otag-esik--zumrut {
+      --esik-renk: var(--otag-zumrut);
+      --esik-yazi: #F5F1E8;
+      --esik-yazi-parlak: #A4F6C6;
+      --esik-hale: rgba(62, 200, 125, 0.42);
+      --esik-sis: rgba(62, 200, 125, 0.14);
+      --esik-aktif-renk: var(--otag-basari);
+      --esik-aktif-hale: rgba(89, 211, 140, 0.52);
+      --esik-aktif-sis: rgba(89, 211, 140, 0.2);
+    }
+
+    .otag-esik--gok {
+      --esik-renk: var(--otag-gok);
+      --esik-yazi: var(--otag-yazi);
+      --esik-yazi-parlak: #96EFF5;
+      --esik-hale: rgba(58, 206, 215, 0.36);
+      --esik-sis: rgba(58, 206, 215, 0.11);
+      --esik-aktif-renk: var(--otag-gok);
+      --esik-aktif-hale: rgba(58, 206, 215, 0.5);
+      --esik-aktif-sis: rgba(58, 206, 215, 0.18);
+    }
+
+    .otag-esik--altun {
+      --esik-renk: var(--otag-altun);
+      --esik-yazi: #FFE6AE;
+      --esik-yazi-parlak: #FFF0CC;
+      --esik-hale: rgba(235, 170, 45, 0.4);
+      --esik-sis: rgba(235, 170, 45, 0.13);
+      --esik-aktif-renk: var(--otag-basari);
+      --esik-aktif-hale: rgba(89, 211, 140, 0.48);
+      --esik-aktif-sis: rgba(89, 211, 140, 0.18);
+    }
+
+    .otag-esik--yakut {
+      --esik-renk: var(--otag-yakut-yazi);
+      --esik-yazi: #FFB9BC;
+      --esik-yazi-parlak: #FFE2E4;
+      --esik-hale: rgba(229, 57, 70, 0.44);
+      --esik-sis: rgba(229, 57, 70, 0.14);
+      --esik-aktif-renk: var(--otag-yakut-yazi);
+      --esik-aktif-hale: rgba(255, 107, 115, 0.56);
+      --esik-aktif-sis: rgba(229, 57, 70, 0.22);
+    }
+
+    .otag-esik--bitir {
+      --esik-aktif-renk: var(--otag-basari);
+      --esik-aktif-hale: rgba(89, 211, 140, 0.52);
+      --esik-aktif-sis: rgba(89, 211, 140, 0.2);
+    }
+
+
+    .otag-esik--ana {
+      min-height: 50px;
+      padding: 8px 12px 11px;
+      font-size: 16px;
+      --esik-cizgi-kalinlik: 2px;
+      --esik-z: 22px;
+    }
+
+    .otag-esik--ana .otag-esik-muhur {
+      width: 32px;
+      height: 32px;
+    }
+
+    .otag-esik--ana .otag-esik-muhur img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .otag-esik--yan {
+      min-height: 50px;
+      padding: 8px 10px 11px;
+      font-size: 14.5px;
+      --esik-cizgi-kalinlik: 1.5px;
+      --esik-z: 14px;
+    }
+
+    .otag-esik--ust {
+      min-height: 44px;
+      padding: 6px 10px 8px;
+      gap: 9px;
+      font: 700 13.5px/1.15 var(--otag-font-sans);
+      --esik-z: 12px;
+    }
+
+    .otag-esik--ust .otag-esik-muhur {
+      width: 22px;
+      height: 22px;
+    }
+
+    .otag-esik--ust .otag-esik-muhur img {
+      width: 15px;
+      height: 15px;
+    }
+
+    .otag-esik--mini {
+      flex: none;
+      min-height: 48px;
+      padding: 8px 10px 9px 2px;
+      gap: 8px;
+      font: 700 13.5px/1.15 var(--otag-font-sans);
+      --esik-z: 12px;
+    }
+
+    .otag-esik--mini .otag-esik-muhur {
+      width: 22px;
+      height: 22px;
+    }
+
+    .otag-esik--mini .otag-esik-muhur img {
+      width: 15px;
+      height: 15px;
+    }
+
+    .otag-esik--ikincil {
+      flex: none;
+      min-height: 44px;
+      padding: 6px 10px 8px;
+      gap: 10px;
+      font: 700 13.5px/1.2 var(--otag-font-serif);
+      --esik-z: 14px;
+    }
+
+    .otag-esik--ikincil .otag-esik-muhur {
+      width: 24px;
+      height: 24px;
+    }
+
+    .otag-esik--ikincil .otag-esik-muhur img {
+      width: 16px;
+      height: 16px;
+    }
+
+
+    .otag-ust {
+      position: relative;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 32px;
+      background: linear-gradient(180deg, rgba(6, 14, 31, 0.72) 0%, rgba(11, 25, 51, 0.14) 100%);
+    }
+
+    .otag-ust::after {
+      content: "";
+      position: absolute;
+      inset-inline: 8%;
+      bottom: 0;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(58, 206, 215, 0.55) 24%, rgba(235, 170, 45, 0.45) 52%, rgba(62, 200, 125, 0.5) 78%, transparent 100%);
+      opacity: 0.75;
+    }
+
+    .otag-marka {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .otag-tamga-halka {
+      position: relative;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--halka-isik, rgba(58, 206, 215, 0.24)) 0%, rgba(11, 23, 48, 0.65) 56%, transparent 78%);
+    }
+
+    .otag-tamga-halka--gok {
+      --halka-isik: rgba(58, 206, 215, 0.34);
+    }
+
+    .otag-tamga-halka--altun {
+      --halka-isik: rgba(235, 170, 45, 0.34);
+    }
+
+    .otag-tamga-halka img {
+      display: block;
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    .otag-baslik-kume {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .otag-marka-ad {
+      margin: 0;
+      font: 700 22px/1.1 var(--otag-font-serif);
+      letter-spacing: -0.02em;
+      color: var(--otag-yazi);
+    }
+
+    .otag-marka-alt {
+      font: 300 18px/1.1 var(--otag-font-serif);
+      color: var(--otag-gok);
+    }
+
+    .otag-ufuk-izler {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font: 400 13px/1.2 var(--otag-font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--otag-soluk);
+    }
+
+    .otag-iz {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .otag-iz-nokta {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    .otag-iz--zumrut { color: var(--otag-zumrut); }
+    .otag-iz--gok { color: var(--otag-gok); font-weight: 700; }
+    .otag-iz--altun { color: var(--otag-altun); }
+    .otag-iz--yakut { color: var(--otag-yakut-yazi); font-weight: 700; }
+
+    .otag-ust-sag {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .otag-oran-etiket {
+      font: 400 13px/1.2 var(--otag-font-mono);
+      color: var(--otag-altun);
+      white-space: nowrap;
+    }
+
+    .otag-sr-secim {
+      position: absolute;
+      inset-inline-start: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      margin: 0;
+    }
+
+
+    .otag-sahne-sarici {
+      position: relative;
+      z-index: 2;
+      perspective: 1450px;
+      perspective-origin: 50% 44%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+
+    .otag-zemin-katman {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      perspective: 1300px;
+      perspective-origin: 50% 45%;
+      overflow: hidden;
+    }
+
+    .otag-sahne-3d {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+
+    .otag-zemin-3d {
+      position: absolute;
+      left: 50%;
+      top: 118px;
+      width: 1160px;
+      height: 1160px;
+      margin-left: -580px;
+      pointer-events: none;
+      transform-origin: 50% 50%;
+      transform: translate3d(0, 0, -240px) rotateX(74deg);
+    }
+
+    .otag-zemin-havuz {
+      position: absolute;
+      inset: 70px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%,
+          rgba(58, 206, 215, 0.14) 0%,
+          rgba(235, 170, 45, 0.08) 22%,
+          rgba(18, 42, 86, 0.34) 48%,
+          rgba(11, 25, 51, 0.12) 68%,
+          transparent 82%);
+    }
+
+    .otag-halka {
+      position: absolute;
+      inset: var(--halka-pay, 0);
+      border-radius: 50%;
+      border: 0;
+      background: radial-gradient(closest-side, transparent 84%, var(--halka-renk, rgba(58, 206, 215, 0.16)) 93%, transparent 100%);
+      opacity: 0.85;
+    }
+
+    .otag-halka--dis {
+      --halka-pay: 20px;
+      --halka-renk: rgba(235, 170, 45, 0.16);
+    }
+
+    .otag-halka--orta {
+      --halka-pay: 175px;
+      --halka-renk: rgba(58, 206, 215, 0.22);
+    }
+
+    .otag-halka--ic {
+      --halka-pay: 335px;
+      --halka-renk: rgba(62, 200, 125, 0.2);
+    }
+
+    .otag-halka--yakut {
+      --halka-pay: 480px;
+      --halka-renk: rgba(229, 57, 70, 0.22);
+    }
+
+
+    .otag-isik-ekseni {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 180px;
+      margin-left: -90px;
+      background: radial-gradient(ellipse 50% 48% at 50% 44%, rgba(58, 206, 215, 0.1), rgba(235, 170, 45, 0.04) 52%, transparent 78%);
+    }
+
+    .otag-isik-ekseni--yatay {
+      transform: rotate(90deg);
+      opacity: 0.72;
+    }
+
+
+    .otag-vb-kapsul {
+      display: grid;
+      grid-template-columns: 38.2fr 61.8fr;
+      gap: 28px;
+      min-height: 50px;
+      width: 100%;
+    }
+
+    .otag-vb-not {
+      display: none;
+      padding: 8px 14px;
+      border-inline-start: 2px solid rgba(58, 206, 215, 0.7);
+      background: linear-gradient(90deg, rgba(58, 206, 215, 0.12), rgba(11, 25, 51, 0.24) 72%, transparent);
+      font: 400 13.5px/1.45 var(--otag-font-sans);
+      color: var(--otag-soluk);
+    }
+
+    .otag-vb-not strong {
+      color: var(--otag-gok);
+    }
+
+    .otag-odak-hedef:has(.otag-esik--yan[aria-pressed="true"]) .otag-vb-not {
+      display: block;
+    }
+
+    .otag-durum-satir {
+      margin: 0;
+      font: 400 13px/1.35 var(--otag-font-mono);
+      color: var(--otag-gok);
+    }
+
+    .otag-odak-hedef:has(.otag-esik--ana[aria-pressed="true"]) .otag-durum-satir {
+      color: var(--otag-basari);
+    }
+
+
+    .ab01-fener-yay {
+      position: absolute;
+      inset-inline: 110px;
+      top: 44px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+      transform: translate3d(0, 0, -90px);
+      transform-style: preserve-3d;
+      pointer-events: auto;
+    }
+
+
+    .ab01-fener {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      padding: 16px 12px 12px;
+      text-align: center;
+      background: radial-gradient(140px 96px at 50% 24%, var(--fener-isik), transparent 72%);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 0, 0) rotateY(var(--fener-aci, 0deg));
+    }
+
+    .ab01-fener::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline: 22%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--fener-renk), transparent);
+      opacity: 0.8;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ab01-fener:hover {
+        transform: translate3d(0, -4px, 24px) rotateY(0deg);
+      }
+    }
+
+    .ab01-fener--yapilacak { --fener-renk: var(--otag-zumrut); --fener-isik: rgba(62, 200, 125, 0.15); --fener-aci: 12deg; }
+    .ab01-fener--isliyor { --fener-renk: var(--otag-gok); --fener-isik: rgba(58, 206, 215, 0.16); --fener-aci: 4deg; }
+    .ab01-fener--senden { --fener-renk: var(--otag-altun); --fener-isik: rgba(235, 170, 45, 0.16); --fener-aci: -4deg; }
+    .ab01-fener--dogrulama { --fener-renk: var(--otag-yakut-yazi); --fener-isik: rgba(229, 57, 70, 0.16); --fener-aci: -12deg; }
+
+    .ab01-fener-tamga {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14, 33, 68, 0.88) 38%, var(--fener-isik) 68%, transparent 82%);
+      box-shadow: 0 0 24px var(--fener-isik);
+    }
+
+    .ab01-fener-tamga img {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .ab01-fener-ad {
+      font: 700 15px/1.2 var(--otag-font-serif);
+      color: var(--otag-yazi);
+    }
+
+    .ab01-fener-hal {
+      font: 400 13px/1.2 var(--otag-font-mono);
+      color: var(--fener-renk);
+    }
+
+
+    .ab01-merkez {
+      position: absolute;
+      left: 50%;
+      top: 194px;
+      width: 760px;
+      margin-left: -380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      transform: translate3d(0, 0, 56px);
+      pointer-events: auto;
+    }
+
+    .ab01-madalyon-kume {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      display: grid;
+      place-items: center;
+      perspective: 800px;
+      transform-style: preserve-3d;
+      transform: rotateX(10deg);
+      transition: transform 240ms ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ab01-merkez:hover .ab01-madalyon-kume {
+        transform: rotateX(0deg) translateZ(18px);
+      }
+    }
+
+    .ab01-madalyon-dis {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        var(--otag-gok) 0deg 85deg,
+        var(--otag-altun) 90deg 175deg,
+        var(--otag-zumrut) 180deg 265deg,
+        var(--otag-yakut) 270deg 355deg,
+        var(--otag-gok) 360deg
+      );
+      mask: radial-gradient(circle, transparent 84px, #000 85px);
+      -webkit-mask: radial-gradient(circle, transparent 84px, #000 85px);
+      opacity: 0.88;
+    }
+
+    .ab01-madalyon-ic {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(20, 44, 88, 0.92) 0%, rgba(9, 20, 43, 0.96) 100%);
+      border: 1px solid rgba(235, 170, 45, 0.34);
+      box-shadow:
+        0 0 48px rgba(58, 206, 215, 0.28),
+        0 0 84px rgba(235, 170, 45, 0.14);
+      transform: translateZ(22px);
+    }
+
+    .ab01-madalyon-ic img {
+      width: 82px;
+      height: 82px;
+      display: block;
+    }
+
+    .ab01-otag-damga-ek {
+      position: absolute;
+      right: 4px;
+      bottom: 8px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(11, 25, 51, 0.95) 55%, rgba(235, 170, 45, 0.22) 85%, transparent 100%);
+      box-shadow: 0 0 22px rgba(235, 170, 45, 0.42);
+      transform: translateZ(40px);
+    }
+
+    .ab01-otag-damga-ek img {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .ab01-baslik {
+      margin: 0;
+      font: 300 40px/1.15 var(--otag-font-serif);
+      letter-spacing: -0.02em;
+      color: var(--otag-yazi);
+    }
+
+    .ab01-baslik b {
+      font-weight: 700;
+      color: var(--otag-gok);
+    }
+
+    .ab01-aciklama {
+      margin: 0;
+      max-width: 580px;
+      font: 400 15.5px/1.55 var(--otag-font-sans);
+      color: var(--otag-soluk);
+    }
+
+
+    .ab01-esik-alan {
+      position: relative;
+      width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 8px 6px;
+      text-align: left;
+    }
+
+    .ab01-esik-alan::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline: 10%;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(62, 200, 125, 0.52), transparent);
+    }
+
+
+    .ab02-sahne {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+
+    .ab02-gecis-seridi {
+      position: absolute;
+      left: 50%;
+      top: 18px;
+      width: 720px;
+      margin-left: -360px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      transform: translate3d(0, 0, 72px);
+      z-index: 8;
+      pointer-events: auto;
+    }
+
+    .ab02-sekme-etiket {
+      --sekme-renk: var(--otag-altun);
+      --sekme-hale: rgba(235, 170, 45, 0.34);
+      --sekme-sis: rgba(235, 170, 45, 0.12);
+
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 46px;
+      padding: 6px 12px 10px;
+      border: 0;
+      background: transparent;
+      color: var(--otag-soluk);
+      font: 700 14.5px/1.2 var(--otag-font-serif);
+      cursor: pointer;
+      user-select: none;
+      transform: translate3d(0, 0, 0);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+    }
+
+    .ab02-sekme-etiket::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 1px;
+      height: 60%;
+      pointer-events: none;
+      background: radial-gradient(76% 100% at 50% 100%, var(--sekme-sis) 0%, transparent 100%);
+      opacity: 0.3;
+      transition: opacity 200ms ease;
+    }
+
+    .ab02-sekme-etiket::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 1.5px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, var(--sekme-renk) 18%, var(--sekme-renk) 82%, transparent);
+      box-shadow: 0 0 10px var(--sekme-hale);
+      opacity: 0.45;
+      transform: scaleX(0.84);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    }
+
+    .ab02-sekme-etiket:hover {
+      color: var(--otag-yazi);
+    }
+
+    .ab02-sekme-etiket:hover::before {
+      opacity: 0.72;
+    }
+
+    .ab02-sekme-etiket:hover::after {
+      opacity: 0.85;
+      transform: scaleX(1);
+    }
+
+    .ab02-sekme-sol {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ab02-sekme-muhur {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .ab02-sekme-muhur::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, var(--sekme-hale), transparent 72%);
+      opacity: 0.35;
+      transform: scale(0.82);
+      transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ab02-sekme-muhur img {
+      position: relative;
+      z-index: 1;
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+
+    .ab02-sekme-sayac {
+      position: relative;
+      z-index: 1;
+      color: var(--sekme-renk);
+      font: 700 13.5px/1 var(--otag-font-mono);
+      font-variant-numeric: tabular-nums;
+      opacity: 0.88;
+    }
+
+    .ab02-sekme-etiket--senden {
+      --sekme-renk: var(--otag-altun);
+      --sekme-hale: rgba(235, 170, 45, 0.38);
+      --sekme-sis: rgba(235, 170, 45, 0.14);
+    }
+
+    .ab02-sekme-etiket--isliyor {
+      --sekme-renk: var(--otag-gok);
+      --sekme-hale: rgba(58, 206, 215, 0.38);
+      --sekme-sis: rgba(58, 206, 215, 0.14);
+    }
+
+    .ab02-sekme-etiket--dogrulama {
+      --sekme-renk: var(--otag-yakut-yazi);
+      --sekme-hale: rgba(229, 57, 70, 0.42);
+      --sekme-sis: rgba(229, 57, 70, 0.15);
+    }
+
+
+    .ab02-sahne:has(#odak-senden:checked) label[for="odak-senden"],
+    .ab02-sahne:has(#odak-isliyor:checked) label[for="odak-isliyor"],
+    .ab02-sahne:has(#odak-dogrulama:checked) label[for="odak-dogrulama"] {
+      color: var(--otag-yazi);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ab02-sahne:has(#odak-senden:checked) label[for="odak-senden"],
+      .ab02-sahne:has(#odak-isliyor:checked) label[for="odak-isliyor"],
+      .ab02-sahne:has(#odak-dogrulama:checked) label[for="odak-dogrulama"] {
+        transform: translate3d(0, -2px, 0);
+      }
+    }
+
+    .ab02-sahne:has(#odak-senden:checked) label[for="odak-senden"]::before,
+    .ab02-sahne:has(#odak-isliyor:checked) label[for="odak-isliyor"]::before,
+    .ab02-sahne:has(#odak-dogrulama:checked) label[for="odak-dogrulama"]::before {
+      opacity: 1;
+    }
+
+    .ab02-sahne:has(#odak-senden:checked) label[for="odak-senden"]::after,
+    .ab02-sahne:has(#odak-isliyor:checked) label[for="odak-isliyor"]::after,
+    .ab02-sahne:has(#odak-dogrulama:checked) label[for="odak-dogrulama"]::after {
+      opacity: 1;
+      transform: scaleX(1.04) scaleY(1.5);
+    }
+
+    .ab02-sahne:has(#odak-senden:checked) label[for="odak-senden"] .ab02-sekme-muhur::before,
+    .ab02-sahne:has(#odak-isliyor:checked) label[for="odak-isliyor"] .ab02-sekme-muhur::before,
+    .ab02-sahne:has(#odak-dogrulama:checked) label[for="odak-dogrulama"] .ab02-sekme-muhur::before {
+      opacity: 1;
+      transform: scale(1.28);
+    }
+
+    .ab02-sahne:has(#odak-senden:focus-visible) label[for="odak-senden"],
+    .ab02-sahne:has(#odak-isliyor:focus-visible) label[for="odak-isliyor"],
+    .ab02-sahne:has(#odak-dogrulama:focus-visible) label[for="odak-dogrulama"] {
+      outline: 2px solid var(--otag-gok);
+      outline-offset: 3px;
+    }
+
+
+    .ab02-sol-kanat {
+      position: absolute;
+      left: 32px;
+      top: 90px;
+      width: 304px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translate3d(0, 0, -78px) rotateY(15deg);
+      transform-origin: left center;
+      transition: transform 220ms ease;
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ab02-sol-kanat:hover {
+        transform: translate3d(8px, 0, -26px) rotateY(8deg);
+      }
+    }
+
+    .ab02-kanat-baslik {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      --kanat-renk: var(--otag-zumrut);
+    }
+
+    .ab02-kanat-baslik::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--kanat-renk), transparent 92%);
+      opacity: 0.78;
+    }
+
+    .ab02-kanat-baslik--sag {
+      --kanat-renk: var(--otag-gok);
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .ab02-kanat-baslik--sag::after {
+      background: linear-gradient(270deg, var(--kanat-renk), transparent 92%);
+    }
+
+    .ab02-kanat-baslik--sag .ab02-kanat-kimlik {
+      flex-direction: row-reverse;
+    }
+
+    .ab02-kanat-kimlik {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ab02-kanat-kimlik img {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .ab02-kanat-ad {
+      margin: 0;
+      font: 700 16px/1.2 var(--otag-font-serif);
+      color: var(--otag-yazi);
+    }
+
+    .ab02-kanat-alt {
+      font: 400 13px/1.2 var(--otag-font-sans);
+      color: var(--otag-soluk);
+    }
+
+    .ab02-kanat-sayac {
+      color: var(--kanat-renk);
+      font: 700 14px/1 var(--otag-font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    .ab02-serit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 10px 10px 15px;
+      background: linear-gradient(90deg, rgba(62, 200, 125, 0.1) 0%, rgba(18, 38, 77, 0.24) 64%, transparent 100%);
+      transition: background 180ms ease;
+    }
+
+    .ab02-serit::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, var(--otag-zumrut) 18%, var(--otag-zumrut) 82%, transparent);
+      box-shadow: 0 0 12px rgba(62, 200, 125, 0.32);
+    }
+
+    .ab02-serit:hover {
+      background: linear-gradient(90deg, rgba(62, 200, 125, 0.17) 0%, rgba(24, 50, 96, 0.42) 76%, transparent 100%);
+    }
+
+    .ab02-serit-ust {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font: 700 13px/1.2 var(--otag-font-mono);
+      color: var(--otag-zumrut);
+    }
+
+    .ab02-serit-ust-sol {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ab02-serit-ust-sol img {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .ab02-serit-baslik {
+      margin: 0;
+      font: 700 14.5px/1.35 var(--otag-font-serif);
+      color: var(--otag-yazi);
+    }
+
+    .ab02-serit-iz {
+      font: 400 13px/1.35 var(--otag-font-mono);
+      color: var(--otag-altun);
+    }
+
+    .ab02-serit-eylem {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .ab02-mini-durum {
+      font: 400 13px/1.2 var(--otag-font-mono);
+      color: var(--otag-soluk);
+    }
+
+    .ab02-serit:has(.otag-esik--mini[aria-pressed="true"]) .ab02-mini-durum {
+      color: var(--otag-gok);
+    }
+
+
+    .otag-bekleyen-cekmece {
+      position: relative;
+      background: linear-gradient(90deg, rgba(235, 170, 45, 0.08), transparent 82%);
+    }
+
+    .otag-bekleyen-cekmece::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, var(--otag-altun) 20%, var(--otag-altun) 80%, transparent);
+    }
+
+    .otag-bekleyen-cekmece > summary {
+      position: relative;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 8px 12px 10px 14px;
+      cursor: pointer;
+      font: 700 13.5px/1.2 var(--otag-font-sans);
+      color: var(--otag-altun);
+      user-select: none;
+      transition: color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .otag-bekleyen-cekmece > summary::after {
+      content: "";
+      position: absolute;
+      inset-inline: 10px 0;
+      bottom: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--otag-altun), transparent 90%);
+      opacity: 0.55;
+      transition: opacity 180ms ease, transform 200ms ease;
+    }
+
+    .otag-bekleyen-cekmece > summary:hover::after,
+    .otag-bekleyen-cekmece[open] > summary::after {
+      opacity: 1;
+      box-shadow: 0 0 12px rgba(235, 170, 45, 0.38);
+    }
+
+    .otag-bekleyen-cekmece > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .otag-bekleyen-cekmece > summary::before {
+      content: "▸";
+      display: inline-block;
+      font: 700 14px/1 var(--otag-font-mono);
+      transition: rotate 160ms ease;
+    }
+
+    .otag-bekleyen-cekmece[open] > summary::before {
+      rotate: 90deg;
+    }
+
+    .otag-bekleyen-cekmece > summary img {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .otag-bekleyen-sag {
+      margin-inline-start: auto;
+      font: 400 13px/1.2 var(--otag-font-mono);
+      color: var(--otag-soluk);
+    }
+
+    .otag-bekleyen-govde {
+      padding: 6px 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .otag-bekleyen-satir {
+      padding-inline-start: 10px;
+      border-inline-start: 2px solid rgba(235, 170, 45, 0.48);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .otag-bekleyen-satir strong {
+      font: 700 13.5px/1.3 var(--otag-font-serif);
+      color: var(--otag-yazi);
+    }
+
+    .otag-bekleyen-satir span {
+      font: 400 13px/1.35 var(--otag-font-sans);
+      color: var(--otag-soluk);
+    }
+
+
+    .ab02-odak-yuva {
+      position: absolute;
+      left: 50%;
+      top: 84px;
+      width: 608px;
+      height: 620px;
+      margin-left: -304px;
+      transform: translate3d(0, 0, 52px);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .ab02-odak-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 28px 34px 22px;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transform: translate3d(0, 18px, 0) scale(0.92);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+
+
+      background:
+        radial-gradient(420px 260px at 84% 14%, var(--odak-hale), transparent 72%),
+        radial-gradient(ellipse 96% 96% at 50% 48%, rgba(19, 39, 78, 0.88) 0%, rgba(12, 27, 56, 0.72) 54%, rgba(7, 17, 38, 0) 94%);
+    }
+
+    .ab02-odak-panel::before,
+    .ab02-odak-panel::after {
+      content: "";
+      position: absolute;
+      inset-inline: 4%;
+      height: 1.5px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, var(--odak-renk) 28%, var(--odak-renk) 72%, transparent 100%);
+      box-shadow: 0 0 22px var(--odak-hale);
+      opacity: 0.85;
+    }
+
+    .ab02-odak-panel::before {
+      top: 0;
+    }
+
+    .ab02-odak-panel::after {
+      bottom: 0;
+      opacity: 0.45;
+    }
+
+    .ab02-odak-panel--senden {
+      --odak-renk: var(--otag-altun);
+      --odak-hale: rgba(235, 170, 45, 0.22);
+    }
+
+    .ab02-odak-panel--isliyor {
+      --odak-renk: var(--otag-gok);
+      --odak-hale: rgba(58, 206, 215, 0.24);
+    }
+
+    .ab02-odak-panel--dogrulama {
+      --odak-renk: var(--otag-yakut-yazi);
+      --odak-hale: rgba(229, 57, 70, 0.24);
+    }
+
+    .ab02-sahne:has(#odak-senden:checked) .ab02-odak-panel--senden,
+    .ab02-sahne:has(#odak-isliyor:checked) .ab02-odak-panel--isliyor,
+    .ab02-sahne:has(#odak-dogrulama:checked) .ab02-odak-panel--dogrulama {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ab02-sahne:has(#odak-senden:checked) .ab02-odak-panel--senden:hover,
+      .ab02-sahne:has(#odak-isliyor:checked) .ab02-odak-panel--isliyor:hover,
+      .ab02-sahne:has(#odak-dogrulama:checked) .ab02-odak-panel--dogrulama:hover {
+        transform: translate3d(0, -2px, 0);
+      }
+    }
+
+    .ab02-odak-ust {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .ab02-odak-rozet {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 13.5px/1.2 var(--otag-font-mono);
+      color: var(--odak-renk);
+    }
+
+
+    .ab02-odak-tamga-anit {
+      position: relative;
+      flex: none;
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 35, 70, 0.88) 34%, var(--odak-hale) 64%, transparent 82%);
+      box-shadow: 0 0 38px var(--odak-hale);
+    }
+
+    .ab02-odak-tamga-anit img {
+      width: 36px;
+      height: 36px;
+      display: block;
+    }
+
+    .ab02-odak-baslik {
+      margin: 8px 0 0;
+      font: 700 26px/1.22 var(--otag-font-serif);
+      letter-spacing: -0.02em;
+      color: var(--otag-yazi);
+    }
+
+    .ab02-sifir-kesif {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .ab02-satir {
+      margin: 0;
+      padding-inline-start: 14px;
+      border-inline-start: 2px solid var(--satir-renk, var(--otag-gok));
+      font: 400 15px/1.48 var(--otag-font-sans);
+      color: var(--otag-soluk);
+    }
+
+    .ab02-satir b {
+      color: var(--satir-baslik-renk, var(--otag-yazi));
+      font-weight: 700;
+    }
+
+    .ab02-satir--kaldi { --satir-renk: rgba(245, 241, 232, 0.44); --satir-baslik-renk: var(--otag-yazi); }
+    .ab02-satir--oneri { --satir-renk: var(--otag-gok); --satir-baslik-renk: var(--otag-gok); color: var(--otag-yazi); }
+    .ab02-satir--soz { --satir-renk: var(--otag-altun); --satir-baslik-renk: var(--otag-altun); color: var(--otag-yazi); }
+    .ab02-satir--kanit { --satir-renk: var(--otag-basari); --satir-baslik-renk: var(--otag-basari); font-family: var(--otag-font-mono); font-size: 13.5px; color: var(--otag-yazi); }
+
+
+    .ab02-ikincil-ufuk {
+      --ufuk-renk: var(--otag-altun);
+      --ufuk-isik: rgba(235, 170, 45, 0.11);
+
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, var(--ufuk-isik), rgba(11, 25, 51, 0.24) 76%, transparent);
+    }
+
+    .ab02-ikincil-ufuk::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, var(--ufuk-renk) 20%, var(--ufuk-renk) 80%, transparent);
+    }
+
+    .ab02-ikincil-ufuk--gok {
+      --ufuk-renk: var(--otag-gok);
+      --ufuk-isik: rgba(58, 206, 215, 0.12);
+    }
+
+    .ab02-ikincil-ufuk--yakut {
+      --ufuk-renk: var(--otag-yakut-yazi);
+      --ufuk-isik: rgba(229, 57, 70, 0.12);
+    }
+
+    .ab02-ikincil-sol {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .ab02-ikincil-sol img {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+
+    .ab02-ikincil-metin {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .ab02-ikincil-metin strong {
+      font: 700 14px/1.25 var(--otag-font-serif);
+      color: var(--otag-yazi);
+    }
+
+    .ab02-ikincil-metin span {
+      font: 400 13px/1.3 var(--otag-font-sans);
+      color: var(--otag-soluk);
+    }
+
+    .ab02-odak-alt {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+
+    .ab02-sag-kanat {
+      position: absolute;
+      right: 32px;
+      top: 90px;
+      width: 304px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transform: translate3d(0, 0, -78px) rotateY(-15deg);
+      transform-origin: right center;
+      transition: transform 220ms ease;
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ab02-sag-kanat:hover {
+        transform: translate3d(-8px, 0, -26px) rotateY(-8deg);
+      }
+    }
+
+    .ab02-pasif-serit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-height: 44px;
+      padding: 14px 16px;
+      background: linear-gradient(270deg, var(--pasif-isik) 0%, rgba(18, 38, 77, 0.24) 68%, transparent 100%);
+      cursor: pointer;
+      transform: translate3d(0, 0, 0);
+      transition: background 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ab02-pasif-serit::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, var(--pasif-renk) 18%, var(--pasif-renk) 82%, transparent);
+    }
+
+    .ab02-pasif-serit::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(270deg, var(--pasif-renk), transparent 85%);
+      opacity: 0.42;
+      transition: opacity 180ms ease;
+    }
+
+    .ab02-pasif-serit:hover {
+      background: linear-gradient(270deg, var(--pasif-isik-parlak) 0%, rgba(24, 50, 96, 0.56) 78%, transparent 100%);
+    }
+
+    .ab02-pasif-serit:hover::after {
+      opacity: 0.92;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ab02-pasif-serit:hover {
+        transform: translate3d(-6px, -2px, 0);
+      }
+    }
+
+    .ab02-pasif-serit--senden {
+      --pasif-renk: var(--otag-altun);
+      --pasif-isik: rgba(235, 170, 45, 0.12);
+      --pasif-isik-parlak: rgba(235, 170, 45, 0.22);
+    }
+
+    .ab02-pasif-serit--isliyor {
+      --pasif-renk: var(--otag-gok);
+      --pasif-isik: rgba(58, 206, 215, 0.13);
+      --pasif-isik-parlak: rgba(58, 206, 215, 0.23);
+    }
+
+    .ab02-pasif-serit--dogrulama {
+      --pasif-renk: var(--otag-yakut-yazi);
+      --pasif-isik: rgba(229, 57, 70, 0.13);
+      --pasif-isik-parlak: rgba(229, 57, 70, 0.24);
+    }
+
+
+    .ab02-sahne:has(#odak-senden:checked) .ab02-pasif-serit--senden,
+    .ab02-sahne:has(#odak-isliyor:checked) .ab02-pasif-serit--isliyor,
+    .ab02-sahne:has(#odak-dogrulama:checked) .ab02-pasif-serit--dogrulama {
+      display: none;
+    }
+
+    .ab02-pasif-ust {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ab02-pasif-kimlik {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 700 14px/1.2 var(--otag-font-mono);
+      color: var(--pasif-renk);
+    }
+
+    .ab02-pasif-kimlik img {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .ab02-pasif-cagri {
+      font: 700 13px/1.2 var(--otag-font-mono);
+      color: var(--otag-yazi);
+    }
+
+    .ab02-pasif-baslik {
+      margin: 0;
+      font: 700 15px/1.35 var(--otag-font-serif);
+      color: var(--otag-yazi);
+    }
+
+    .ab02-pasif-ozet {
+      margin: 0;
+      font: 400 13.5px/1.4 var(--otag-font-sans);
+      color: var(--otag-soluk);
+    }
+
+
+    .ab02-derinlik-ipuclari {
+      position: relative;
+      margin-top: 4px;
+      padding: 12px 14px;
+      background: linear-gradient(270deg, rgba(18, 38, 77, 0.42), transparent);
+      text-align: right;
+      font: 400 13px/1.45 var(--otag-font-mono);
+      color: var(--otag-soluk);
+    }
+
+    .ab02-derinlik-ipuclari::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(58, 206, 215, 0.46), transparent);
+    }
+
+    .ab02-derinlik-ipuclari strong {
+      display: block;
+      color: var(--otag-gok);
+    }
+
+
+    .otag-alt-ufuk {
+      position: relative;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: center;
+      padding: 0 32px;
+      background: linear-gradient(0deg, rgba(6, 14, 31, 0.92) 0%, rgba(11, 25, 51, 0.24) 100%);
+    }
+
+    .otag-alt-ufuk::before {
+      content: "";
+      position: absolute;
+      inset-inline: 6%;
+      top: 0;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(235, 170, 45, 0.44) 28%, rgba(58, 206, 215, 0.34) 50%, rgba(229, 57, 70, 0.44) 72%, transparent 100%);
+      opacity: 0.72;
+    }
+
+    .otag-alt-cekmece {
+      position: relative;
+    }
+
+
+    .otag-alt-cekmece > summary {
+      position: relative;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 46px;
+      padding: 6px 10px 10px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      user-select: none;
+      transform: translate3d(0, 0, 0);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+    }
+
+    .otag-alt-cekmece > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .otag-alt-cekmece > summary::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 1px;
+      height: 60%;
+      pointer-events: none;
+      background: radial-gradient(80% 100% at 50% 100%, var(--cekmece-isik, rgba(235, 170, 45, 0.12)) 0%, transparent 100%);
+      opacity: 0.45;
+      transition: opacity 200ms ease;
+    }
+
+    .otag-alt-cekmece > summary::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 1.5px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, var(--cekmece-renk) 14%, var(--cekmece-renk) 86%, transparent);
+      box-shadow: 0 0 12px var(--cekmece-hale, rgba(235, 170, 45, 0.35));
+      opacity: 0.65;
+      transform: scaleX(0.94);
+      transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .otag-alt-cekmece > summary:hover::before,
+    .otag-alt-cekmece > summary:focus-visible::before,
+    .otag-alt-cekmece[open] > summary::before {
+      opacity: 1;
+    }
+
+    .otag-alt-cekmece > summary:hover::after,
+    .otag-alt-cekmece > summary:focus-visible::after,
+    .otag-alt-cekmece[open] > summary::after {
+      opacity: 1;
+      transform: scaleX(1.02) scaleY(1.4);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .otag-alt-cekmece > summary:hover,
+      .otag-alt-cekmece > summary:focus-visible,
+      .otag-alt-cekmece[open] > summary {
+        transform: translate3d(0, -2px, 0);
+      }
+    }
+
+    .otag-alt-cekmece--gunce {
+      --cekmece-renk: var(--otag-altun);
+      --cekmece-isik: rgba(235, 170, 45, 0.12);
+      --cekmece-hale: rgba(235, 170, 45, 0.38);
+    }
+
+    .otag-alt-cekmece--aksayanlar {
+      --cekmece-renk: var(--otag-yakut-yazi);
+      --cekmece-isik: rgba(229, 57, 70, 0.14);
+      --cekmece-hale: rgba(229, 57, 70, 0.42);
+    }
+
+    .otag-alt-yon {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      font: 700 14px/1 var(--otag-font-mono);
+      color: var(--cekmece-renk);
+      transition: rotate 160ms ease;
+    }
+
+    .otag-alt-cekmece[open] .otag-alt-yon {
+      rotate: -90deg;
+    }
+
+    .otag-alt-muhur {
+      position: relative;
+      z-index: 1;
+      flex: none;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .otag-alt-muhur::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, var(--cekmece-hale), transparent 72%);
+      opacity: 0.4;
+      transform: scale(0.84);
+      transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .otag-alt-cekmece > summary:hover .otag-alt-muhur::before,
+    .otag-alt-cekmece > summary:focus-visible .otag-alt-muhur::before,
+    .otag-alt-cekmece[open] .otag-alt-muhur::before {
+      opacity: 1;
+      transform: scale(1.24);
+    }
+
+    .otag-alt-muhur img {
+      position: relative;
+      z-index: 1;
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .otag-alt-ad {
+      position: relative;
+      z-index: 1;
+      flex: none;
+      white-space: nowrap;
+      font: 700 14.5px/1.2 var(--otag-font-serif);
+      color: var(--otag-yazi);
+    }
+
+
+    .otag-alt-sayac {
+      position: relative;
+      z-index: 1;
+      flex: none;
+      white-space: nowrap;
+      color: var(--cekmece-renk);
+      font: 700 13.5px/1 var(--otag-font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .otag-alt-ozet {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 auto;
+      min-width: 0;
+      font: 400 13px/1.2 var(--otag-font-mono);
+      color: var(--otag-soluk);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .otag-alt-ipucu {
+      position: relative;
+      z-index: 1;
+      flex: none;
+      margin-inline-start: auto;
+      font: 700 13px/1 var(--otag-font-sans);
+      color: var(--otag-gok);
+      white-space: nowrap;
+    }
+
+
+    .otag-alt-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(100% + 14px);
+      z-index: 35;
+      padding: 18px 22px;
+      background:
+        radial-gradient(420px 180px at 82% 8%, var(--cekmece-isik, rgba(235, 170, 45, 0.12)), transparent 72%),
+        linear-gradient(175deg, rgba(16, 36, 72, 0.98) 0%, rgba(7, 17, 38, 0.99) 100%);
+      box-shadow: 0 -20px 52px rgba(3, 7, 18, 0.94);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .otag-alt-panel::before,
+    .otag-alt-panel::after {
+      content: "";
+      position: absolute;
+      inset-inline: 2%;
+      height: 1.5px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, var(--cekmece-renk) 22%, var(--cekmece-renk) 78%, transparent);
+    }
+
+    .otag-alt-panel::before { top: 0; }
+    .otag-alt-panel::after { bottom: 0; opacity: 0.55; }
+
+    .otag-alt-oge {
+      padding-inline-start: 12px;
+      border-inline-start: 2px solid var(--cekmece-renk);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .otag-alt-oge-tarih {
+      font: 700 13px/1.2 var(--otag-font-mono);
+      color: var(--cekmece-renk);
+    }
+
+    .otag-alt-oge-baslik {
+      font: 700 14px/1.3 var(--otag-font-serif);
+      color: var(--otag-yazi);
+    }
+
+    .otag-alt-oge-not {
+      font: 400 13px/1.4 var(--otag-font-sans);
+      color: var(--otag-soluk);
+    }
+
+    @media (forced-colors: active) {
+      .otag-esik,
+      .ab02-sekme-etiket,
+      .ab02-odak-panel,
+      .ab02-serit,
+      .ab02-pasif-serit,
+      .otag-bekleyen-cekmece > summary,
+      .otag-alt-cekmece > summary {
+        border: 1px solid ButtonText;
+      }
+      .otag-esik[aria-pressed="true"],
+      .ab02-sahne:has(#odak-senden:checked) label[for="odak-senden"],
+      .ab02-sahne:has(#odak-isliyor:checked) label[for="odak-isliyor"],
+      .ab02-sahne:has(#odak-dogrulama:checked) label[for="odak-dogrulama"] {
+        outline: 2px solid Highlight;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .otag-esik,
+      .otag-esik::before,
+      .otag-esik::after,
+      .otag-esik-muhur::before,
+      .otag-esik-muhur img,
+      .otag-esik-im,
+      .ab01-fener,
+      .ab01-madalyon-kume,
+      .ab02-sekme-etiket,
+      .ab02-sekme-etiket::before,
+      .ab02-sekme-etiket::after,
+      .ab02-sekme-muhur::before,
+      .ab02-sol-kanat,
+      .ab02-sag-kanat,
+      .ab02-pasif-serit,
+      .ab02-odak-panel,
+      .otag-bekleyen-cekmece > summary,
+      .otag-bekleyen-cekmece > summary::before,
+      .otag-bekleyen-cekmece > summary::after,
+      .otag-alt-cekmece > summary,
+      .otag-alt-cekmece > summary::before,
+      .otag-alt-cekmece > summary::after,
+      .otag-alt-muhur::before,
+      .otag-alt-yon {
+        transition: none;
+      }
+    }
+
+</style>
+</head>
+<body class="vitrin">
+
+<header class="vitrin-serit">
+  <div class="vitrin-marka"><b>töre</b><span data-i18n>Otağ Konsolu vitrini</span></div>
+  <div class="vitrin-kumeler">
+    <nav class="vitrin-kume" aria-label="Görünüm" data-i18n-aria>
+      <button type="button" class="vitrin-secim" data-gorunum="yanyana" aria-pressed="true" data-i18n>Yan Yana</button>
+      <button type="button" class="vitrin-secim" data-gorunum="dingin" aria-pressed="false" data-i18n>01 Dingin Hâl</button>
+      <button type="button" class="vitrin-secim" data-gorunum="odak" aria-pressed="false" data-i18n>02 3D Odak</button>
+    </nav>
+    <span class="vitrin-ayrac" aria-hidden="true"></span>
+    <nav class="vitrin-kume" aria-label="Dil" data-i18n-aria>
+      <button type="button" class="vitrin-secim" data-dil="tr" aria-pressed="true" lang="tr">TR</button>
+      <button type="button" class="vitrin-secim" data-dil="en" aria-pressed="false" lang="en">EN</button>
+    </nav>
+  </div>
+  <span class="vitrin-kunye" data-i18n>Sentetik etkileşimli önizleme · Bilge ile geliştirilmiştir</span>
+</header>
+<main class="vitrin-sahne" id="vitrin-sahne" data-gorunum="yanyana">
+  <div class="vitrin-olcek" id="vitrin-olcek">
+<div class="board-canvas board-otag" id="vitrin-tahta">
+
+    <section
+      class="artboard otag-artboard"
+      data-artboard="otag-konsolu-dingin" id="sahne-dingin"
+      data-title="01 · Otağ Konsolu · Sıfır-Gürültü Dingin Hâl (1440×900)"
+    >
+      <header class="otag-ust">
+        <div class="otag-marka">
+          <div class="otag-tamga-halka otag-tamga-halka--gok">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M8 40V26c0-12 32-12 32 0V40Z'/%3E%3Cpath d='M8 26H40'/%3E%3Cpath d='M20 40V30H28V40'/%3E%3C/svg%3E" alt="Otağ damgası" width="22" height="22">
+          </div>
+          <div class="otag-baslik-kume">
+            <h2 class="otag-marka-ad">töre</h2>
+            <span class="otag-marka-alt">Otağ Konsolu</span>
+          </div>
+        </div>
+
+        <div class="otag-ufuk-izler">
+          <span class="otag-iz otag-iz--zumrut"><span class="otag-iz-nokta" aria-hidden="true"></span>Yerel Açık</span>
+          <span class="otag-iz otag-iz--gok"><span class="otag-iz-nokta" aria-hidden="true"></span>Gözcü uyanık</span>
+          <span class="otag-iz otag-iz--altun"><span class="otag-iz-nokta" aria-hidden="true"></span>Günce · 18 Ara</span>
+        </div>
+
+        <div class="otag-ust-sag">
+          <span class="otag-oran-etiket">01 · Dingin Hâl · 1440×900</span>
+          <button type="button" class="otag-esik otag-esik--ust otag-esik--gok" data-demo-action="reset-variants">
+            <span class="otag-esik-soz">Sıfırla</span>
+            <span class="otag-esik-muhur" aria-hidden="true">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 4V18M24 30V44M4 24H18M30 24H44'/%3E%3Cpath d='M10 10 18 18M30 30 38 38M38 10 30 18M18 30 10 38'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3C/svg%3E" alt="" width="15" height="15">
+            </span>
+          </button>
+          <button
+            type="button"
+            class="otag-esik otag-esik--ust otag-esik--zumrut"
+            data-demo-action="toggle-surface"
+            aria-pressed="false"
+            data-on-text="Yeni iş ufkuna geçildi"
+            data-off-text="Hazır · dingin hâl"
+          >
+            <span class="otag-esik-soz">
+              <span class="otag-esik-im" aria-hidden="true"></span>
+              <span>+ Yeni iş</span>
+            </span>
+            <span class="otag-esik-muhur" aria-hidden="true">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M6 16H42V38H6Z'/%3E%3Cpath d='M6 24H42'/%3E%3Cpath d='M24 16V38'/%3E%3Cpath d='M20 30 24 26 28 30 24 34Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="" width="15" height="15">
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <div class="otag-sahne-sarici">
+        <div class="otag-zemin-katman" aria-hidden="true">
+          <div class="otag-zemin-3d">
+            <div class="otag-zemin-havuz"></div>
+            <div class="otag-halka otag-halka--dis"></div>
+            <div class="otag-halka otag-halka--orta"></div>
+            <div class="otag-halka otag-halka--ic"></div>
+            <div class="otag-halka otag-halka--yakut"></div>
+            <div class="otag-isik-ekseni"></div>
+            <div class="otag-isik-ekseni otag-isik-ekseni--yatay"></div>
+          </div>
+        </div>
+
+        <div class="otag-sahne-3d">
+
+          <div class="ab01-fener-yay">
+            <div class="ab01-fener ab01-fener--yapilacak" role="button" tabindex="0" aria-pressed="false" data-fener-durum="Yapılacak · 0 iş · ufuk dingin">
+              <div class="ab01-fener-tamga">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M6 16H42V38H6Z'/%3E%3Cpath d='M6 24H42'/%3E%3Cpath d='M24 16V38'/%3E%3Cpath d='M20 30 24 26 28 30 24 34Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="" width="24" height="24">
+              </div>
+              <span class="ab01-fener-ad">Yapılacak</span>
+              <span class="ab01-fener-hal">0 · Dingin</span>
+            </div>
+
+            <div class="ab01-fener ab01-fener--isliyor" role="button" tabindex="0" aria-pressed="false" data-fener-durum="İşliyor · 0 koşu · GPU boşta">
+              <div class="ab01-fener-tamga">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M2 18 10 10 18 18 26 10 34 18 42 10 46 14'/%3E%3Cpath d='M2 30 10 22 18 30 26 22 34 30 42 22 46 26'/%3E%3Cpath d='M2 42 10 34 18 42 26 34 34 42 42 34 46 38'/%3E%3C/svg%3E" alt="" width="24" height="24">
+              </div>
+              <span class="ab01-fener-ad">İşliyor</span>
+              <span class="ab01-fener-hal">0 · Boşta</span>
+            </div>
+
+            <div class="ab01-fener ab01-fener--senden" role="button" tabindex="0" aria-pressed="false" data-fener-durum="Senden · 0 açık söz · rıza kapısı sakin">
+              <div class="ab01-fener-tamga">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M10 8V40'/%3E%3Cpath d='M10 24H38'/%3E%3Cpath d='M38 8V40'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%233ACED7' stroke='none'/%3E%3C/svg%3E" alt="" width="24" height="24">
+              </div>
+              <span class="ab01-fener-ad">Senden</span>
+              <span class="ab01-fener-hal">0 · Açık söz yok</span>
+            </div>
+
+            <div class="ab01-fener ab01-fener--dogrulama" role="button" tabindex="0" aria-pressed="false" data-fener-durum="Doğrulama · 0 kanıt bekliyor · tamam">
+              <div class="ab01-fener-tamga">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 4 44 24 24 44 4 24Z'/%3E%3Cpath d='M24 13 35 24 24 35 13 24Z'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="" width="24" height="24">
+              </div>
+              <span class="ab01-fener-ad">Doğrulama</span>
+              <span class="ab01-fener-hal">0 · Tamam</span>
+            </div>
+          </div>
+
+          <div class="ab01-merkez otag-odak-hedef" data-demo-card>
+            <div class="ab01-madalyon-kume">
+              <div class="ab01-madalyon-dis" aria-hidden="true"></div>
+              <div class="ab01-madalyon-ic">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 6a18 18 0 1 0 .1 0Z'/%3E%3Cpath d='M18 7V41'/%3E%3Cpath d='M24 6V42'/%3E%3Cpath d='M30 7V41'/%3E%3Cpath d='M7 18H41'/%3E%3Cpath d='M6 24H42'/%3E%3Cpath d='M7 30H41'/%3E%3C/svg%3E" alt="Tündük ve Şanırak damgası" width="82" height="82">
+              </div>
+              <div class="ab01-otag-damga-ek">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M8 40V26c0-12 32-12 32 0V40Z'/%3E%3Cpath d='M8 26H40'/%3E%3Cpath d='M20 40V30H28V40'/%3E%3C/svg%3E" alt="" width="24" height="24">
+              </div>
+            </div>
+
+            <h3 class="ab01-baslik">Önünde bekleyen <b>gürültü</b> yok.</h3>
+            <p class="ab01-aciklama">
+              Otağ Konsolu dingin hâlde: Yapılacak, İşliyor, Senden ve Doğrulama sıfır yükte nefes alıyor. Aksayanlar sıfır olduğu için ek uyarı gizli kalır.
+            </p>
+
+            <div class="ab01-esik-alan">
+              <p class="otag-durum-satir" data-demo-status data-default-text="Dingin ufuk · 1440×900 · boşta %0 GPU uyanışı">
+                Dingin ufuk · 1440×900 · boşta %0 GPU uyanışı
+              </p>
+
+              <div class="otag-vb-not">
+                <strong>Sakin eşik özeti:</strong> Koşula bağlı 1 bekleyen iş (çapraz-dil paket yayını sonrası künye güncellemesi) alt ufukta hazır tutuluyor; Gözcü uyanık.
+              </div>
+
+              <div class="otag-vb-kapsul">
+                <button
+                  type="button"
+                  class="otag-esik otag-esik--yan otag-esik--gok"
+                  aria-pressed="false"
+                  aria-label="İncele — Dingin Otağ Konsolu ufuk özeti"
+                  data-demo-action="toggle-surface"
+                  data-on-text="Ufuk özeti açıldı · 1 koşula bağlı iş hazır"
+                  data-off-text="Dingin ufuk · 1440×900 · boşta %0 GPU uyanışı"
+                >
+                  <span class="otag-esik-soz">
+                    <span class="otag-esik-im" aria-hidden="true"></span>
+                    <span>İncele</span>
+                  </span>
+                  <span class="otag-esik-muhur" aria-hidden="true">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 4 44 24 24 44 4 24Z'/%3E%3Cpath d='M24 13 35 24 24 35 13 24Z'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="" width="18" height="18">
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  class="otag-esik otag-esik--ana otag-esik--zumrut"
+                  aria-pressed="false"
+                  aria-label="Olur, yap — Yeni iş başlatmaya hazır ol"
+                  data-demo-action="toggle-surface"
+                  data-on-text="Olur, yap · Yeni iş kanvası hazırlandı"
+                  data-off-text="Dingin ufuk · 1440×900 · boşta %0 GPU uyanışı"
+                >
+                  <span class="otag-esik-soz">
+                    <span class="otag-esik-im" aria-hidden="true"></span>
+                    <span>Olur, yap</span>
+                  </span>
+                  <span class="otag-esik-muhur" aria-hidden="true">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 44V6'/%3E%3Cpath d='M14 16 24 6 34 16'/%3E%3C/svg%3E" alt="" width="20" height="20">
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="otag-alt-ufuk">
+        <details class="otag-alt-cekmece otag-alt-cekmece--gunce">
+          <summary>
+            <span class="otag-alt-yon" aria-hidden="true">▸</span>
+            <span class="otag-alt-muhur" aria-hidden="true">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M10 10H38V38H10Z'/%3E%3Cpath d='M24 4 44 24 24 44 4 24Z'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%233ACED7' stroke='none'/%3E%3C/svg%3E" alt="" width="18" height="18">
+            </span>
+            <span class="otag-alt-ad">Günce</span>
+            <span class="otag-alt-sayac">· 2</span>
+            <span class="otag-alt-ozet">Sıradaki: 18 Ara · Örnek takvim kaydı (sentetik) (3 gün kaldı)</span>
+            <span class="otag-alt-ipucu">Aç / Kapat</span>
+          </summary>
+          <div class="otag-alt-panel">
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">16 Ara · 10.00</span>
+              <span class="otag-alt-oge-baslik">Bilge-embedding-1B model kartı taslağı</span>
+              <span class="otag-alt-oge-not">Alan: Araştırma · 1 gün kaldı</span>
+            </div>
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">18 Ara · Gün boyu</span>
+              <span class="otag-alt-oge-baslik">Örnek takvim kaydı (sentetik)</span>
+              <span class="otag-alt-oge-not">Alan: Akademik · 3 gün kaldı</span>
+            </div>
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">12 Oca 2027</span>
+              <span class="otag-alt-oge-baslik">N1–N4 tuzak kümesi sürüm 2 dondurulur (sentetik)</span>
+              <span class="otag-alt-oge-not">Yalnız insan rızasıyla</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="otag-alt-cekmece otag-alt-cekmece--gunce">
+          <summary>
+            <span class="otag-alt-yon" aria-hidden="true">▸</span>
+            <span class="otag-alt-muhur" aria-hidden="true">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M4 24 14 14 24 24 14 34Z'/%3E%3Cpath d='M24 24 34 14 44 24 34 34Z'/%3E%3Cpath d='M14 20 18 24 14 28 10 24Z M34 20 38 24 34 28 30 24Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="" width="18" height="18">
+            </span>
+            <span class="otag-alt-ad">Bekleyenler</span>
+            <span class="otag-alt-sayac">· 1</span>
+            <span class="otag-alt-ozet">Koşul: çapraz-dil paket yayını sonrası · Aksayanlar sıfır</span>
+            <span class="otag-alt-ipucu">Koşula bak</span>
+          </summary>
+          <div class="otag-alt-panel">
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">Koşul · paket yayını</span>
+              <span class="otag-alt-oge-baslik">Açık arşiv künyesini güncelle</span>
+              <span class="otag-alt-oge-not">Sürüm notu 652 tuzak ve 204 kayıt sayılarıyla hizalanacak.</span>
+            </div>
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">Durum · 0</span>
+              <span class="otag-alt-oge-baslik">Aksayanlar şeridi gizlendi</span>
+              <span class="otag-alt-oge-not">Yapmayı unuttukların kaydı boş olduğu için ufuk temiz kalır.</span>
+            </div>
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">Gözcü · Uyanık</span>
+              <span class="otag-alt-oge-baslik">Sıfır-keşif bekleme kipi</span>
+              <span class="otag-alt-oge-not">Koşul sağlandığında tek dokunuşta Yapılacak hattına akar.</span>
+            </div>
+          </div>
+        </details>
+      </footer>
+    </section>
+
+    <section
+      class="artboard otag-artboard"
+      data-artboard="otag-konsolu-odak" id="sahne-odak"
+      data-title="02 · Otağ Konsolu · Aktif Odak Sahnesi (1440×900)"
+    >
+      <header class="otag-ust">
+        <div class="otag-marka">
+          <div class="otag-tamga-halka otag-tamga-halka--altun">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M8 40V26c0-12 32-12 32 0V40Z'/%3E%3Cpath d='M8 26H40'/%3E%3Cpath d='M20 40V30H28V40'/%3E%3C/svg%3E" alt="Otağ damgası" width="22" height="22">
+          </div>
+          <div class="otag-baslik-kume">
+            <h2 class="otag-marka-ad">töre</h2>
+            <span class="otag-marka-alt">Otağ Konsolu · Aktif Odak</span>
+          </div>
+        </div>
+
+        <div class="otag-ufuk-izler">
+          <span class="otag-iz otag-iz--zumrut"><span class="otag-iz-nokta" aria-hidden="true"></span>Yerel Açık</span>
+          <span class="otag-iz otag-iz--gok"><span class="otag-iz-nokta" aria-hidden="true"></span>Gözcü uyanık · 1 işliyor</span>
+          <span class="otag-iz otag-iz--altun"><span class="otag-iz-nokta" aria-hidden="true"></span>Günce · 3</span>
+          <span class="otag-iz otag-iz--yakut"><span class="otag-iz-nokta" aria-hidden="true"></span>Aksayanlar · 2</span>
+        </div>
+
+        <div class="otag-ust-sag">
+          <span class="otag-oran-etiket">02 · 3D Odak · 1440×900</span>
+          <button type="button" class="otag-esik otag-esik--ust otag-esik--gok" data-demo-action="reset-variants">
+            <span class="otag-esik-soz">Sıfırla</span>
+            <span class="otag-esik-muhur" aria-hidden="true">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 4V18M24 30V44M4 24H18M30 24H44'/%3E%3Cpath d='M10 10 18 18M30 30 38 38M38 10 30 18M18 30 10 38'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3C/svg%3E" alt="" width="15" height="15">
+            </span>
+          </button>
+          <button
+            type="button"
+            class="otag-esik otag-esik--ust otag-esik--zumrut"
+            data-demo-action="toggle-surface"
+            aria-pressed="false"
+            data-on-text="Yeni iş açıldı · Yapılacak hattına eklendi"
+            data-off-text="Hazır"
+          >
+            <span class="otag-esik-soz">
+              <span class="otag-esik-im" aria-hidden="true"></span>
+              <span>+ Yeni iş</span>
+            </span>
+            <span class="otag-esik-muhur" aria-hidden="true">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M6 16H42V38H6Z'/%3E%3Cpath d='M6 24H42'/%3E%3Cpath d='M24 16V38'/%3E%3Cpath d='M20 30 24 26 28 30 24 34Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="" width="15" height="15">
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <div class="otag-sahne-sarici">
+        <div class="otag-zemin-katman" aria-hidden="true">
+          <div class="otag-zemin-3d">
+            <div class="otag-zemin-havuz"></div>
+            <div class="otag-halka otag-halka--dis"></div>
+            <div class="otag-halka otag-halka--orta"></div>
+            <div class="otag-halka otag-halka--ic"></div>
+            <div class="otag-halka otag-halka--yakut"></div>
+            <div class="otag-isik-ekseni"></div>
+            <div class="otag-isik-ekseni otag-isik-ekseni--yatay"></div>
+          </div>
+        </div>
+
+        <div class="otag-sahne-3d ab02-sahne">
+          <input class="otag-sr-secim" type="radio" name="otag-odak-secim" id="odak-senden" checked>
+          <input class="otag-sr-secim" type="radio" name="otag-odak-secim" id="odak-isliyor">
+          <input class="otag-sr-secim" type="radio" name="otag-odak-secim" id="odak-dogrulama">
+
+          <nav class="ab02-gecis-seridi" aria-label="Odak sahnesi seçimi">
+            <label for="odak-senden" class="ab02-sekme-etiket ab02-sekme-etiket--senden">
+              <span class="ab02-sekme-sol">
+                <span class="ab02-sekme-muhur" aria-hidden="true">
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M10 8V40'/%3E%3Cpath d='M10 24H38'/%3E%3Cpath d='M38 8V40'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%233ACED7' stroke='none'/%3E%3C/svg%3E" alt="" width="18" height="18">
+                </span>
+                <span>Senden</span>
+              </span>
+              <span class="ab02-sekme-sayac">· 2</span>
+            </label>
+
+            <label for="odak-isliyor" class="ab02-sekme-etiket ab02-sekme-etiket--isliyor">
+              <span class="ab02-sekme-sol">
+                <span class="ab02-sekme-muhur" aria-hidden="true">
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M2 18 10 10 18 18 26 10 34 18 42 10 46 14'/%3E%3Cpath d='M2 30 10 22 18 30 26 22 34 30 42 22 46 26'/%3E%3Cpath d='M2 42 10 34 18 42 26 34 34 42 42 34 46 38'/%3E%3C/svg%3E" alt="" width="18" height="18">
+                </span>
+                <span>İşliyor</span>
+              </span>
+              <span class="ab02-sekme-sayac">· 1</span>
+            </label>
+
+            <label for="odak-dogrulama" class="ab02-sekme-etiket ab02-sekme-etiket--dogrulama">
+              <span class="ab02-sekme-sol">
+                <span class="ab02-sekme-muhur" aria-hidden="true">
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 4 44 24 24 44 4 24Z'/%3E%3Cpath d='M24 13 35 24 24 35 13 24Z'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="" width="18" height="18">
+                </span>
+                <span>Doğrulama</span>
+              </span>
+              <span class="ab02-sekme-sayac">· 1</span>
+            </label>
+          </nav>
+
+          <aside class="ab02-sol-kanat" aria-label="Yapılacak ve Bekleyenler hattı">
+            <div class="ab02-kanat-baslik">
+              <div class="ab02-kanat-kimlik">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M6 16H42V38H6Z'/%3E%3Cpath d='M6 24H42'/%3E%3Cpath d='M24 16V38'/%3E%3Cpath d='M20 30 24 26 28 30 24 34Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="" width="20" height="20">
+                <div>
+                  <h3 class="ab02-kanat-ad">Yapılacak</h3>
+                  <span class="ab02-kanat-alt">Sıradaki açık işler</span>
+                </div>
+              </div>
+              <span class="ab02-kanat-sayac">· 2</span>
+            </div>
+
+            <div class="ab02-serit" data-demo-card>
+              <div class="ab02-serit-ust">
+                <span class="ab02-serit-ust-sol">
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M10 10H38V38H10Z'/%3E%3Cpath d='M24 4 44 24 24 44 4 24Z'/%3E%3Cpath d='M18 18H30V30H18Z'/%3E%3C/svg%3E" alt="" width="15" height="15">
+                  <span>Doğrulama · ~15 dk</span>
+                </span>
+              </div>
+              <h4 class="ab02-serit-baslik">Örnek görev: N2 niceleyici kayması (bazı → her) taraması (sentetik)</h4>
+              <span class="ab02-serit-iz">server/src/workspace/records_tools.rs →</span>
+              <div class="ab02-serit-eylem">
+                <button
+                  type="button"
+                  class="otag-esik otag-esik--mini otag-esik--zumrut"
+                  aria-pressed="false"
+                  aria-label="Olur, yap — Örnek görev: N2 niceleyici kayması (bazı → her) taraması (sentetik)"
+                  data-demo-action="toggle-surface"
+                  data-on-text="İşliyor hattına alındı"
+                  data-off-text="Hazır"
+                >
+                  <span class="otag-esik-soz">
+                    <span class="otag-esik-im" aria-hidden="true"></span>
+                    <span>Olur, yap</span>
+                  </span>
+                  <span class="otag-esik-muhur" aria-hidden="true">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 44V6'/%3E%3Cpath d='M14 16 24 6 34 16'/%3E%3C/svg%3E" alt="" width="15" height="15">
+                  </span>
+                </button>
+                <span class="ab02-mini-durum" data-demo-status data-default-text="Hazır">Hazır</span>
+              </div>
+            </div>
+
+            <div class="ab02-serit" data-demo-card>
+              <div class="ab02-serit-ust">
+                <span class="ab02-serit-ust-sol">
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 44V22'/%3E%3Cpath d='M24 22H12V8H20V15H16'/%3E%3Cpath d='M24 22H36V8H28V15H32'/%3E%3Cpath d='M16 44H32'/%3E%3C/svg%3E" alt="" width="15" height="15">
+                  <span>Değerlendirme · ~10 dk</span>
+                </span>
+              </div>
+              <h4 class="ab02-serit-baslik">8.192 token uzun bağlam açık değerlendirme betiği (sentetik)</h4>
+              <span class="ab02-serit-iz">arastirma/bilge-kiyas/bilge_embedding_1b_colab.ipynb →</span>
+              <div class="ab02-serit-eylem">
+                <button
+                  type="button"
+                  class="otag-esik otag-esik--mini otag-esik--zumrut"
+                  aria-pressed="false"
+                  aria-label="Olur, yap — 8.192 token uzun bağlam açık değerlendirme betiği (sentetik)"
+                  data-demo-action="toggle-surface"
+                  data-on-text="İşliyor hattına alındı"
+                  data-off-text="Hazır"
+                >
+                  <span class="otag-esik-soz">
+                    <span class="otag-esik-im" aria-hidden="true"></span>
+                    <span>Olur, yap</span>
+                  </span>
+                  <span class="otag-esik-muhur" aria-hidden="true">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 44V6'/%3E%3Cpath d='M14 16 24 6 34 16'/%3E%3C/svg%3E" alt="" width="15" height="15">
+                  </span>
+                </button>
+                <span class="ab02-mini-durum" data-demo-status data-default-text="Hazır">Hazır</span>
+              </div>
+            </div>
+
+            <details class="otag-bekleyen-cekmece">
+              <summary>
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M4 24 14 14 24 24 14 34Z'/%3E%3Cpath d='M24 24 34 14 44 24 34 34Z'/%3E%3Cpath d='M14 20 18 24 14 28 10 24Z M34 20 38 24 34 28 30 24Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="" width="16" height="16">
+                <span>Bekleyenler · 2</span>
+                <span class="otag-bekleyen-sag">Koşula bağlı</span>
+              </summary>
+              <div class="otag-bekleyen-govde">
+                <div class="otag-bekleyen-satir">
+                  <strong>Çapraz-dil sonuç tablosu şablonu</strong>
+                  <span>Koşul: Tesla T4 koşusunun kapanışı</span>
+                </div>
+                <div class="otag-bekleyen-satir">
+                  <strong>Örnek görev: yeni pasajların eklenmesi (sentetik)</strong>
+                  <span>Koşul: çapraz-dil paketi yayınlanınca</span>
+                </div>
+              </div>
+            </details>
+          </aside>
+
+          <div class="ab02-odak-yuva">
+            <section class="ab02-odak-panel ab02-odak-panel--senden otag-odak-hedef" data-demo-card aria-label="Senden odak sahnesi">
+              <div>
+                <div class="ab02-odak-ust">
+                  <div>
+                    <span class="ab02-odak-rozet">SENDEN · İNSAN RIZASI KAPISI · 1/2</span>
+                    <h3 class="ab02-odak-baslik">Örnek görev: çapraz-dil kaynak paketinin yayını (sentetik)</h3>
+                  </div>
+                  <div class="ab02-odak-tamga-anit">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M16 8V40'/%3E%3Cpath d='M32 8V40'/%3E%3Cpath d='M16 8 24 34 32 8'/%3E%3C/svg%3E" alt="Kayı damgası" width="36" height="36">
+                  </div>
+                </div>
+
+                <div class="ab02-sifir-kesif">
+                  <p class="ab02-satir ab02-satir--kaldi">
+                    <b>Kaldığı yer —</b> Bilge-embedding-1B (%97,5 Recall@10 gerekçeli sorguyla; yalnız cümleyle %83,8) + alt-dize kapısı: 652 N1–N4 tuzağında %0,0 sızma; tuzaklar kapıyı geçemeyecek biçimde kuruldu, gerçek kayıtların %34,8'i de reddedildi.
+                  </p>
+                  <p class="ab02-satir ab02-satir--oneri">
+                    <b>Tek öneri —</b> SHA-256 sorumluluk izi mühürlendi; insan rızası verilince açık araştırma deposuna aktaralım.
+                  </p>
+                  <p class="ab02-satir ab02-satir--soz">
+                    <b>Senin sözün —</b> Açık araştırma deposuna şimdi yayınlansın mı?
+                  </p>
+                </div>
+              </div>
+
+              <div class="ab02-ikincil-ufuk">
+                <div class="ab02-ikincil-sol">
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M12 8c16 6 16 26 0 32'/%3E%3Cpath d='M12 8V40'/%3E%3Cpath d='M6 24H40'/%3E%3Cpath d='M34 18 40 24 34 30'/%3E%3C/svg%3E" alt="" width="20" height="20">
+                  <div class="ab02-ikincil-metin">
+                    <strong>Senden 2/2 · örnek çağ dışı (⊣) yorum ayrımı paketi (sentetik)</strong>
+                    <span>TR/EN ayrım notları hazır</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="otag-esik otag-esik--ikincil otag-esik--altun"
+                  aria-pressed="false"
+                  data-demo-action="toggle-surface"
+                  data-on-text="Ayrım paketi mühürlendi"
+                  data-off-text="Onay bekliyor · Senden 1/2 için Olur, yap veya Söz ekle"
+                >
+                  <span class="otag-esik-soz">
+                    <span class="otag-esik-im" aria-hidden="true"></span>
+                    <span>Taslağı onayla</span>
+                  </span>
+                  <span class="otag-esik-muhur" aria-hidden="true">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M4 24 24 4 44 24 24 44Z'/%3E%3Cpath d='M24 4V44'/%3E%3Cpath d='M14 14 24 24 14 34'/%3E%3Cpath d='M34 14 24 24 34 34'/%3E%3C/svg%3E" alt="" width="16" height="16">
+                  </span>
+                </button>
+              </div>
+
+              <div class="ab02-odak-alt">
+                <p class="otag-durum-satir" data-demo-status data-default-text="Onay bekliyor · %38,2 / %61,8 ışık eşiğine dokun">
+                  Onay bekliyor · %38,2 / %61,8 ışık eşiğine dokun
+                </p>
+
+                <div class="otag-vb-not">
+                  <strong>Ek söz taslağı (%38,2):</strong> "Yayından önce sayfa numaralarını bir kez daha eşleyelim" notu gözcüye eklenir.
+                </div>
+
+                <div class="otag-vb-kapsul">
+                  <button
+                    type="button"
+                    class="otag-esik otag-esik--yan otag-esik--gok"
+                    aria-pressed="false"
+                    aria-label="Söz ekle — Örnek görev: çapraz-dil kaynak paketinin yayını (sentetik)"
+                    data-demo-action="toggle-surface"
+                    data-on-text="Sol %38,2 etkin · Ek söz bağlamı açıldı"
+                    data-off-text="Onay bekliyor · %38,2 / %61,8 ışık eşiğine dokun"
+                  >
+                    <span class="otag-esik-soz">
+                      <span class="otag-esik-im" aria-hidden="true"></span>
+                      <span>Söz ekle</span>
+                    </span>
+                    <span class="otag-esik-muhur" aria-hidden="true">
+                      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M10 8V40'/%3E%3Cpath d='M10 24H38'/%3E%3Cpath d='M38 8V40'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%233ACED7' stroke='none'/%3E%3C/svg%3E" alt="" width="18" height="18">
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    class="otag-esik otag-esik--ana otag-esik--zumrut"
+                    aria-pressed="false"
+                    aria-label="Olur, yap — Örnek görev: çapraz-dil kaynak paketinin yayını (sentetik)"
+                    data-demo-action="toggle-surface"
+                    data-on-text="Mühürlendi · Olur, yap gözcüye iletildi"
+                    data-off-text="Onay bekliyor · %38,2 / %61,8 ışık eşiğine dokun"
+                  >
+                    <span class="otag-esik-soz">
+                      <span class="otag-esik-im" aria-hidden="true"></span>
+                      <span>Olur, yap</span>
+                    </span>
+                    <span class="otag-esik-muhur" aria-hidden="true">
+                      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 44V6'/%3E%3Cpath d='M14 16 24 6 34 16'/%3E%3C/svg%3E" alt="" width="20" height="20">
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="ab02-odak-panel ab02-odak-panel--isliyor otag-odak-hedef" data-demo-card aria-label="İşliyor odak sahnesi">
+              <div>
+                <div class="ab02-odak-ust">
+                  <div>
+                    <span class="ab02-odak-rozet">İŞLİYOR · 02:46 · ~05.10 · GÖZCÜ UYANIK</span>
+                    <h3 class="ab02-odak-baslik">Bilge-embedding-1B Tesla T4 FP16 (2,45 GB VRAM) karşıolgusal tuzak koşusu</h3>
+                  </div>
+                  <div class="ab02-odak-tamga-anit">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M2 18 10 10 18 18 26 10 34 18 42 10 46 14'/%3E%3Cpath d='M2 30 10 22 18 30 26 22 34 30 42 22 46 26'/%3E%3Cpath d='M2 42 10 34 18 42 26 34 34 42 42 34 46 38'/%3E%3C/svg%3E" alt="Su yolu damgası" width="36" height="36">
+                  </div>
+                </div>
+
+                <div class="ab02-sifir-kesif">
+                  <p class="ab02-satir ab02-satir--kaldi">
+                    <b>Kaldığı yer —</b> 652 tuzağın tamamı koşuldu; sızma %0,0 (tasarım gereği), kapının p95 ek gecikmesi +0,038 ms.
+                  </p>
+                  <p class="ab02-satir ab02-satir--oneri">
+                    <b>Tek öneri —</b> Sonuçlar SHA-256 izleriyle birlikte Doğrulama kapısına düşecek.
+                  </p>
+                  <p class="ab02-satir ab02-satir--kanit">
+                    <b>Belge yolu —</b> arastirma/bilge-kiyas/veri_hazirla.py
+                  </p>
+                </div>
+              </div>
+
+              <div class="ab02-ikincil-ufuk ab02-ikincil-ufuk--gok">
+                <div class="ab02-ikincil-sol">
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 4V44'/%3E%3Cpath d='M24 10 14 18V30'/%3E%3Cpath d='M24 10 34 18V30'/%3E%3Cpath d='M24 10V30'/%3E%3C/svg%3E" alt="" width="20" height="20">
+                  <div class="ab02-ikincil-metin">
+                    <strong>15 dk Gözcü Nöbetçisi Etkin</strong>
+                    <span>Kuyruksuz arka plan koşusu · FP16 ağırlıklar 2,45 GB VRAM içinde sabit</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ab02-odak-alt">
+                <p class="otag-durum-satir" data-demo-status data-default-text="Akışta · Gözcü uyanık · 652/652 tuzak">
+                  Akışta · Gözcü uyanık · 652/652 tuzak
+                </p>
+
+                <div class="otag-vb-not">
+                  <strong>Belge ve nöbet kaydı:</strong> Kaynak: Yapılacak · 15 dk zaman aşımı nöbetçisi bağlı · tohum 42 · dış ağ isteği = 0.
+                </div>
+
+                <div class="otag-vb-kapsul">
+                  <button
+                    type="button"
+                    class="otag-esik otag-esik--yan otag-esik--gok"
+                    aria-pressed="false"
+                    aria-label="Belge — Bilge-embedding-1B Tesla T4 FP16 (2,45 GB VRAM) karşıolgusal tuzak koşusu"
+                    data-demo-action="toggle-surface"
+                    data-on-text="Belge ve nöbet ayrıntısı açıldı"
+                    data-off-text="Akışta · Gözcü uyanık · 652/652 tuzak"
+                  >
+                    <span class="otag-esik-soz">
+                      <span class="otag-esik-im" aria-hidden="true"></span>
+                      <span>Belge</span>
+                    </span>
+                    <span class="otag-esik-muhur" aria-hidden="true">
+                      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M10 8V40'/%3E%3Cpath d='M10 24H38'/%3E%3Cpath d='M38 8V40'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%233ACED7' stroke='none'/%3E%3C/svg%3E" alt="" width="18" height="18">
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    class="otag-esik otag-esik--ana otag-esik--yakut"
+                    aria-pressed="false"
+                    aria-label="Durdur — Bilge-embedding-1B Tesla T4 FP16 (2,45 GB VRAM) karşıolgusal tuzak koşusu"
+                    data-demo-action="toggle-surface"
+                    data-on-text="Durdurma istendi · Yapılacak hattına çekiliyor"
+                    data-off-text="Akışta · Gözcü uyanık · 652/652 tuzak"
+                  >
+                    <span class="otag-esik-soz">
+                      <span class="otag-esik-im" aria-hidden="true"></span>
+                      <span>Durdur</span>
+                    </span>
+                    <span class="otag-esik-muhur" aria-hidden="true">
+                      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M10 40H24V8'/%3E%3Cpath d='M24 22 36 8'/%3E%3C/svg%3E" alt="" width="20" height="20">
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="ab02-odak-panel ab02-odak-panel--dogrulama otag-odak-hedef" data-demo-card aria-label="Doğrulama odak sahnesi">
+              <div>
+                <div class="ab02-odak-ust">
+                  <div>
+                    <span class="ab02-odak-rozet">DOĞRULAMA · KANIT DENETİMİ · 0 HATA</span>
+                    <h3 class="ab02-odak-baslik">Çapraz-dil 204 kayıt alt-dize ve tamga (⊢) karma doğrulaması</h3>
+                  </div>
+                  <div class="ab02-odak-tamga-anit">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 4 44 24 24 44 4 24Z'/%3E%3Cpath d='M24 13 35 24 24 35 13 24Z'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="Göz damgası" width="36" height="36">
+                  </div>
+                </div>
+
+                <div class="ab02-sifir-kesif">
+                  <p class="ab02-satir ab02-satir--kaldi">
+                    <b>Kaldığı yer —</b> 204 kaydın 202’si alt-dize kapısından doğrudan geçti; 2 kenar vakası ayrıldı.
+                  </p>
+                  <p class="ab02-satir ab02-satir--kanit">
+                    <b>Kanıt —</b> Recall@1 %96,6 (kapıya doğru alıntı verildi) · tamga (⊢) karma eşleşmesi 204/204 (sentetik)
+                  </p>
+                  <p class="ab02-satir ab02-satir--oneri">
+                    <b>Tek öneri —</b> Kanıtı gözden geçirdikten sonra tek tamga mührüyle Bitir eşiğine dokunup panoyu sadeleştir.
+                  </p>
+                </div>
+              </div>
+
+              <div class="ab02-ikincil-ufuk ab02-ikincil-ufuk--yakut">
+                <div class="ab02-ikincil-sol">
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M6 24H42'/%3E%3Cpath d='M14 24V12H24V18'/%3E%3Cpath d='M34 24V36H24V30'/%3E%3C/svg%3E" alt="" width="20" height="20">
+                  <div class="ab02-ikincil-metin">
+                    <strong>Belge yolu · arastirma/bilge-kiyas/bilge_embedding_1b_colab.ipynb</strong>
+                    <span>SHA-256 karma listesi · 204 satır · sorumluluk izi mühürlü (sentetik)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ab02-odak-alt">
+                <p class="otag-durum-satir" data-demo-status data-default-text="Kanıt hazır · incele veya tek mühürle Bitir">
+                  Kanıt hazır · incele veya tek mühürle Bitir
+                </p>
+
+                <div class="otag-vb-not">
+                  <strong>Doğrulama tutanağı:</strong> Alt-dize kapısı, tamga (⊢) karması ve çağ dışı (⊣) işaretleri denetlendi; sızma = %0,0 (tasarım gereği).
+                </div>
+
+                <div class="otag-vb-kapsul">
+                  <button
+                    type="button"
+                    class="otag-esik otag-esik--yan otag-esik--gok"
+                    aria-pressed="false"
+                    aria-label="Kanıt — Çapraz-dil 204 kayıt alt-dize ve tamga (⊢) karma doğrulaması"
+                    data-demo-action="toggle-surface"
+                    data-on-text="Kanıt tutanağı açıldı · 204/204 karma (sentetik)"
+                    data-off-text="Kanıt hazır · incele veya tek mühürle Bitir"
+                  >
+                    <span class="otag-esik-soz">
+                      <span class="otag-esik-im" aria-hidden="true"></span>
+                      <span>Kanıt</span>
+                    </span>
+                    <span class="otag-esik-muhur" aria-hidden="true">
+                      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 4 44 24 24 44 4 24Z'/%3E%3Cpath d='M24 13 35 24 24 35 13 24Z'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="" width="18" height="18">
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    class="otag-esik otag-esik--ana otag-esik--yakut otag-esik--bitir"
+                    aria-pressed="false"
+                    aria-label="Bitir — Çapraz-dil 204 kayıt alt-dize ve tamga (⊢) karma doğrulaması"
+                    data-demo-action="toggle-surface"
+                    data-on-text="Bitirildi · iş konsoldan kaldırılmaya hazır"
+                    data-off-text="Kanıt hazır · incele veya tek mühürle Bitir"
+                  >
+                    <span class="otag-esik-soz">
+                      <span class="otag-esik-im" aria-hidden="true"></span>
+                      <span>Bitir</span>
+                    </span>
+                    <span class="otag-esik-muhur" aria-hidden="true">
+                      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 44V26'/%3E%3Cpath d='M14 10 18 22 24 26 30 22 34 10 28 16 24 8 20 16Z'/%3E%3Cpath d='M24 34 14 30M24 38 34 34'/%3E%3C/svg%3E" alt="" width="20" height="20">
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="ab02-sag-kanat" aria-label="Derinliğe çekilen diğer şeritler">
+            <div class="ab02-kanat-baslik ab02-kanat-baslik--sag">
+              <div class="ab02-kanat-kimlik">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 6a18 18 0 1 0 .1 0Z'/%3E%3Cpath d='M18 7V41'/%3E%3Cpath d='M24 6V42'/%3E%3Cpath d='M30 7V41'/%3E%3Cpath d='M7 18H41'/%3E%3Cpath d='M6 24H42'/%3E%3Cpath d='M7 30H41'/%3E%3C/svg%3E" alt="" width="20" height="20">
+                <div>
+                  <h3 class="ab02-kanat-ad">Pasif Şeritler</h3>
+                  <span class="ab02-kanat-alt">Odaklamak için tıkla</span>
+                </div>
+              </div>
+            </div>
+
+            <label for="odak-senden" class="ab02-pasif-serit ab02-pasif-serit--senden">
+              <div class="ab02-pasif-ust">
+                <span class="ab02-pasif-cagri">← Odakla</span>
+                <span class="ab02-pasif-kimlik">
+                  <span>Senden · 2</span>
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M10 8V40'/%3E%3Cpath d='M10 24H38'/%3E%3Cpath d='M38 8V40'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%233ACED7' stroke='none'/%3E%3C/svg%3E" alt="" width="18" height="18">
+                </span>
+              </div>
+              <h4 class="ab02-pasif-baslik">Örnek görev: çapraz-dil kaynak paketinin yayını (sentetik)</h4>
+              <p class="ab02-pasif-ozet">İnsan rızası kapısı · 2 iş söz bekliyor</p>
+            </label>
+
+            <label for="odak-isliyor" class="ab02-pasif-serit ab02-pasif-serit--isliyor">
+              <div class="ab02-pasif-ust">
+                <span class="ab02-pasif-cagri">← Odakla</span>
+                <span class="ab02-pasif-kimlik">
+                  <span>İşliyor · 1</span>
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M2 18 10 10 18 18 26 10 34 18 42 10 46 14'/%3E%3Cpath d='M2 30 10 22 18 30 26 22 34 30 42 22 46 26'/%3E%3Cpath d='M2 42 10 34 18 42 26 34 34 42 42 34 46 38'/%3E%3C/svg%3E" alt="" width="18" height="18">
+                </span>
+              </div>
+              <h4 class="ab02-pasif-baslik">Bilge-embedding-1B Tesla T4 FP16 (2,45 GB VRAM) karşıolgusal tuzak koşusu</h4>
+              <p class="ab02-pasif-ozet">02:46 · Tesla T4 · 15 dk nöbette</p>
+            </label>
+
+            <label for="odak-dogrulama" class="ab02-pasif-serit ab02-pasif-serit--dogrulama">
+              <div class="ab02-pasif-ust">
+                <span class="ab02-pasif-cagri">← Odakla</span>
+                <span class="ab02-pasif-kimlik">
+                  <span>Doğrulama · 1</span>
+                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M24 4 44 24 24 44 4 24Z'/%3E%3Cpath d='M24 13 35 24 24 35 13 24Z'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24Z' fill='%233ACED7'/%3E%3C/svg%3E" alt="" width="18" height="18">
+                </span>
+              </div>
+              <h4 class="ab02-pasif-baslik">Çapraz-dil 204 kayıt alt-dize ve tamga (⊢) karma doğrulaması</h4>
+              <p class="ab02-pasif-ozet">Recall@1 %96,6 (doğru alıntıyla) · Bitir bekliyor</p>
+            </label>
+
+            <div class="ab02-derinlik-ipuclari">
+              <strong>Z-Ekseni Derinlik Düzeni</strong>
+              Aktif odak: +52 px öne · Pasif kanatlar: −78 px / ±15° derinlikte
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="otag-alt-ufuk">
+        <details class="otag-alt-cekmece otag-alt-cekmece--gunce">
+          <summary>
+            <span class="otag-alt-yon" aria-hidden="true">▸</span>
+            <span class="otag-alt-muhur" aria-hidden="true">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%233ACED7' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M10 10H38V38H10Z'/%3E%3Cpath d='M24 4 44 24 24 44 4 24Z'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%233ACED7' stroke='none'/%3E%3C/svg%3E" alt="" width="18" height="18">
+            </span>
+            <span class="otag-alt-ad">Günce</span>
+            <span class="otag-alt-sayac">· 3</span>
+            <span class="otag-alt-ozet">Sıradaki: 18 Ara · Örnek takvim kaydı (sentetik) (3 gün kaldı)</span>
+            <span class="otag-alt-ipucu">Aç / Kapat</span>
+          </summary>
+          <div class="otag-alt-panel">
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">16 Ara · 10.00</span>
+              <span class="otag-alt-oge-baslik">Bilge-embedding-1B model kartı taslağı</span>
+              <span class="otag-alt-oge-not">Alan: Araştırma · 1 gün kaldı</span>
+            </div>
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">18 Ara · Gün boyu</span>
+              <span class="otag-alt-oge-baslik">Örnek takvim kaydı (sentetik)</span>
+              <span class="otag-alt-oge-not">Alan: Akademik · 3 gün kaldı</span>
+            </div>
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">12 Oca 2027 · örnek kayıt</span>
+              <span class="otag-alt-oge-baslik">N1–N4 tuzak kümesi sürüm 2 dondurulur (sentetik)</span>
+              <span class="otag-alt-oge-not">İnsan rızası kapısı · yalnız açık onayla</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="otag-alt-cekmece otag-alt-cekmece--aksayanlar">
+          <summary>
+            <span class="otag-alt-yon" aria-hidden="true">▸</span>
+            <span class="otag-alt-muhur" aria-hidden="true">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 48 48' fill='none' stroke='%23F5F1E8' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M8 34 38 10'/%3E%3Cpath d='M8 22 42 28V36'/%3E%3C/svg%3E" alt="" width="18" height="18">
+            </span>
+            <span class="otag-alt-ad">Aksayanlar</span>
+            <span class="otag-alt-sayac">· 2</span>
+            <span class="otag-alt-ozet">Yapmayı unuttukların · ortak.py INTRODUCTION başlık deseni 2/204 kenar vakası</span>
+            <span class="otag-alt-ipucu">Öz-denetim</span>
+          </summary>
+          <div class="otag-alt-panel">
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">Veri aksaklığı · 01</span>
+              <span class="otag-alt-oge-baslik">ortak.py INTRODUCTION başlık deseni 2/204 kenar vakası ayrımı</span>
+              <span class="otag-alt-oge-not">Senden odak sahnesini kirletmeden burada tutulur; desen düzeltilince kapanır.</span>
+            </div>
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">Ölçüm aksaklığı · 02</span>
+              <span class="otag-alt-oge-baslik">Recall@10 ölçümünde yinelenen pasaj kimliği (sentetik)</span>
+              <span class="otag-alt-oge-not">Değerlendirme betiğine tekilleştirme eklendi; kalıcı öz-denetim dersi olarak saklanır.</span>
+            </div>
+            <div class="otag-alt-oge">
+              <span class="otag-alt-oge-tarih">4. Zaman Kipi Kuralı</span>
+              <span class="otag-alt-oge-baslik">Sıfır aksaklıkta bu çekmece gizlenir</span>
+              <span class="otag-alt-oge-not">Soldaki Dingin Hâl tahtasında aksaklık = 0 iken görünmediği doğrulanır.</span>
+            </div>
+          </div>
+        </details>
+      </footer>
+    </section>
+
+  </div>
+
+  </div>
+</main>
+<script>
+(() => {
+  "use strict";
+  const EN = {"töre · Otağ Konsolu · sentetik önizleme": "töre · Otağ Console · synthetic preview", "Otağ Konsolu vitrini": "Otağ Console showcase", "Görünüm": "View", "Yan Yana": "Side by side", "01 Dingin Hâl": "01 Calm State", "02 3D Odak": "02 3D Focus", "Dil": "Language", "Sentetik etkileşimli önizleme · Bilge ile geliştirilmiştir": "Synthetic interactive preview · built with Bilge", "01 · Otağ Konsolu · Sıfır-Gürültü Dingin Hâl (1440×900)": "01 · Otağ Console · Zero-Noise Calm State (1440×900)", "Otağ damgası": "Otağ tamga", "Otağ Konsolu": "Otağ Console", "Yerel Açık": "Local open", "Gözcü uyanık": "Watcher awake", "Günce · 18 Ara": "Agenda · 18 Dec", "01 · Dingin Hâl · 1440×900": "01 · Calm State · 1440×900", "Sıfırla": "Reset", "Yeni iş ufkuna geçildi": "New task horizon opened", "Hazır · dingin hâl": "Ready · calm state", "+ Yeni iş": "+ New task", "Yapılacak · 0 iş · ufuk dingin": "To do · 0 tasks · horizon calm", "Yapılacak": "To do", "0 · Dingin": "0 · Calm", "İşliyor · 0 koşu · GPU boşta": "Running · 0 runs · GPU idle", "İşliyor": "Running", "0 · Boşta": "0 · Idle", "Senden · 0 açık söz · rıza kapısı sakin": "Your call · 0 open decisions · consent gate quiet", "Senden": "Your call", "0 · Açık söz yok": "0 · No open decision", "Doğrulama · 0 kanıt bekliyor · tamam": "Verification · 0 proofs waiting · all clear", "Doğrulama": "Verification", "0 · Tamam": "0 · Clear", "Tündük ve Şanırak damgası": "Tündük and Şanırak tamga", "Önünde bekleyen": "No", "gürültü": "noise", "yok.": "waiting for you.", "Otağ Konsolu dingin hâlde: Yapılacak, İşliyor, Senden ve Doğrulama sıfır yükte nefes alıyor. Aksayanlar sıfır olduğu için ek uyarı gizli kalır.": "The Otağ Console is calm: To do, Running, Your call and Verification breathe at zero load. With zero snags, no extra warning is shown.", "Dingin ufuk · 1440×900 · boşta %0 GPU uyanışı": "Calm horizon · 1440×900 · 0% GPU wake-ups at idle", "Sakin eşik özeti:": "Quiet threshold summary:", "Koşula bağlı 1 bekleyen iş (çapraz-dil paket yayını sonrası künye güncellemesi) alt ufukta hazır tutuluyor; Gözcü uyanık.": "1 conditional task (citation record update after the cross-language package release) is kept ready on the lower horizon; the watcher is awake.", "İncele — Dingin Otağ Konsolu ufuk özeti": "Review — calm Otağ Console horizon summary", "Ufuk özeti açıldı · 1 koşula bağlı iş hazır": "Horizon summary opened · 1 conditional task ready", "İncele": "Review", "Olur, yap — Yeni iş başlatmaya hazır ol": "Go ahead — get ready to start a new task", "Olur, yap · Yeni iş kanvası hazırlandı": "Go ahead · new task canvas prepared", "Olur, yap": "Go ahead", "Günce": "Agenda", "Sıradaki: 18 Ara · Örnek takvim kaydı (sentetik) (3 gün kaldı)": "Next: 18 Dec · Sample calendar entry (synthetic) (3 days left)", "Aç / Kapat": "Open / Close", "16 Ara · 10.00": "16 Dec · 10.00", "Bilge-embedding-1B model kartı taslağı": "Bilge-embedding-1B model card draft", "Alan: Araştırma · 1 gün kaldı": "Area: Research · 1 day left", "18 Ara · Gün boyu": "18 Dec · All day", "Örnek takvim kaydı (sentetik)": "Sample calendar entry (synthetic)", "Alan: Akademik · 3 gün kaldı": "Area: Academic · 3 days left", "12 Oca 2027": "12 Jan 2027", "N1–N4 tuzak kümesi sürüm 2 dondurulur (sentetik)": "N1–N4 trap set version 2 is frozen (synthetic)", "Yalnız insan rızasıyla": "Only with human consent", "Bekleyenler": "Waiting", "Koşul: çapraz-dil paket yayını sonrası · Aksayanlar sıfır": "Condition: after the cross-language package release · zero snags", "Koşula bak": "See condition", "Koşul · paket yayını": "Condition · package release", "Açık arşiv künyesini güncelle": "Update the open archive citation record", "Sürüm notu 652 tuzak ve 204 kayıt sayılarıyla hizalanacak.": "The release note will be aligned with the 652 trap and 204 record counts.", "Durum · 0": "Status · 0", "Aksayanlar şeridi gizlendi": "Snags strip hidden", "Yapmayı unuttukların kaydı boş olduğu için ufuk temiz kalır.": "The forgotten-items log is empty, so the horizon stays clean.", "Gözcü · Uyanık": "Watcher · Awake", "Sıfır-keşif bekleme kipi": "Zero-rediscovery waiting mode", "Koşul sağlandığında tek dokunuşta Yapılacak hattına akar.": "Once the condition is met, it flows into To do with a single touch.", "02 · Otağ Konsolu · Aktif Odak Sahnesi (1440×900)": "02 · Otağ Console · Active Focus Scene (1440×900)", "Otağ Konsolu · Aktif Odak": "Otağ Console · Active Focus", "Gözcü uyanık · 1 işliyor": "Watcher awake · 1 running", "Günce · 3": "Agenda · 3", "Aksayanlar · 2": "Snags · 2", "02 · 3D Odak · 1440×900": "02 · 3D Focus · 1440×900", "Yeni iş açıldı · Yapılacak hattına eklendi": "New task opened · added to To do", "Hazır": "Ready", "Odak sahnesi seçimi": "Focus scene selection", "Yapılacak ve Bekleyenler hattı": "To do and Waiting lane", "Sıradaki açık işler": "Next open tasks", "Doğrulama · ~15 dk": "Verification · ~15 min", "Örnek görev: N2 niceleyici kayması (bazı → her) taraması (sentetik)": "Sample task: N2 quantifier drift (some → every) scan (synthetic)", "server/src/workspace/records_tools.rs →": "server/src/workspace/records_tools.rs →", "Olur, yap — Örnek görev: N2 niceleyici kayması (bazı → her) taraması (sentetik)": "Go ahead — Sample task: N2 quantifier drift (some → every) scan (synthetic)", "İşliyor hattına alındı": "Moved to Running", "Değerlendirme · ~10 dk": "Evaluation · ~10 min", "8.192 token uzun bağlam açık değerlendirme betiği (sentetik)": "8,192-token long-context open evaluation script (synthetic)", "Olur, yap — 8.192 token uzun bağlam açık değerlendirme betiği (sentetik)": "Go ahead — 8,192-token long-context open evaluation script (synthetic)", "Bekleyenler · 2": "Waiting · 2", "Koşula bağlı": "Conditional", "Çapraz-dil sonuç tablosu şablonu": "Cross-language results table template", "Koşul: Tesla T4 koşusunun kapanışı": "Condition: the Tesla T4 run closes", "Örnek görev: yeni pasajların eklenmesi (sentetik)": "Sample task: adding new passages (synthetic)", "Koşul: çapraz-dil paketi yayınlanınca": "Condition: once the cross-language package is released", "Senden odak sahnesi": "Your call focus scene", "SENDEN · İNSAN RIZASI KAPISI · 1/2": "YOUR CALL · HUMAN CONSENT GATE · 1/2", "Örnek görev: çapraz-dil kaynak paketinin yayını (sentetik)": "Sample task: publishing the cross-language source package (synthetic)", "Kayı damgası": "Kayı tamga", "Kaldığı yer —": "Where it stands —", "Bilge-embedding-1B (%97,5 Recall@10 gerekçeli sorguyla; yalnız cümleyle %83,8) + alt-dize kapısı: 652 N1–N4 tuzağında %0,0 sızma; tuzaklar kapıyı geçemeyecek biçimde kuruldu, gerçek kayıtların %34,8'i de reddedildi.": "Bilge-embedding-1B (97.5% Recall@10 with the rationale-augmented query; 83.8% with the sentence alone) + substring gate: 0.0% leakage across 652 N1–N4 traps; the traps were built so they cannot pass the gate, and 34.8% of genuine records were also rejected.", "Tek öneri —": "One proposal —", "SHA-256 sorumluluk izi mühürlendi; insan rızası verilince açık araştırma deposuna aktaralım.": "The SHA-256 accountability trail is sealed; once human consent is given, let's move it to the open research repository.", "Senin sözün —": "Your word —", "Açık araştırma deposuna şimdi yayınlansın mı?": "Publish to the open research repository now?", "Senden 2/2 · örnek çağ dışı (⊣) yorum ayrımı paketi (sentetik)": "Your call 2/2 · sample anachronistic (⊣) reading separation package (synthetic)", "TR/EN ayrım notları hazır": "TR/EN separation notes ready", "Ayrım paketi mühürlendi": "Separation package sealed", "Onay bekliyor · Senden 1/2 için Olur, yap veya Söz ekle": "Awaiting approval · Go ahead or Add a note for Your call 1/2", "Taslağı onayla": "Approve draft", "Onay bekliyor · %38,2 / %61,8 ışık eşiğine dokun": "Awaiting approval · touch the 38.2% / 61.8% light threshold", "Ek söz taslağı (%38,2):": "Extra note draft (38.2%):", "\"Yayından önce sayfa numaralarını bir kez daha eşleyelim\" notu gözcüye eklenir.": "The note \"Before release, let's match the page numbers once more\" is added for the watcher.", "Söz ekle — Örnek görev: çapraz-dil kaynak paketinin yayını (sentetik)": "Add a note — Sample task: publishing the cross-language source package (synthetic)", "Sol %38,2 etkin · Ek söz bağlamı açıldı": "Left 38.2% active · extra note context opened", "Söz ekle": "Add a note", "Olur, yap — Örnek görev: çapraz-dil kaynak paketinin yayını (sentetik)": "Go ahead — Sample task: publishing the cross-language source package (synthetic)", "Mühürlendi · Olur, yap gözcüye iletildi": "Sealed · Go ahead passed to the watcher", "İşliyor odak sahnesi": "Running focus scene", "İŞLİYOR · 02:46 · ~05.10 · GÖZCÜ UYANIK": "RUNNING · 02:46 · ~05.10 · WATCHER AWAKE", "Bilge-embedding-1B Tesla T4 FP16 (2,45 GB VRAM) karşıolgusal tuzak koşusu": "Bilge-embedding-1B Tesla T4 FP16 (2.45 GB VRAM) counterfactual trap run", "Su yolu damgası": "Water path tamga", "652 tuzağın tamamı koşuldu; sızma %0,0 (tasarım gereği), kapının p95 ek gecikmesi +0,038 ms.": "All 652 traps run; leakage 0.0% (by design), gate p95 added latency +0.038 ms.", "Sonuçlar SHA-256 izleriyle birlikte Doğrulama kapısına düşecek.": "The results drop into the Verification gate with their SHA-256 trails.", "Belge yolu —": "Document path —", "arastirma/bilge-kiyas/veri_hazirla.py": "arastirma/bilge-kiyas/veri_hazirla.py", "15 dk Gözcü Nöbetçisi Etkin": "15 min watcher sentinel active", "Kuyruksuz arka plan koşusu · FP16 ağırlıklar 2,45 GB VRAM içinde sabit": "Queue-free background run · FP16 weights steady within 2.45 GB VRAM", "Akışta · Gözcü uyanık · 652/652 tuzak": "In flow · watcher awake · 652/652 traps", "Belge ve nöbet kaydı:": "Document and watch log:", "Kaynak: Yapılacak · 15 dk zaman aşımı nöbetçisi bağlı · tohum 42 · dış ağ isteği = 0.": "Source: To do · 15 min timeout sentinel attached · seed 42 · external network requests = 0.", "Belge — Bilge-embedding-1B Tesla T4 FP16 (2,45 GB VRAM) karşıolgusal tuzak koşusu": "Document — Bilge-embedding-1B Tesla T4 FP16 (2.45 GB VRAM) counterfactual trap run", "Belge ve nöbet ayrıntısı açıldı": "Document and watch detail opened", "Belge": "Document", "Durdur — Bilge-embedding-1B Tesla T4 FP16 (2,45 GB VRAM) karşıolgusal tuzak koşusu": "Stop — Bilge-embedding-1B Tesla T4 FP16 (2.45 GB VRAM) counterfactual trap run", "Durdurma istendi · Yapılacak hattına çekiliyor": "Stop requested · moving back to To do", "Durdur": "Stop", "Doğrulama odak sahnesi": "Verification focus scene", "DOĞRULAMA · KANIT DENETİMİ · 0 HATA": "VERIFICATION · PROOF AUDIT · 0 ERRORS", "Çapraz-dil 204 kayıt alt-dize ve tamga (⊢) karma doğrulaması": "Cross-language 204-record substring and tamga (⊢) hash verification", "Göz damgası": "Eye tamga", "204 kaydın 202’si alt-dize kapısından doğrudan geçti; 2 kenar vakası ayrıldı.": "202 of 204 records passed the substring gate directly; 2 edge cases set aside.", "Kanıt —": "Proof —", "Recall@1 %96,6 (kapıya doğru alıntı verildi) · tamga (⊢) karma eşleşmesi 204/204 (sentetik)": "Recall@1 96.6% (gate given the correct quote) · tamga (⊢) hash match 204/204 (synthetic)", "Kanıtı gözden geçirdikten sonra tek tamga mührüyle Bitir eşiğine dokunup panoyu sadeleştir.": "After reviewing the proof, touch the Finish threshold with a single tamga seal and tidy the board.", "Belge yolu · arastirma/bilge-kiyas/bilge_embedding_1b_colab.ipynb": "Document path · arastirma/bilge-kiyas/bilge_embedding_1b_colab.ipynb", "SHA-256 karma listesi · 204 satır · sorumluluk izi mühürlü (sentetik)": "SHA-256 hash list · 204 rows · accountability trail sealed (synthetic)", "Kanıt hazır · incele veya tek mühürle Bitir": "Proof ready · review or Finish with one seal", "Doğrulama tutanağı:": "Verification record:", "Alt-dize kapısı, tamga (⊢) karması ve çağ dışı (⊣) işaretleri denetlendi; sızma = %0,0 (tasarım gereği).": "Substring gate, tamga (⊢) hash and anachronism (⊣) marks audited; leakage = 0.0% (by design).", "Kanıt — Çapraz-dil 204 kayıt alt-dize ve tamga (⊢) karma doğrulaması": "Proof — Cross-language 204-record substring and tamga (⊢) hash verification", "Kanıt tutanağı açıldı · 204/204 karma (sentetik)": "Proof record opened · 204/204 hashes (synthetic)", "Kanıt": "Proof", "Bitir — Çapraz-dil 204 kayıt alt-dize ve tamga (⊢) karma doğrulaması": "Finish — Cross-language 204-record substring and tamga (⊢) hash verification", "Bitirildi · iş konsoldan kaldırılmaya hazır": "Finished · task ready to leave the console", "Bitir": "Finish", "Derinliğe çekilen diğer şeritler": "Other lanes pulled into depth", "Pasif Şeritler": "Passive Lanes", "Odaklamak için tıkla": "Click to focus", "← Odakla": "← Focus", "Senden · 2": "Your call · 2", "İnsan rızası kapısı · 2 iş söz bekliyor": "Human consent gate · 2 tasks await your word", "İşliyor · 1": "Running · 1", "02:46 · Tesla T4 · 15 dk nöbette": "02:46 · Tesla T4 · 15 min on watch", "Doğrulama · 1": "Verification · 1", "Recall@1 %96,6 (doğru alıntıyla) · Bitir bekliyor": "Recall@1 96.6% (with the correct quote) · awaiting Finish", "Z-Ekseni Derinlik Düzeni": "Z-Axis Depth Order", "Aktif odak: +52 px öne · Pasif kanatlar: −78 px / ±15° derinlikte": "Active focus: +52 px forward · passive wings: −78 px / ±15° in depth", "12 Oca 2027 · örnek kayıt": "12 Jan 2027 · sample entry", "İnsan rızası kapısı · yalnız açık onayla": "Human consent gate · explicit approval only", "Aksayanlar": "Snags", "Yapmayı unuttukların · ortak.py INTRODUCTION başlık deseni 2/204 kenar vakası": "Things you forgot · ortak.py INTRODUCTION heading pattern 2/204 edge cases", "Öz-denetim": "Self-audit", "Veri aksaklığı · 01": "Data snag · 01", "ortak.py INTRODUCTION başlık deseni 2/204 kenar vakası ayrımı": "Separating the ortak.py INTRODUCTION heading pattern 2/204 edge cases", "Senden odak sahnesini kirletmeden burada tutulur; desen düzeltilince kapanır.": "Kept here without cluttering the Your call focus scene; closes once the pattern is fixed.", "Ölçüm aksaklığı · 02": "Measurement snag · 02", "Recall@10 ölçümünde yinelenen pasaj kimliği (sentetik)": "Duplicate passage ID in the Recall@10 measurement (synthetic)", "Değerlendirme betiğine tekilleştirme eklendi; kalıcı öz-denetim dersi olarak saklanır.": "Deduplication added to the evaluation script; kept as a lasting self-audit lesson.", "4. Zaman Kipi Kuralı": "4th Time Mode Rule", "Sıfır aksaklıkta bu çekmece gizlenir": "With zero snags this drawer is hidden", "Soldaki Dingin Hâl tahtasında aksaklık = 0 iken görünmediği doğrulanır.": "On the Calm State board at left, it is verified to stay hidden while snags = 0."};
+  const doc = document;
+  const sahne = doc.getElementById("vitrin-sahne");
+  const olcek = doc.getElementById("vitrin-olcek");
+  const tahta = doc.getElementById("vitrin-tahta");
+  const ATTRS = ["aria-label", "data-on-text", "data-off-text", "data-default-text", "data-fener-durum", "alt", "data-title"];
+  const params = new URLSearchParams(location.search);
+  let dil = params.get("lang") === "en" ? "en" : "tr";
+  let gorunum = ["dingin", "odak"].includes(params.get("gorunum")) ? params.get("gorunum") : "yanyana";
+
+  const t = (s) => (dil === "en" && s && Object.prototype.hasOwnProperty.call(EN, s.trim()) ? s.replace(s.trim(), EN[s.trim()]) : s);
+
+  /* Asıl Türkçe metinleri bir kez sakla */
+  const metinler = [];
+  const statuses = new Set(doc.querySelectorAll("[data-demo-status]"));
+  const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(n) {
+      if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p = n.parentElement;
+      if (!p || p.closest("script,style,[data-demo-status],[data-dil]")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  while (walker.nextNode()) metinler.push([walker.currentNode, walker.currentNode.nodeValue]);
+  const oznitelikler = [];
+  for (const el of doc.querySelectorAll("[aria-label],[data-on-text],[data-off-text],[data-default-text],[data-fener-durum],[alt],[data-title]")) {
+    if (el.closest("[data-dil]")) continue;
+    const kayit = {};
+    for (const a of ATTRS) if (el.hasAttribute(a)) kayit[a] = el.getAttribute(a);
+    oznitelikler.push([el, kayit]);
+  }
+  const baslikTr = doc.title;
+
+  function durumMetni(statusEl) {
+    const card = statusEl.closest("[data-demo-card]");
+    const basili = card ? [...card.querySelectorAll('[data-demo-action="toggle-surface"][aria-pressed="true"]')] : [];
+    const son = basili.find((b) => b === card.__sonBasilan) || basili[basili.length - 1];
+    return son ? son.dataset.onText : statusEl.dataset.defaultText;
+  }
+
+  function dilUygula() {
+    doc.documentElement.lang = dil;
+    for (const [n, tr] of metinler) n.nodeValue = t(tr);
+    for (const [el, kayit] of oznitelikler) for (const a in kayit) el.setAttribute(a, t(kayit[a]));
+    for (const s of statuses) s.textContent = durumMetni(s);
+    doc.title = t(baslikTr);
+    for (const b of doc.querySelectorAll("[data-dil]")) b.setAttribute("aria-pressed", String(b.dataset.dil === dil));
+    for (const b of doc.querySelectorAll("[data-i18n-aria]")) {
+      b.__tr = b.__tr || b.getAttribute("aria-label");
+      b.setAttribute("aria-label", t(b.__tr));
+    }
+  }
+
+  function olcekle() {
+    const pay = sahne.clientWidth < 760 ? 12 : 28;
+    tahta.classList.toggle("vitrin-dikey", gorunum === "yanyana" && sahne.clientHeight > sahne.clientWidth * 1.15);
+    const w = tahta.scrollWidth, h = tahta.scrollHeight;
+    const aw = sahne.clientWidth - pay * 2, ah = sahne.clientHeight - pay * 2;
+    const k = Math.min(aw / w, ah / h);
+    const x = (sahne.clientWidth - w * k) / 2, y = (sahne.clientHeight - h * k) / 2;
+    olcek.style.transform = `translate(${Math.max(x, 0)}px, ${Math.max(y, 0)}px) scale(${k})`;
+  }
+
+  function gorunumUygula() {
+    sahne.dataset.gorunum = gorunum;
+    for (const b of doc.querySelectorAll("[data-gorunum].vitrin-secim")) b.setAttribute("aria-pressed", String(b.dataset.gorunum === gorunum));
+    olcekle();
+  }
+
+  function adresYaz() {
+    const p = new URLSearchParams(location.search);
+    if (dil === "en") p.set("lang", "en"); else p.delete("lang");
+    if (gorunum !== "yanyana") p.set("gorunum", gorunum); else p.delete("gorunum");
+    const q = p.toString();
+    history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
+  }
+
+  doc.addEventListener("click", (e) => {
+    const el = e.target instanceof Element ? e.target : null;
+    if (!el) return;
+    const g = el.closest(".vitrin-secim[data-gorunum]");
+    if (g) { gorunum = g.dataset.gorunum; gorunumUygula(); adresYaz(); return; }
+    const d = el.closest("[data-dil]");
+    if (d) { dil = d.dataset.dil; dilUygula(); adresYaz(); return; }
+
+    const fener = el.closest(".ab01-fener");
+    if (fener) { fenerSec(fener); return; }
+
+    const trigger = el.closest("[data-demo-action]");
+    if (!trigger) return;
+    const action = trigger.dataset.demoAction;
+    const card = trigger.closest("[data-demo-card]");
+    if (action === "toggle-surface") {
+      const next = trigger.getAttribute("aria-pressed") !== "true";
+      trigger.setAttribute("aria-pressed", String(next));
+      if (card) {
+        card.__sonBasilan = next ? trigger : null;
+        const s = card.querySelector("[data-demo-status]");
+        if (s) s.textContent = next ? (trigger.dataset.onText || "") : s.dataset.defaultText;
+      }
+    } else if (action === "reset-variants") {
+      const scope = trigger.closest(".artboard");
+      for (const b of scope.querySelectorAll('[data-demo-action="toggle-surface"], .ab01-fener')) b.setAttribute("aria-pressed", "false");
+      for (const c of scope.querySelectorAll("[data-demo-card]")) c.__sonBasilan = null;
+      for (const s of scope.querySelectorAll("[data-demo-status]")) s.textContent = s.dataset.defaultText;
+      const r = scope.querySelector("#odak-senden");
+      if (r) r.checked = true;
+    }
+  });
+
+  function fenerSec(fener) {
+    const next = fener.getAttribute("aria-pressed") !== "true";
+    for (const f of doc.querySelectorAll(".ab01-fener")) f.setAttribute("aria-pressed", "false");
+    fener.setAttribute("aria-pressed", String(next));
+    const s = doc.querySelector("#sahne-dingin .ab01-merkez [data-demo-status]");
+    if (s) s.textContent = next ? fener.dataset.fenerDurum : s.dataset.defaultText;
+  }
+
+  doc.addEventListener("keydown", (e) => {
+    const f = e.target instanceof Element ? e.target.closest(".ab01-fener") : null;
+    if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); fenerSec(f); }
+  });
+
+  addEventListener("resize", olcekle);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(olcekle);
+  dilUygula();
+  gorunumUygula();
+})();
+</script>
+</body>
+</html>
